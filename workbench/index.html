@@ -1,190 +1,903 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8dce7"><title>麻薯工作台</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg"><style>
-*{box-sizing:border-box} :root{--bg:#fff7fa;--surface:#fff;--pink:#f7dce6;--accent:#bd6b8c;--text:#5d4852;--muted:#9c8190;--line:#f0dfe6;--green:#dce9d9}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 12px}button:hover{background:var(--pink)}button.active,.primary{background:var(--pink);border-color:var(--pink);color:#92516b}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}input,textarea,select{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:9px 11px}textarea{resize:vertical}h1,h2,h3,p{margin:0}h1{font-size:21px}h2{font-size:17px}h3{font-size:15px}small,.muted{color:var(--muted)}.shell{display:grid;grid-template-columns:78px 210px minmax(0,1fr);height:100dvh;overflow:hidden}.rail{background:#fbe6ed;border-right:1px solid var(--line);padding:12px 7px;display:flex;flex-direction:column;gap:7px;overflow:auto;align-items:center}.rail button{border:0;background:transparent;width:62px;padding:7px 2px;display:grid;justify-items:center;line-height:1.4;font-size:10px;border-radius:16px}.rail button.active{background:#f3c4d6;box-shadow:0 3px 10px #bd6b8c15}.rail .emoji{font-size:25px}.side{border-right:1px solid var(--line);background:#fff2f6;padding:20px 12px;overflow:auto}.side h2{padding:8px 6px}.side button{display:block;width:100%;text-align:left;border:0;background:transparent;margin:3px 0}.side button.active{background:var(--pink);font-weight:650}.main{min-width:0;display:flex;flex-direction:column;overflow:hidden}.top{padding:12px 22px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:var(--bg)}.top h1{flex:1}.top input{width:min(240px,35%)}.workspace{overflow:auto;flex:1;padding:20px;min-width:0}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 4px 12px #78506506;margin-bottom:14px;min-width:0}.hero{background:linear-gradient(125deg,#fff0f4,#f7dbe7);display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:130px}.mascot{width:100px;height:100px;flex:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid .card{margin:0}.stat{font-size:26px;font-weight:700;color:var(--accent)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{min-width:0}.between{justify-content:space-between}.grow{flex:1}.stack{display:grid;gap:9px}.subnav{display:none}.quick{display:flex;gap:8px;margin:12px 0}.quick input{flex:1}.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}.split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.split.detail{grid-template-columns:minmax(0,1fr) minmax(240px,32%)}.detailpane{align-self:start;position:sticky;top:0}.detailpane label{display:grid;gap:4px;color:var(--muted);font-size:12px}.detailpane input,.detailpane select,.detailpane textarea{width:100%;color:var(--text)}.scrolltable{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500}td input,td select{width:135px;padding:6px;border-color:transparent;background:transparent}td input:hover,td select:hover{border-color:var(--line)}.titlelink{border:0;background:none;padding:4px;text-align:left;font-weight:650}.item{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;overflow-wrap:anywhere}.board{display:grid;grid-template-columns:repeat(3,minmax(145px,1fr));gap:8px;overflow:auto}.lane{background:#f9eaf0;padding:10px;border-radius:14px;display:grid;gap:8px;align-content:start}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.day{min-height:76px;border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;overflow:hidden}.day.today{background:var(--pink)}.day .titlelink{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}.progress{height:8px;background:#f3e1e9;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:#d79ab2}.empty{padding:30px 8px;text-align:center;color:var(--muted)}.photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--pink)}.notice{padding:9px 12px;background:#f8edf2;border-radius:10px;color:#95677b;font-size:12px}.danger{color:#a94359}.toast{position:fixed;bottom:20px;right:20px;background:#5d4852;color:white;padding:10px 16px;border-radius:13px;z-index:10;max-width:85vw}.hidden{display:none!important}body.dark{--bg:#2d252c;--surface:#382e36;--pink:#684555;--accent:#e5a5bd;--text:#f3e6ec;--muted:#c2a9b7;--line:#59434e;--green:#3e5548}body.dark .rail,body.dark .side,body.dark .hero,body.dark .lane,body.dark .notice{background:#3b2e39}body.dark .rail button.active{background:#684555}
-@media(max-width:900px){.shell{grid-template-columns:70px minmax(0,1fr)}.side{display:none}.subnav{display:flex;overflow:auto;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}.subnav button{white-space:nowrap}.workspace{padding:12px}.split.detail{grid-template-columns:minmax(0,1fr)}.detailpane{position:static}.top{padding:10px 12px}.rail button{width:56px}.hero{min-height:100px}}@media(max-width:480px){.shell{grid-template-columns:60px minmax(0,1fr)}.rail{padding:8px 2px}.rail button{width:52px}.rail .emoji{font-size:22px}.top h1{font-size:17px}.top input{width:36%;padding:7px}.workspace{padding:9px}.card{padding:12px;border-radius:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .mascot{width:65px;height:65px}.day{min-height:48px}.board{grid-template-columns:repeat(3,minmax(130px,1fr))}.quick{flex-wrap:wrap}.quick input{min-width:100px}.stat{font-size:22px}}@media(prefers-reduced-motion:no-preference){button{transition:background .15s}}
-
-.specialwrap{max-width:880px;margin:0 auto}.specialhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.specialhead h2{font-size:21px}.specialstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-bottom:14px}.metric{padding:13px 15px;border-radius:16px;background:var(--pink);border:1px solid var(--line)}.metric.green{background:#e7efe3}.metric.cream{background:#fff0d9}.metric.lilac{background:#eee5f5}.metric .stat{font-size:23px;overflow-wrap:anywhere}.specialfield{display:grid;gap:5px;color:var(--muted);font-size:12px;min-width:0}.specialfield input,.specialfield textarea{color:var(--text);width:100%;padding:11px}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border-radius:20px;padding:7px 12px}.chosen{background:var(--pink)!important;border-color:var(--accent)!important;color:var(--text)!important}.full{width:100%;font-weight:650;padding:12px;background:linear-gradient(120deg,#f5cfdf,#efbad1);color:#78485e;border:0}.moneyinput input{font-size:28px;font-weight:700;color:var(--accent);text-align:center}.specialline{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}.specialline:last-child{border-bottom:0}.recordemoji{width:36px;height:36px;display:grid;place-items:center;background:var(--pink);border-radius:12px;flex:none}.tiny{font-size:12px;overflow-wrap:anywhere}.accent{color:var(--accent);white-space:nowrap}.quiet{font-size:12px;padding:3px 8px;background:transparent;color:var(--muted);border:0}.done{text-decoration:line-through;color:var(--muted)}.cuteempty{font-size:13px;line-height:2;padding:22px 8px}.compactcal{text-align:center}.compactcal button{position:relative;min-height:42px;padding:4px}.compactcal i{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:1px auto}.paper{background:var(--bg);border-radius:12px;padding:10px}.paper textarea{min-height:150px;line-height:1.9;background:transparent;border:0}.diarylist,.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.journal,.wordcard{border:1px solid var(--line);background:var(--bg);padding:13px;border-radius:14px;min-width:0}.journal p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;max-height:120px;overflow:auto}.word{font-size:20px;color:var(--accent)}.wordcard details{padding:8px 0}.wordcard summary{cursor:pointer;color:var(--muted)}.jobstages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.joblane{background:var(--bg);border-radius:13px;padding:10px;min-width:0;display:grid;align-content:start;gap:7px}.joblane select{width:100%;margin-top:6px}.dategroup>small{display:block;padding-top:10px}.specialform{gap:12px}body.dark .metric{background:var(--surface)}@media(max-width:600px){.specialstats{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px}.metric .stat{font-size:18px}.specialhead{align-items:flex-start}.specialhead h2{font-size:17px}.specialhead button{font-size:11px;padding:5px}.twocol{grid-template-columns:1fr}.jobstages{grid-template-columns:repeat(2,minmax(0,1fr))}.diarylist,.wordgrid{grid-template-columns:1fr}.specialline{gap:5px}.specialline .titlelink{font-size:13px}.specialline .accent{font-size:12px}.chips button{padding:6px 8px}.specialhead p{font-size:11px}}
-
-/* a lighter reference-inspired icon rail + horizontal section navigation */
-:root{--bg:#fff7fa;--surface:#fffdfd;--pink:#f9dbe6;--accent:#ba6587;--text:#5f4753;--muted:#947585;--line:#f0dce4}.shell{grid-template-columns:78px minmax(0,1fr)}.side{display:none}.subnav{display:flex;gap:7px;overflow:auto;padding:9px 22px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:thin}.subnav button{white-space:nowrap;background:transparent;border:0;border-radius:18px;color:var(--muted);padding:6px 13px}.subnav button.active{background:var(--pink);color:var(--accent);font-weight:650}.top{border-bottom:0;padding:16px 24px 4px}.top h1{font-size:22px}.rail{background:#fce6ed}.rail button.active{background:#f7c8da}.workspace{padding:22px 26px}.specialwrap{max-width:960px}.pagebanner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:112px;padding:18px 22px;border-radius:24px;background:linear-gradient(115deg,#fce5ed,#fff0e9);border:1px solid #f1d6e1;margin-bottom:16px;gap:12px}.pagebanner h2{font-size:23px;color:#775268}.pagebanner p{color:#9f7a89;font-size:13px}.kicker{font-size:9px;letter-spacing:1.6px;color:#ae8195;margin-bottom:5px}.bannerbunny{width:78px;height:78px;flex:none;border-radius:22px;transform:rotate(7deg)}.card{border:1px solid var(--line);box-shadow:0 5px 16px #9b56750a;border-radius:20px}.card h2{font-size:16px;letter-spacing:.2px}.specialstats{gap:11px}.metric{min-height:90px;display:flex;flex-direction:column;justify-content:center}.metric .stat{font-size:25px}.specialform{gap:10px}.specialfield input,.specialfield textarea{background:var(--bg);border-color:var(--line)}.specialline{padding:11px 0}.editor label{display:grid;gap:6px;color:var(--muted)}.editor input,.editor textarea,.editor select{width:100%;color:var(--text)}.editor textarea{min-height:100px}.librarylayout{display:grid;grid-template-columns:minmax(235px,.85fr) minmax(0,1.15fr);gap:14px;align-items:start}.shelf,.projectgrid,.envelopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.shelfitem,.projecttile,.envelope,.flashcard{padding:13px;display:grid;gap:8px;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:15px}.shelfitem{align-content:start;min-height:115px}.bookicon{font-size:25px}.shelfitem small,.projecttile p{overflow-wrap:anywhere}.envelope{background:#fff2df}.envelope>span{font-size:25px}.flashcard details{border-top:1px dashed var(--line);padding:9px 0}.flashcard summary{cursor:pointer;color:var(--accent)}.flashcard p{white-space:pre-wrap;overflow-wrap:anywhere}.creationgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.creategroup{border-radius:12px;background:var(--bg);padding:9px;display:grid;align-content:start;gap:7px}.trend{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center}.trend>div{display:grid;gap:6px;align-items:end}.bartrack{height:100px;display:flex;align-items:end;justify-content:center;background:var(--bg);border-radius:8px}.bartrack i{display:block;width:65%;background:linear-gradient(#edbdd1,#cb83a2);border-radius:6px 6px 0 0}.trend small{font-size:10px}.specialhead{margin-bottom:12px}body.dark .pagebanner{background:var(--surface);border-color:var(--line)}body.dark .pagebanner h2{color:var(--text)}body.dark .envelope{background:var(--surface)}@media(min-width:1050px){.specialwrap .card:has(.specialform){max-width:none}.specialwrap .specialform .twocol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.shell{grid-template-columns:60px minmax(0,1fr)}.workspace{padding:10px}.top{padding:9px 10px 3px}.top h1{font-size:18px}.subnav{padding:7px 10px}.subnav button{font-size:12px;padding:6px 10px}.pagebanner{min-height:93px;padding:12px;border-radius:17px}.pagebanner h2{font-size:18px}.pagebanner p{font-size:11px}.bannerbunny{width:49px;height:49px}.kicker{font-size:8px}.librarylayout{grid-template-columns:1fr;gap:0}.creationgrid{grid-template-columns:1fr}.metric .stat{font-size:19px}.metric{min-height:72px}.trend{gap:3px}.trend small{font-size:8px}.card{border-radius:16px}.card h2{font-size:15px}}
-</style></head><body><div class="shell"><nav class="rail" id="rail" aria-label="模块"></nav><aside class="side" id="side"></aside><main class="main"><header class="top"><h1 id="heading"></h1><input id="search" aria-label="全局搜索" placeholder="搜索全部记录"><button id="homeSettings" aria-label="设置">⚙️</button></header><div class="subnav" id="subnav"></div><div id="workspace" class="workspace"></div></main></div><div id="toast" class="toast hidden" role="status"></div><input id="import" type="file" accept="application/json" hidden><script>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf8f4">
+<title>麻薯工作台 · Mochi Workbench</title>
+<style>
+:root{
+ --bg:#f8f5f1;--paper:#fffdfa;--paper2:#fffaf7;--ink:#51484d;--muted:#958990;
+ --line:#eee6e2;--pink:#d9a9ba;--pink-soft:#f5e6eb;--pink-deep:#a86f86;
+ --sage:#9bad91;--sage-soft:#e8eee3;--lav:#b4a4c5;--lav-soft:#efebf4;
+ --apricot:#d6b18a;--apricot-soft:#f7eee3;--blue:#9ab4c1;--blue-soft:#eaf1f4;
+ --shadow:0 12px 34px rgba(89,67,76,.07);--radius:22px;
+ --sidebar:218px;--right:252px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.55;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(190,143,164,.25);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:inherit}
+svg{display:block;max-width:100%}
+.app-shell{min-height:100vh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr) var(--right);max-width:1800px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;padding:22px 14px 16px 18px;border-right:1px solid var(--line);background:rgba(255,253,250,.84);display:flex;flex-direction:column;gap:18px;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;border-bottom:1px solid var(--line)}
+.brand-mark{width:42px;height:42px;border-radius:15px;background:var(--pink-soft);display:grid;place-items:center;flex:none}
+.brand-name{font-weight:750;font-size:16px;letter-spacing:.02em}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.12em}
+.nav-label{font-size:10px;letter-spacing:.15em;color:#b2a6aa;padding:0 10px;margin:3px 0}
+.side-nav{display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#746970;padding:10px 12px;border-radius:13px;text-align:left;transition:.18s}
+.nav-item:hover{background:#f8f1f2}
+.nav-item.active{background:var(--pink-soft);color:#8f5f74;font-weight:700}
+.nav-icon{width:24px;text-align:center;font-size:17px;flex:none}
+.nav-count{margin-left:auto;font-size:10px;color:#b59aa6}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.main{min-width:0;padding:0 28px 220px}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.crumbs{display:flex;align-items:center;gap:8px;min-width:0;color:var(--muted);font-size:12px}
+.crumbs strong{color:var(--ink);font-size:13px;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:9px}
+.search-wrap{position:relative}
+.global-search{width:min(270px,26vw);border:1px solid var(--line);border-radius:99px;background:var(--paper);padding:10px 15px 10px 36px;color:var(--ink);font-size:12px}
+.search-symbol{position:absolute;left:13px;top:9px;color:#b19ba4}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:#887982;display:grid;place-items:center}
+.user-dot{width:36px;height:36px;border-radius:50%;background:var(--lav-soft);display:grid;place-items:center}
+.rightbar{position:sticky;top:0;height:100vh;padding:26px 18px 18px 0;display:flex;flex-direction:column;gap:14px}
+.right-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.right-card h3{font-size:13px;margin:0 0 12px}
+.right-note{font-size:11px;color:var(--muted)}
+.right-task{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f2ece8;font-size:12px}
+.right-task:last-child{border:0}
+.page{max-width:1120px;margin:0 auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 20px}
+.page-head-left{display:flex;align-items:center;gap:12px;min-width:0}
+.page-icon{width:46px;height:46px;border-radius:16px;background:var(--pink-soft);display:grid;place-items:center;font-size:22px;flex:none}
+.page-title{font-size:23px;line-height:1.2;margin:0;font-weight:760;letter-spacing:-.03em}
+.page-subtitle{font-size:12px;color:var(--muted);margin:5px 0 0}
+.back-btn{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 12px;color:#887982;font-size:12px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:24px 26px;background:linear-gradient(115deg,#f5e6eb 0%,#fbf1ee 55%,#f1ecf5 100%);display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;min-height:174px}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.3);right:70px;top:-115px}
+.hero-copy{position:relative;z-index:1;max-width:620px}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:#a78391;font-weight:700}
+.hero h1{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:8px 0 7px;color:#745765;letter-spacing:-.04em}
+.hero p{margin:0;color:#977d88;font-size:12px}
+.hero-art{width:148px;flex:none;position:relative;z-index:1}
+.focus-illustration{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;overflow:hidden;border-radius:19px;background:#f8edf1;padding:5px}
+.focus-illustration svg{width:100%;height:100%}
+.hero-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:99px;padding:10px 16px;font-size:12px;font-weight:650;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#b77f96;color:white;box-shadow:0 6px 15px rgba(183,127,150,.18)}
+.btn-soft{background:#fff9f8;border-color:#eadde1;color:#896575}
+.btn-ghost{background:transparent;border-color:var(--line);color:#85767e}
+.btn-sage{background:#e4ecdf;color:#6d8067;border-color:#dce6d7}
+.btn-small{padding:7px 11px;font-size:11px}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);min-width:0}
+.panel.soft-pink{background:#fff9fa;border-color:#f1e5e8}
+.panel.soft-sage{background:#f8faf6;border-color:#e8eee3}
+.panel.soft-lav{background:#faf8fc;border-color:#ece7f1}
+.panel.soft-apricot{background:#fffbf5;border-color:#f1e8db}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.section-title{font-size:14px;font-weight:750;margin:0}
+.section-sub{font-size:11px;color:var(--muted);margin:3px 0 0}
+.text-link{border:0;background:transparent;color:#a87990;font-size:11px;padding:4px}
+.metric{display:flex;align-items:flex-end;gap:5px}
+.metric strong{font-size:26px;line-height:1;color:#745c69;letter-spacing:-.04em}
+.metric span{font-size:11px;color:var(--muted)}
+.mini-label{font-size:10px;color:var(--muted)}
+.shortcut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shortcut{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:13px;display:flex;align-items:center;gap:10px;text-align:left;min-width:0;transition:.18s}
+.shortcut:hover,.module-card:hover,.record-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.shortcut-ico{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;flex:none}
+.shortcut strong{font-size:12px;display:block}
+.shortcut small{font-size:10px;color:var(--muted);display:block}
+.module-overview{display:flex;flex-direction:column;gap:8px}
+.module-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px;text-align:left;transition:.18s;min-width:0}
+.module-card .module-icon{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;font-size:19px;flex:none}
+.module-card strong{font-size:12px;display:block}
+.module-card small{font-size:10px;color:var(--muted);display:block}
+.module-card .chev{margin-left:auto;color:#b7a8ad}
+.task-list{display:flex;flex-direction:column;gap:0}
+.task-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1ebe7}
+.task-row:last-child{border-bottom:0}
+.check{appearance:none;width:18px;height:18px;border:1.5px solid #d9c5cd;border-radius:6px;background:#fff;display:grid;place-items:center;flex:none;margin:0}
+.check:checked{background:#b8879c;border-color:#b8879c}
+.check:checked:after{content:"✓";color:white;font-size:12px;font-weight:800}
+.task-text{font-size:12px;flex:1;min-width:0}
+.task-text.done{text-decoration:line-through;color:#afa3a8}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 9px;background:#f4edf0;color:#9b7486;font-size:10px;white-space:nowrap}
+.pill.sage{background:#eaf0e5;color:#71876b}
+.pill.lav{background:#f0ecf5;color:#88759e}
+.pill.apricot{background:#f8efe4;color:#a98762}
+.pill.blue{background:#eaf1f4;color:#7294a5}
+.week-strip{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin;scrollbar-color:#e5d5dc transparent}
+.day-chip{min-width:58px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:9px 7px;text-align:center;color:#86767e}
+.day-chip strong{display:block;font-size:16px}
+.day-chip small{font-size:10px;color:var(--muted)}
+.day-chip.active{background:#f1e2eb;border-color:#e4cbd7;color:#8b5e75}
+.course-card{display:flex;gap:13px;padding:13px;border:1px solid var(--line);background:#fff;border-radius:17px;align-items:center;min-width:0}
+.course-thumb{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#e8dced,#f5e7ec);display:grid;place-items:center;font-size:24px;flex:none}
+.course-main{flex:1;min-width:0}
+.course-main strong{font-size:13px;display:block}
+.course-main small{font-size:10px;color:var(--muted)}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px}
+.skill-tag{border:1px solid #e7dce7;background:#fbf8fc;color:#806c8b;border-radius:99px;padding:7px 11px;font-size:11px}
+.skill-tag.active{background:#e9e1f0;border-color:#cbb9d9;color:#765e88}
+.chart-wrap{height:110px;margin-top:8px}
+.chart-wrap svg{width:100%;height:100%;overflow:visible}
+.funnel{display:flex;flex-direction:column;gap:8px}
+.funnel-row{display:grid;grid-template-columns:68px minmax(0,1fr) 25px;align-items:center;gap:8px;font-size:11px}
+.funnel-track{height:9px;background:#f2ece9;border-radius:99px;overflow:hidden}
+.funnel-fill{height:100%;border-radius:99px;background:#c79bad}
+.question-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px;cursor:pointer}
+.question-card strong{font-size:12px}
+.question-answer{font-size:11px;color:#7d7077;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.word-card{min-height:184px;border-radius:22px;background:linear-gradient(145deg,#f1eaf6,#fff6f0);border:1px solid #e9e1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer}
+.word-card .word{font-size:30px;font-weight:800;color:#776487;letter-spacing:.02em}
+.word-card .word-hint{font-size:11px;color:#9b8ba7;margin-top:7px}
+.progress-ring{width:108px;height:108px;position:relative;display:grid;place-items:center;flex:none}
+.progress-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.progress-ring strong{font-size:21px;color:#806d8c}
+.budget-row{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.budget-meta{display:flex;justify-content:space-between;font-size:11px}
+.progress-track{height:9px;background:#f1ece7;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;border-radius:99px;background:#c8a17e}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#e4d7dc transparent}
+.idea-card{min-width:205px;max-width:205px;scroll-snap-align:start;border:1px solid var(--line);background:#fff;border-radius:18px;overflow:hidden}
+.idea-art{height:94px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#f4e4eb,#f5eee3)}
+.idea-body{padding:12px}
+.idea-body strong{font-size:12px}
+.idea-body small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.knowledge-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.knowledge-card{border:1px solid var(--line);border-radius:17px;padding:14px;background:#fff;min-height:125px;display:flex;flex-direction:column;gap:8px}
+.knowledge-card:nth-child(4n+1){background:#fff9f8}
+.knowledge-card:nth-child(4n+2){background:#f8faf6}
+.knowledge-card:nth-child(4n+3){background:#faf8fc}
+.knowledge-card strong{font-size:12px}
+.knowledge-card small{font-size:10px;color:var(--muted);margin-top:auto}
+.timeline{border-left:1px solid #e8dce1;margin-left:8px;padding-left:18px;display:flex;flex-direction:column;gap:14px}
+.timeline-item{position:relative}
+.timeline-item:before{content:"";position:absolute;left:-23px;top:5px;width:9px;height:9px;border-radius:50%;background:#c99caf;border:3px solid #fff}
+.timeline-date{font-size:10px;color:#a28f97}
+.timeline-item strong{font-size:12px;display:block;margin-top:2px}
+.record-list{display:flex;flex-direction:column;gap:9px}
+.record-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px;display:flex;gap:11px;align-items:flex-start;transition:.18s;min-width:0}
+.record-mark{width:35px;height:35px;border-radius:12px;background:#f5e9ee;display:grid;place-items:center;flex:none}
+.record-content{flex:1;min-width:0}
+.record-content strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.record-content p{font-size:11px;color:var(--muted);margin:4px 0 0;overflow-wrap:anywhere}
+.record-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.action-mini{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 9px;font-size:10px;color:#8b7881}
+.empty-state{padding:30px 16px;text-align:center;border:1px dashed #e7dce0;border-radius:18px;background:#fffaf9}
+.empty-state .empty-art{font-size:30px;margin-bottom:8px}
+.empty-state strong{display:block;font-size:13px}
+.empty-state p{font-size:11px;color:var(--muted);margin:5px 0 13px}
+.search-line{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.field{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 12px;color:var(--ink);width:100%;min-width:0;font-size:12px}
+.field.small{max-width:220px}
+.field-label{display:block;font-size:11px;color:#8c7d84;margin-bottom:6px;font-weight:650}
+.field-error{font-size:11px;color:#b45f78;line-height:1.45;margin:0;min-height:0}
+.field-error:not(:empty){margin-top:5px;padding:6px 9px;background:#fff1f3;border-radius:9px}
+.field[aria-invalid="true"]{border-color:#d98da2;background:#fff9fa}
+.form-group{min-width:0}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(50,39,45,.27);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:81;left:50%;bottom:0;transform:translate(-50%,105%);width:min(620px,100%);max-height:min(88vh,850px);overflow:auto;background:#fffdfa;border:1px solid var(--line);border-radius:25px 25px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(67,47,57,.16);transition:transform .25s ease,visibility .25s;visibility:hidden}
+.drawer.open{transform:translate(-50%,0);visibility:visible}
+.drawer-handle{width:42px;height:4px;border-radius:99px;background:#e6dce0;margin:0 auto 13px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.drawer-head h2{font-size:17px;margin:0}
+.drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drawer-actions{display:flex;gap:9px;margin-top:17px}
+.drawer-actions .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:120;background:#51484d;color:white;border-radius:99px;padding:10px 16px;font-size:12px;box-shadow:0 8px 25px rgba(0,0,0,.15);transition:.22s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast button{border:0;background:transparent;color:#f3d8e3;margin-left:8px;font-weight:700}
+.mobile-nav{display:none}
+.fab{position:fixed;right:20px;bottom:18px;z-index:30;border:0;border-radius:99px;background:#a9778e;color:white;padding:10px 14px;min-height:42px;white-space:nowrap;box-shadow:0 10px 25px rgba(154,104,127,.24);font-weight:700;font-size:11px;line-height:1.2}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.more-tile{border:1px solid var(--line);border-radius:17px;background:#fff;padding:14px;text-align:left;display:flex;align-items:center;gap:10px;min-width:0}
+.more-tile .tile-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;flex:none}
+.more-tile strong{font-size:12px;display:block}
+.more-tile small{font-size:10px;color:var(--muted);display:block}
+.mascot-wrap{display:flex;align-items:center;justify-content:center}
+.stat-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat-box{padding:12px;border-radius:15px;background:#fff;border:1px solid var(--line)}
+.stat-box strong{font-size:19px;display:block;color:#715c67}
+.stat-box small{font-size:10px;color:var(--muted)}
+.inline-note{font-size:10px;color:var(--muted)}
+.storage-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px solid #efdfc8;border-radius:14px;background:#fff8ed;color:#927451;font-size:11px;line-height:1.45}
+.storage-banner button{flex:none;border:1px solid #ead8bb;background:#fffdf8;border-radius:99px;padding:6px 10px;color:#927451;font-size:10px}
+.hidden{display:none!important}
+@media(max-width:1240px){
+ .app-shell{grid-template-columns:206px minmax(0,1fr)}
+ .sidebar{padding:18px 10px}
+ .brand{gap:8px;padding:2px 4px 13px}
+ .brand-mark{width:38px;height:38px}
+ .brand-name{font-size:14px}
+ .brand-sub{font-size:9px}
+ .nav-item{gap:8px;padding:10px 9px;font-size:12px}
+ .nav-icon{width:22px;font-size:16px}
+ .nav-count{display:none}
+ .rightbar{display:none}
+ .main{padding:0 18px 220px}
+}
+@media(max-width:760px){
+ body{font-size:14px}
+ .app-shell{display:block;min-height:100vh}
+ .sidebar,.rightbar{display:none!important}
+ .main{padding:0 15px calc(220px + env(safe-area-inset-bottom));}
+ .topbar{height:58px;margin-bottom:17px;border-bottom:1px solid #eee7e3}
+ .crumbs{font-size:11px}
+ .crumbs strong{font-size:12px}
+ .top-actions{gap:6px}
+ .global-search{width:132px;padding:8px 10px 8px 30px;font-size:11px}
+ .search-symbol{left:10px;top:7px}
+ .icon-btn{width:34px;height:34px}
+ .user-dot{width:32px;height:32px}
+ .page-head{margin-bottom:15px}
+ .page-title{font-size:20px}
+ .page-icon{width:40px;height:40px;border-radius:14px;font-size:19px}
+ .hero{border-radius:23px;padding:19px 18px;min-height:145px;margin-bottom:14px}
+ .hero-art{width:100px}
+ .hero h1{font-size:23px}
+ .hero p{font-size:11px}
+ .hero-actions{margin-top:12px}
+ .panel{padding:14px;border-radius:19px}
+ .grid.two,.grid.three,.grid.four{grid-template-columns:1fr}
+ .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .shortcut{padding:10px;gap:8px;border-radius:15px}
+ .shortcut-ico{width:33px;height:33px}
+ .module-overview{gap:7px}
+ .module-card{padding:10px 11px}
+ .week-strip{margin-right:-3px}
+ .course-card{padding:11px}
+ .more-grid{grid-template-columns:1fr 1fr}
+ .knowledge-wall{grid-template-columns:1fr 1fr}
+ .page-head .btn{padding:8px 11px}
+ .drawer{width:100%;padding:12px 16px calc(22px + env(safe-area-inset-bottom))}
+ .drawer-grid{grid-template-columns:1fr 1fr}
+ .fab{right:14px;bottom:calc(88px + env(safe-area-inset-bottom));padding:10px 13px;min-height:40px;font-size:11px}
+ .mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;bottom:0;z-index:40;padding:7px 8px calc(9px + env(safe-area-inset-bottom));background:rgba(255,253,250,.97);border-top:1px solid var(--line);backdrop-filter:blur(14px);min-height:72px}
+ .mobile-nav button{border:0;background:transparent;color:#988890;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:5px 2px;min-width:0;min-height:54px;font-size:10px;line-height:1.25;white-space:nowrap}
+ .mobile-nav button .nav-emoji{display:block;font-size:19px;line-height:1;min-height:20px}
+ .mobile-nav button .nav-caption{display:block;line-height:1.25;white-space:nowrap;font-size:10px}
+ .mobile-nav button.active{color:#a66f86;font-weight:750}
+ .toast{bottom:calc(148px + env(safe-area-inset-bottom))}
+ .search-line{gap:7px}
+ .field.small{max-width:none;flex:1}
+ .record-actions .action-mini{padding:6px 10px}
+ .stat-pair{gap:7px}
+ .word-card{min-height:165px}
+}
+@media(max-width:380px){
+ .main{padding-left:12px;padding-right:12px;padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+ .global-search{width:112px}
+ .shortcut{padding:9px 7px}
+ .shortcut strong{font-size:11px}
+ .hero-art{width:84px}
+ .drawer-grid{grid-template-columns:1fr}
+ .more-grid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar">
+  <div class="brand">
+   <div class="brand-mark" id="brandMark"></div>
+   <div class="brand-copy"><div class="brand-name">麻薯工作台</div><div class="brand-sub">MOCHI WORKBENCH</div></div>
+  </div>
+  <div class="nav-label">我的空间</div>
+  <nav class="side-nav" id="sideNav"></nav>
+  <div class="sidebar-bottom">
+   <button class="nav-item" data-action="open-more"><span class="nav-icon">⚙</span><span class="nav-text">设置与更多</span></button>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div class="crumbs" id="crumbs"><span>我的空间</span><span>›</span><strong>今日概览</strong></div>
+   <div class="top-actions">
+    <div class="search-wrap"><span class="search-symbol">⌕</span><input class="global-search" id="globalSearch" type="search" placeholder="搜索记录、笔记…" autocomplete="off"></div>
+    <button class="icon-btn" data-action="open-more" aria-label="设置">⚙</button>
+    <div class="user-dot" title="麻薯">🐰</div>
+   </div>
+  </header>
+  <div id="searchOverlay" class="panel hidden" style="position:relative;z-index:20;margin:-10px 0 16px"></div>
+  <div class="page" id="page"></div>
+ </main>
+ <aside class="rightbar" id="rightbar"></aside>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="底部主导航">
+ <button data-action="go-home" class="active"><span class="nav-emoji">⌂</span><span class="nav-caption">首页</span></button>
+ <button data-action="go-dance"><span class="nav-emoji">🩰</span><span class="nav-caption">舞蹈</span></button>
+ <button data-action="go-fitness"><span class="nav-emoji">✿</span><span class="nav-caption">健身</span></button>
+ <button data-action="go-jobs"><span class="nav-emoji">♡</span><span class="nav-caption">求职</span></button>
+ <button data-action="open-more"><span class="nav-emoji">☷</span><span class="nav-caption">更多</span></button>
+</nav>
+<button class="fab" data-action="quick-add">＋ 快速记录</button>
+<div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
+<section class="drawer" id="drawer" aria-label="记录编辑抽屉"></section>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+<script>
 "use strict";
-const $=s=>document.querySelector(s), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2), today=()=>new Date().toLocaleDateString("sv-SE"), states=["待开始","进行中","已完成"];
-const groups=[
-["home","🏠","首页",["今日工作台","任务管理","日历日程","习惯打卡","个人复盘","长期目标"]],
-["career","💻","职业",["求职管理","简历管理","面试中心","技术学习","开发项目","GitHub管理"]],
-["english","📚","英语",["学习计划","单词本","听力训练","口语训练","阅读训练","语法学习","雅思备考"]],
-["life","🌷","生活",["生活事务","家庭管理","家务管理","出行旅行","生活日记","心愿清单"]],
-["money","🛍️","财务",["日常记账","预算管理","资产管理","购物清单","订单管理","消费分析"]],
-["health","🩰","运动",["健康记录","健身管理","舞蹈管理","饮食管理","睡眠记录","运动统计"]],
-["create","🎨","创作",["栗子不瞎忙","山茶姐说两句","花现柚妮","选题灵感库","创作流水线","运营数据"]],
-["knowledge","🧠","知识",["个人档案","个人知识库","AI工具箱","提示词库","skills管理","mcp管理","自动化中心"]],
-["inbox","📥","收集箱",["快速记录"]],["media","📷","相册",["个人相册"]],["pet","🐰","宠物",["宠物小屋"]],["custom","🧩","DIY",["模块管理"]],["archive","📦","归档",["历史归档","回收站"]],["settings","⚙️","设置",["全局设置"]]];
-const fields={
-"求职管理":[["公司","text"],["薪资","text"],["招聘链接","url"],["面试日期","date"],["地点","text"]],
-"简历管理":[["岗位方向","text"],["版本","text"],["附件链接","url"]],
-"面试中心":[["公司","text"],["问题","textarea"],["参考答案","textarea"]],
-"技术学习":[["技术方向","text"],["学习分钟","number"],["资料链接","url"]],
-"开发项目":[["仓库链接","url"],["进度%","number"],["部署地址","url"]],
-"单词本":[["释义","text"],["音标","text"],["例句","textarea"]],
-"日常记账":[["金额","number"],["收支","select",["支出","收入"]],["分类","text"]],
-"预算管理":[["预算金额","number"],["分类","text"]],
-"资产管理":[["余额","number"],["账户","text"]],
-"购物清单":[["预计金额","number"],["商品链接","url"]],
-"订单管理":[["订单号","text"],["金额","number"],["物流","text"]],
-"舞蹈管理":[["舞种","text"],["基本功/ISO/学舞","select",["基本功","ISO","学舞GET","复习"]],["练习分钟","number"],["视频链接","url"]],
-"健身管理":[["动作","text"],["组数","number"],["重量kg","number"],["练习分钟","number"]],
-"睡眠记录":[["睡眠小时","number"]],"饮食管理":[["食物","text"],["饮水ml","number"]],
-"学习计划":[["学习分钟","number"]],"听力训练":[["学习分钟","number"],["资料链接","url"]],"口语训练":[["学习分钟","number"]],"阅读训练":[["学习分钟","number"],["生词","textarea"]],
-"内容创作":[["发布平台","text"]],"创作流水线":[["发布平台","text"],["发布链接","url"]],"个人知识库":[["来源链接","url"]],"提示词库":[["提示词","textarea"]]};
-const key="mochi-workbench-v1";let db;try{db=JSON.parse(localStorage.getItem(key))||{}}catch{db={}}if(!Array.isArray(db.records))db.records=[];db.custom=Array.isArray(db.custom)?db.custom:[];db.views=db.views||{};db.extra=db.extra||{};db.pet=db.pet||{name:"麻薯",kind:"🐰",points:0,earned:[]};db.pet.earned=Array.isArray(db.pet.earned)?db.pet.earned:[];db.settings=db.settings||{dark:false,widgets:["任务","学习","收支","宠物"]};let group="home",page="今日工作台",selected=null,month=new Date(),toastTimer,photoURLs=[];
-function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{toast("本地保存失败，请导出备份或释放空间");return false}}
-function toast(s){let t=$("#toast");t.textContent=s;t.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add("hidden"),2600)}
-function allGroups(){return [...groups,...db.custom.map(m=>[m.id,m.icon||"✨",m.name,m.pages])]}
-function defs(p){return [...(Object.hasOwn(fields,p)?fields[p]:[]),...(Object.hasOwn(db.extra,p)?db.extra[p]:[])]}
-function records(p){return db.records.filter(r=>!r.deleted&&!r.archived&&r.page===p)}
-function renderNav(){const g=allGroups().find(x=>x[0]===group)||groups[0];$("#rail").innerHTML=allGroups().map(x=>'<button data-group="'+esc(x[0])+'" class="'+(group===x[0]?'active':'')+'"><span class="emoji">'+esc(x[1])+'</span>'+esc(x[2])+'</button>').join("");let b=g[3].map(p=>'<button data-page="'+esc(p)+'" class="'+(page===p?'active':'')+'">'+esc(p)+'</button>').join("");$("#side").innerHTML='<h2>'+esc(g[1]+" "+g[2])+'</h2>'+b;$("#subnav").innerHTML=b;$("#heading").textContent=page}
-function navigate(g,p){rawPage=null;group=g;page=p||allGroups().find(x=>x[0]===g)?.[3][0]||"今日工作台";selected=null;$("#search").value="";render()}
-function mascot(){return '<img class="mascot" src="./icon.svg" alt="原创麻薯兔">'}
-function render(){document.body.classList.toggle("dark",!!db.settings.dark);renderNav();for(let u of photoURLs)URL.revokeObjectURL(u);photoURLs=[];if(page==="今日工作台")return home();if(page==="全局设置")return settings();if(page==="模块管理")return custom();if(page==="宠物小屋")return pet();if(page==="个人相册")return photos();if(page==="自动化中心")return rulePage();if(page==="回收站"||page==="历史归档")return archive();if(renderSpecial())return;return collection()}
-function home(){let tasks=records("任务管理"),done=tasks.filter(r=>r.status==="已完成").length,learning=db.records.filter(r=>!r.deleted&&!r.archived&&r.date===today()).reduce((a,r)=>a+(Number(r.data?.["学习分钟"])||0),0),spend=records("日常记账").filter(r=>r.date?.slice(0,7)===today().slice(0,7)&&r.data?.["收支"]!=="收入").reduce((a,r)=>a+(Number(r.data?.["金额"])||0),0);let widgets={"任务":done+" / "+tasks.length,"学习":learning+" min","收支":"¥ "+spend.toFixed(2),"宠物":"Lv. "+(1+Math.floor(db.pet.points/50))};$("#workspace").innerHTML='<section class="card hero"><div><small>'+today()+'</small><h2>今天也是值得记录的一天 ♡</h2><p class="muted">欢迎来到你的私人小天地</p><div class="progress" style="margin-top:12px"><span style="width:'+(tasks.length?done/tasks.length*100:0)+'%"></span></div></div>'+mascot()+'</section><div class="grid">'+db.settings.widgets.filter(k=>k in widgets).map(k=>'<div class="card"><small>'+esc(k)+'</small><div class="stat">'+esc(widgets[k])+'</div></div>').join("")+'</div><section class="card" style="margin-top:14px"><div class="row between"><h2>今日任务</h2><button data-go="home|任务管理">查看全部</button></div>'+quick("任务管理","随手添加任务")+tasks.filter(r=>r.date===today()).map(r=>'<div class="row"><input type="checkbox" data-check="'+r.id+'" '+(r.status==="已完成"?"checked":"")+'><span>'+esc(r.title)+'</span></div>').join("")+(tasks.length?"":'<p class="muted">还没有任务，先记下一件小事吧。</p>')+'</section><section class="card"><h2>近期记录</h2>'+db.records.filter(r=>!r.deleted&&!r.archived).slice().reverse().slice(0,6).map(r=>'<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>'+esc(r.title)+'</span><small>'+esc(r.page)+'</small></div>').join("")+'</section><div class="notice">当前版本：本地数据模式。私人账号、云同步和原生安装包尚未接入。</div>'}
-function quick(p,placeholder){return '<form class="quick" data-add="'+esc(p)+'"><input name="title" placeholder="'+esc(placeholder||"输入名称即可新增，其他字段稍后补充")+'" required maxlength="300" autocomplete="off"><button class="primary" type="submit">＋ 添加</button></form>'}
-function inputField(r,k,t,opts,compact=false){let v=k==="title"?r.title:k==="status"?r.status:k==="date"?r.date:k==="note"?r.note:r.data?.[k];let a=' data-id="'+esc(r.id)+'" data-field="'+esc(k)+'" aria-label="'+esc(k)+'"';if(t==="select")return '<select'+a+'><option value="">未设置</option>'+opts.map(x=>'<option '+(v===x?'selected':'')+'>'+esc(x)+'</option>').join("")+'</select>';if(t==="textarea"&&!compact)return '<textarea'+a+' rows="4">'+esc(v)+'</textarea>';return '<input'+a+' type="'+(t==="number"?"number":t==="date"?"date":"text")+'" value="'+esc(v)+'" placeholder="未填写">'}
-function openButton(r){return '<button class="titlelink" data-open="'+esc(r.id)+'">'+esc(r.title)+'</button>'}
-function collection(){let q=$("#search").value.trim().toLowerCase(),rs=filtered(page,records(page).filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q))),v=db.views[page]||"表格",f=defs(page),sel=rs.find(r=>r.id===selected),out="";if(page==="日历日程"&&!db.views[page])v="日历";if(v==="表格")out='<div class="scrolltable"><table><thead><tr><th>名称</th><th>状态</th><th>日期</th>'+f.map(x=>'<th>'+esc(x[0])+'</th>').join("")+'</tr></thead><tbody>'+rs.map(r=>'<tr><td>'+openButton(r)+'</td><td>'+inputField(r,"status","select",states,true)+'</td><td>'+inputField(r,"date","date",null,true)+'</td>'+f.map(x=>'<td>'+inputField(r,...x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';if(v==="卡片")out='<div class="grid">'+rs.map(r=>'<div class="item">'+openButton(r)+'<p class="muted">'+esc(r.status+" · "+r.date)+'</p><p>'+esc(r.note||"")+'</p></div>').join("")+'</div>';if(v==="看板")out='<div class="board">'+states.map(s=>'<section class="lane" data-lane="'+s+'"><h3>'+s+'</h3>'+rs.filter(r=>r.status===s).map(r=>'<div class="item" draggable="true" data-drag="'+r.id+'">'+openButton(r)+inputField(r,"status","select",states)+'</div>').join("")+'</section>').join("")+'</div>';if(v==="日历"){let y=month.getFullYear(),m=month.getMonth(),start=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();out='<div class="row between"><button data-month="-1">‹</button><h3>'+y+"年"+(m+1)+'月</h3><button data-month="1">›</button></div><div class="calendar">'+["日","一","二","三","四","五","六"].map(d=>'<small>'+d+'</small>').join("")+Array.from({length:start},()=>'<div></div>').join("")+Array.from({length:n},(_,i)=>{let d=y+"-"+String(m+1).padStart(2,"0")+"-"+String(i+1).padStart(2,"0");return '<div class="day '+(d===today()?"today":"")+'">'+(i+1)+rs.filter(r=>r.date===d).map(openButton).join("")+'</div>'}).join("")+'</div>'}let detail=sel?'<aside class="card detailpane stack"><div class="row between"><h3>记录详情</h3><button data-close>×</button></div><label>名称'+inputField(sel,"title","text")+'</label><label>状态'+inputField(sel,"status","select",states)+'</label><label>日期'+inputField(sel,"date","date")+'</label>'+f.map(x=>'<label>'+esc(x[0])+inputField(sel,...x)+'</label>').join("")+'<label>备注'+inputField(sel,"note","textarea")+'</label><small>离开输入框后自动保存</small><div class="row"><button data-archive="'+sel.id+'">归档</button><button class="danger" data-delete="'+sel.id+'">移至回收站</button></div></aside>':"";$("#workspace").innerHTML='<div class="split '+(sel?"detail":"")+'"><section class="card"><div class="row between"><h2>'+esc(page)+'</h2><small>'+rs.length+' 条记录</small></div>'+quick(page)+filterToolbar(page)+'<div class="toolbar">'+["表格","卡片","看板","日历"].map(x=>'<button data-view="'+x+'" class="'+(v===x?"active":"")+'">'+x+'</button>').join("")+'</div>'+out+(!rs.length?'<div class="empty">暂无记录 · 从上方快速新增</div>':'')+'</section>'+detail+'</div>';if(sel&&innerWidth<=900)requestAnimationFrame(()=>$(".detailpane")?.scrollIntoView({block:"nearest"}))}
-function add(p,title){let r={id:uid(),page:p,title,status:"待开始",date:today(),note:"",data:{},created:Date.now()};if(p==="日常记账")r.data["收支"]="支出";db.records.push(r);if(save()){render();toast("已新增")}}
-function update(id,k,v){let r=db.records.find(x=>x.id===id);if(!r)return;if(k==="title"&&!v.trim()){toast("名称不能为空");render();return}if(["title","status","date","note"].includes(k))r[k]=v;else{r.data=r.data||{};r.data[k]=v}if(k==="status"&&v==="已完成"&&!db.pet.earned.includes(id)){db.pet.points+=5;db.pet.earned.push(id)}applyRules(r,k);if(save()){if(k==="status"||k==="date"||k==="title"||k==="面试日期"||k==="求职阶段")render();toast("已保存")}}
-function pet(){let lv=1+Math.floor(db.pet.points/50);$("#workspace").innerHTML='<section class="card hero"><div><h2>'+esc(db.pet.name)+'的小窝</h2><p>Lv. '+lv+' · '+db.pet.points+' 经验</p><div class="progress"><span style="width:'+db.pet.points%50*2+'%"></span></div><small>完成记录首次奖励5经验，不打卡也不会扣分。</small></div><div style="font-size:64px">'+esc(db.pet.kind)+'</div></section><section class="card stack"><h2>宠物DIY</h2><label>名字 <input id="petName" value="'+esc(db.pet.name)+'"></label><div class="row">'+["🐰","🐱","🐻","🐹","🐶"].map(x=>'<button data-pet="'+x+'">'+x+'</button>').join("")+'</div><div class="row"><button data-pat>摸摸头 ♡</button><button data-feed>喂一颗小零食</button></div></section><p class="notice">装扮商店、房间编辑和奖励流水将在后续版本完成。</p>'}
-function custom(){ $("#workspace").innerHTML='<section class="card"><h2>创建自定义模块</h2><form class="quick" id="newModule"><input name="title" placeholder="模块名称" required maxlength="25"><button class="primary">创建</button></form><p class="muted">默认生成一个数据表，支持添加字段和切换视图。</p></section>'+db.custom.map(m=>'<section class="card"><h3>'+esc(m.name)+'</h3>'+m.pages.map(p=>'<div class="row between"><span>'+esc(p)+'</span><button data-go="'+esc(m.id+"|"+p)+'">打开</button></div>').join("")+'<form class="quick" data-newtable="'+m.id+'"><input name="title" placeholder="新数据表名称" required><button>添加数据表</button></form></section>').join("")+'<section class="card"><h2>字段管理</h2><form id="newField" class="stack"><label>数据表 <select name="page">'+allGroups().flatMap(g=>g[3]).filter(p=>!["今日工作台","全局设置","模块管理","宠物小屋","个人相册","回收站","历史归档"].includes(p)).map(p=>'<option>'+esc(p)+'</option>').join("")+'</select></label><div class="row"><input class="grow" name="field" required placeholder="字段名称"><select name="type"><option value="text">文本</option><option value="number">数字</option><option value="date">日期</option><option value="textarea">长文本</option><option value="url">链接</option></select><button>添加字段</button></div></form></section>'}
-function archive(){let del=page==="回收站",rs=db.records.filter(r=>del?r.deleted:r.archived&&!r.deleted);$("#workspace").innerHTML='<section class="card stack"><h2>'+page+'</h2>'+rs.map(r=>'<div class="row between"><span>'+esc(r.title)+" · "+esc(r.page)+'</span><button data-restore="'+r.id+'">恢复</button></div>').join("")+(!rs.length?'<div class="empty">暂无记录</div>':'')+'</section>'}
-function settings(){$("#workspace").innerHTML='<section class="card stack"><h2>外观与首页</h2><label><input type="checkbox" id="dark" '+(db.settings.dark?"checked":"")+'> 深色模式</label><p class="muted">显示首页组件</p>'+["任务","学习","收支","宠物"].map(k=>'<label><input type="checkbox" data-widget="'+k+'" '+(db.settings.widgets.includes(k)?"checked":"")+'> '+k+'</label>').join("")+'<div class="row"><button data-reorder>轮换组件顺序</button></div></section><section class="card stack"><h2>数据与备份</h2><p class="notice">此版记录保存在当前浏览器。没有账号、在线同步或云相册。请定期导出备份；清理站点数据会删除本地记录。</p><div class="row"><button data-export>导出 JSON</button><button data-import>导入 JSON</button></div><small>JSON仅包含文本记录和配置，不包含相册照片。</small></section><section class="card"><h2>AI助手</h2><p class="muted">预留入口，尚未接入模型。</p></section>'}
-let photoDB;function openPhotos(){if(!photoDB)photoDB=new Promise((resolve,reject)=>{let r=indexedDB.open("mochi-media-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("photos",{keyPath:"id"});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return photoDB}
-async function photoOp(mode,fn){let d=await openPhotos();return new Promise((resolve,reject)=>{let tx=d.transaction("photos",mode),r=fn(tx.objectStore("photos"));tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}
-async function photos(){$("#workspace").innerHTML='<section class="card stack"><h2>私人相册</h2><div class="notice">照片仅保存在当前设备浏览器 IndexedDB，尚未上传云端。只读取你主动选择的图片。</div><label>选择照片 <input type="file" id="photos" accept="image/*" multiple></label><div class="grid" id="photogrid"></div></section>';try{let list=await photoOp("readonly",s=>s.getAll());if(page!=="个人相册")return;$("#photogrid").innerHTML=list.map(p=>{let url=URL.createObjectURL(p.file);photoURLs.push(url);return '<div class="item"><a href="'+url+'" target="_blank" rel="noopener"><img class="photo" src="'+url+'" alt="'+esc(p.name)+'"></a><small>'+esc(p.name)+'</small><div class="row"><a href="'+url+'" download="'+esc(p.name)+'">下载</a><button data-photo-delete="'+p.id+'">移除</button></div></div>'}).join("")||'<p class="muted">暂无照片</p>'}catch{toast("无法读取本地相册")}}
-document.addEventListener("click",async e=>{let b=e.target.closest("button");if(!b)return;let d=b.dataset;if(d.group)return navigate(d.group);if(d.page)return navigate(group,d.page);if(d.go){let [g,p]=d.go.split("|");return navigate(g,p)}if(b.id==="homeSettings")return navigate("settings");if(d.view){db.views[page]=d.view;selected=null;save();render()}if(d.open){selected=d.open;render()}if("close"in d){selected=null;render()}if(d.month){month=new Date(month.getFullYear(),month.getMonth()+Number(d.month),1);render()}if(d.archive||d.delete||d.restore){let r=db.records.find(x=>x.id===(d.archive||d.delete||d.restore));if(!r)return;if(d.archive)r.archived=true;if(d.delete)r.deleted=true;if(d.restore){r.deleted=false;r.archived=false}selected=null;save();render();toast("已更新，可在归档或回收站恢复")}if(d.pet){db.pet.kind=d.pet;save();render()}if("pat"in d)toast(db.pet.name+" 蹭了蹭你的手 ♡");if("feed"in d)toast(db.pet.name+" 开心地吃掉了零食");if("reorder"in d){if(db.settings.widgets.length>1)db.settings.widgets.push(db.settings.widgets.shift());save();render()}if("export"in d){let u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=u;a.download="mochi-backup-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}if("import"in d)$("#import").click();if(d.photoDelete){try{await photoOp("readwrite",s=>s.delete(d.photoDelete));if(page==="个人相册")photos()}catch{toast("移除失败")}}});
-document.addEventListener("submit",e=>{e.preventDefault();let f=e.target,v=new FormData(f),t=String(v.get("title")||"").trim();if(f.dataset.add&&t){add(f.dataset.add,t);return}if(f.id==="newModule"&&t){if(["__proto__","constructor","prototype"].includes(t)||allGroups().some(g=>g[2]===t||g[3].includes(t))){toast("名称已存在");return}db.custom.push({id:uid(),name:t,icon:"✨",pages:[t]});save();render()}if(f.dataset.newtable&&t){if(["__proto__","constructor","prototype"].includes(t)||allGroups().some(g=>g[3].includes(t))){toast("数据表名称已存在");return}db.custom.find(m=>m.id===f.dataset.newtable).pages.push(t);save();render()}if(f.id==="newField"){let p=String(v.get("page")),k=String(v.get("field")).trim(),type=String(v.get("type"));if(!k||["title","status","date","note","__proto__","constructor","prototype"].includes(k)||defs(p).some(x=>x[0]===k)){toast("字段名称无效或已存在");return}(db.extra[p]??=[]).push([k,type]);save();render();toast("字段已添加")}});
-document.addEventListener("change",async e=>{let x=e.target,d=x.dataset;if(d.id&&d.field)update(d.id,d.field,x.value);if(d.check)update(d.check,"status",x.checked?"已完成":"待开始");if(x.id==="petName"){db.pet.name=x.value.trim()||"麻薯";save();render()}if(x.id==="dark"){db.settings.dark=x.checked;save();render()}if(d.widget){db.settings.widgets=x.checked?[...db.settings.widgets,d.widget]:db.settings.widgets.filter(k=>k!==d.widget);save();render()}if(x.id==="photos"){let n=0;try{for(let file of x.files){if(!file.type.startsWith("image/"))continue;await photoOp("readwrite",s=>s.put({id:uid(),name:file.name,file}));n++}toast("已保存 "+n+" 张本地照片")}catch{toast("部分照片保存失败，检查存储空间")}if(page==="个人相册")photos()}if(x.id==="import"&&x.files[0]){try{let b=JSON.parse(await x.files[0].text());if(!Array.isArray(b.records)||!b.records.every(r=>typeof r.title==="string"&&typeof r.id==="string"&&/^[a-zA-Z0-9_-]{1,100}$/.test(r.id)&&typeof r.page==="string"&&typeof r.date==="string"&&states.includes(r.status)&&typeof r.note==="string"&&r.data&&typeof r.data==="object"&&!Array.isArray(r.data)))throw Error();let old=new Set(db.records.map(r=>r.id));db.records.push(...b.records.filter(r=>!old.has(r.id)));save();render();toast("已合并备份记录，未覆盖现有记录")}catch{toast("备份格式错误")}x.value=""}});
-$("#search").addEventListener("input",globalSearch);
-document.addEventListener("dragstart",e=>{let el=e.target.closest("[data-drag]");if(el)e.dataTransfer.setData("text/plain",el.dataset.drag)});document.addEventListener("dragover",e=>{if(e.target.closest("[data-lane]"))e.preventDefault()});document.addEventListener("drop",e=>{let l=e.target.closest("[data-lane]");if(l){e.preventDefault();update(e.dataTransfer.getData("text/plain"),"status",l.dataset.lane)}});
-
-// V0.2: configurable local rules and record filtering.
-db.filters=db.filters||{};db.rules=Array.isArray(db.rules)?db.rules:[];db.ruleRuns=Array.isArray(db.ruleRuns)?db.ruleRuns:[];
-const builtinRules=[{id:"interview",name:"面试日期同步日程",source:"求职管理",field:"面试日期",value:"",target:"日历日程",mode:"date",enabled:true}];
-if(!db.rulesInitialized){db.rules.push(...builtinRules);db.rulesInitialized=true;save()}
-function applyRules(r,field){if(r.generatedBy)return;for(const rule of db.rules){if(!rule.enabled||rule.source!==r.page||rule.field!==field)continue;const value=field==="status"?r.status:r.data?.[field];const existing=db.records.find(x=>x.generatedBy===rule.id&&x.sourceId===r.id&&!x.deleted);if(rule.mode==="date"){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||"")){if(existing)existing.archived=true;continue}if(existing){existing.date=value;existing.title="面试："+r.title;existing.archived=false}else db.records.push({id:uid(),page:rule.target,title:"面试："+r.title,status:"待开始",date:value,note:"关联来源："+r.page,data:{},created:Date.now(),generatedBy:rule.id,sourceId:r.id});}else{if(value!==rule.value||existing)continue;db.records.push({id:uid(),page:rule.target,title:r.title,status:"待开始",date:today(),note:"自动关联："+r.page,data:{},created:Date.now(),generatedBy:rule.id,sourceId:r.id})}db.ruleRuns.unshift({id:uid(),name:rule.name,time:new Date().toISOString(),source:r.title});db.ruleRuns=db.ruleRuns.slice(0,100)}}
-function rulePage(){const pages=allGroups().flatMap(g=>g[3]).filter(p=>!["今日工作台","全局设置","模块管理","宠物小屋","个人相册","回收站","历史归档","自动化中心"].includes(p));const options=pages.map(p=>'<option>'+esc(p)+'</option>').join("");$("#workspace").innerHTML='<section class="card stack"><h2>联动规则</h2><p class="notice">本地规则在编辑时执行，生成记录保留来源标记，不递归触发。</p>'+db.rules.map(r=>'<div class="row between"><span>'+esc(r.name)+' · '+esc(r.source)+' → '+esc(r.target)+'</span><label><input type="checkbox" data-rule="'+esc(r.id)+'" '+(r.enabled?"checked":"")+'> 启用</label></div>').join("")+'<h3>新建完成状态联动</h3><form id="newRule" class="stack"><input name="title" placeholder="规则名称" required><label>来源数据表 <select name="source">'+options+'</select></label><label>目标数据表 <select name="target">'+options+'</select></label><small>来源记录首次标记已完成后，在目标表创建一条待开始记录。</small><button class="primary">创建规则</button></form></section><section class="card stack"><h2>执行记录</h2>'+db.ruleRuns.map(r=>'<div class="row between"><span>'+esc(r.name)+" · "+esc(r.source)+'</span><small>'+esc(r.time.slice(0,16).replace("T"," "))+'</small></div>').join("")+(!db.ruleRuns.length?'<p class="muted">暂无执行记录</p>':'')+'</section>'}
-function globalSearch(){let q=$("#search").value.trim().toLowerCase();if(!q)return render();let rs=db.records.filter(r=>!r.deleted&&!r.archived&&JSON.stringify(r).toLowerCase().includes(q));$("#workspace").innerHTML='<section class="card stack"><div class="row between"><h2>全局搜索</h2><button data-clearsearch>返回</button></div>'+rs.map(r=>'<div class="row between"><button class="titlelink" data-result="'+esc(r.id)+'">'+esc(r.title)+'</button><small>'+esc(r.page)+'</small></div>').join("")+(!rs.length?'<div class="empty">没有匹配的记录</div>':'')+'</section>'}
-function filtersFor(p){return db.filters[p]||{status:"",sort:"new"}}
-function filterToolbar(p){let f=filtersFor(p);return '<div class="toolbar"><select aria-label="状态筛选" id="filterStatus"><option value="">全部状态</option>'+states.map(x=>'<option '+(f.status===x?"selected":"")+'>'+x+'</option>').join("")+'</select><select aria-label="排序" id="filterSort">'+[["new","最近新增"],["old","最早新增"],["date","日期升序"],["name","名称排序"]].map(x=>'<option value="'+x[0]+'" '+(f.sort===x[0]?"selected":"")+'>'+x[1]+'</option>').join("")+'</select><button data-csv>导出 CSV</button></div>'}
-function filtered(p,rs){let f=filtersFor(p);return rs.filter(r=>!f.status||r.status===f.status).sort((a,b)=>f.sort==="old"?a.created-b.created:f.sort==="date"?a.date.localeCompare(b.date):f.sort==="name"?a.title.localeCompare(b.title,"zh-CN"):b.created-a.created)}
-function csvExport(){const keys=["名称","状态","日期",...defs(page).map(x=>x[0]),"备注"],cell=v=>{let z=String(v??"");if(/^[=+@\-\t\r]/.test(z))z="'"+z;return '"'+z.replace(/"/g,'""')+'"'};let body=[keys,...filtered(page,records(page)).map(r=>[r.title,r.status,r.date,...defs(page).map(x=>r.data?.[x[0]]),r.note])].map(row=>row.map(cell).join(",")).join("\r\n");let u=URL.createObjectURL(new Blob(["\ufeff"+body],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=page+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-document.addEventListener("change",e=>{let x=e.target;if(x.id==="filterStatus"||x.id==="filterSort"){let f=db.filters[page]=filtersFor(page);f[x.id==="filterStatus"?"status":"sort"]=x.value;selected=null;save();render()}if(x.dataset.rule){let r=db.rules.find(r=>r.id===x.dataset.rule);if(r){r.enabled=x.checked;save();toast("规则已更新")}}});
-document.addEventListener("submit",e=>{if(e.target.id!=="newRule")return;let f=new FormData(e.target),source=String(f.get("source")),target=String(f.get("target"));if(source===target){toast("来源和目标不能相同");return}db.rules.push({id:uid(),name:String(f.get("title")).trim(),source,target,field:"status",value:"已完成",mode:"status",enabled:true});save();render();toast("联动规则已创建")});
-document.addEventListener("click",e=>{let d=e.target.closest("button")?.dataset;if(!d)return;if("csv"in d)csvExport();if("clearsearch"in d){$("#search").value="";render()}if(d.result){let r=db.records.find(r=>r.id===d.result),g=allGroups().find(g=>g[3].includes(r?.page));if(g&&r){navigate(g[0],r.page);selected=r.id;render()}}});
-
-
-/* V0.3 dedicated workflows; the shared collection is a secondary data-management view. */
-const specialPages=new Set(["任务管理","日历日程","日常记账","生活日记","个人复盘","舞蹈管理","健身管理","饮食管理","睡眠记录","单词本","求职管理","学习计划","技术学习","购物清单","习惯打卡"]);
-let rawPage=null,specialDate=today();
-const sorted=p=>records(p).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
-const val=(r,k)=>r.data?.[k]??"";
-const num=(r,k)=>Number(val(r,k))||0;
-const sum=(rs,k)=>rs.reduce((n,r)=>n+num(r,k),0);
-const safeMoney=n=>"¥"+Number(n).toFixed(2);
-const section=(heading,body)=>'<section class="card stack"><h2>'+esc(heading)+'</h2>'+body+'</section>';
-const metric=(label,value,tone="pink")=>'<div class="metric '+tone+'"><small>'+esc(label)+'</small><div class="stat">'+esc(value)+'</div></div>';
-const stats=(...items)=>'<div class="specialstats">'+items.join("")+'</div>';
-const field=(label,name,placeholder="",type="text",value="",required=false)=>'<label class="specialfield">'+esc(label)+'<input name="'+esc(name)+'" type="'+type+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" '+(required?"required":"")+(type==="number"?' min="0" step="any"':"")+'></label>';
-const textArea=(label,name,placeholder="")=>'<label class="specialfield">'+esc(label)+'<textarea name="'+esc(name)+'" rows="4" placeholder="'+esc(placeholder)+'"></textarea></label>';
-function choices(name,values,initial=""){return '<div class="chips" role="group" aria-label="'+esc(name)+'"><input type="hidden" name="'+esc(name)+'" value="'+esc(initial)+'">'+values.map(([v,l])=>'<button type="button" data-pick="'+esc(name)+'" data-value="'+esc(v)+'" class="'+(v===initial?"chosen":"")+'">'+esc(l)+'</button>').join("")+'</div>'}
-function specialForm(p,body,button){return '<form class="stack specialform" data-special="'+esc(p)+'">'+body+'<button type="submit" class="primary full">'+esc(button)+'</button></form>'}
-const dated=()=>field("日期","date","","date",today());
-const optionalNote=()=>field("备注（选填）","note","随手记一点…");
-const two=(...x)=>'<div class="twocol">'+x.join("")+'</div>';
-const emptyMsg=msg=>'<div class="empty cuteempty">🌷<br>'+esc(msg)+'</div>';
-function recordLine(r,emoji,detail,amount="",check=false){return '<div class="specialline">'+(check?'<input aria-label="完成 '+esc(r.title)+'" type="checkbox" data-check="'+esc(r.id)+'" '+(r.status==="已完成"?"checked":"")+'>':'<span class="recordemoji">'+emoji+'</span>')+'<div class="grow"><button class="titlelink '+(check&&r.status==="已完成"?"done":"")+'" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><div class="muted tiny">'+esc(detail)+'</div></div>'+(amount?'<b class="accent">'+esc(amount)+'</b>':'')+'<button class="quiet" data-delete="'+esc(r.id)+'" aria-label="移至回收站">×</button></div>'}
-function listSection(title,rs,mapper,empty="还没有记录，先记下一件小事吧。"){return section(title,rs.length?rs.map(mapper).join(""):emptyMsg(empty))}
-function historyByDate(rs,mapper){let days=[...new Set(rs.map(r=>r.date))];return days.map(d=>'<div class="dategroup"><small>'+esc(d||"未设置日期")+'</small>'+rs.filter(r=>r.date===d).map(mapper).join("")+'</div>').join("")}
-function specialHeader(icon,subtitle){return themeHeading(icon,page,subtitle)}
-function showSpecial(body,icon,subtitle){$("#workspace").innerHTML='<div class="specialwrap">'+specialHeader(icon,subtitle)+body+'</div>';return true}
-function tasksPage(habit=false){let rs=sorted(page),open=rs.filter(r=>r.status!=="已完成"),done=rs.filter(r=>r.status==="已完成"),pct=rs.length?Math.round(done.length/rs.length*100):0;return showSpecial(stats(metric(habit?"今日已打卡":"待完成",habit?done.filter(r=>r.date===today()).length:open.length),metric("已完成",done.length,"green"),metric("完成进度",pct+"%","cream"))+section(habit?"🌱 添加习惯":"✨ 添加待办",specialForm(page,field(habit?"习惯名称":"要做什么呢？","title",habit?"喝水、阅读、早睡…":"今天想完成什么？","text","",true)+two(dated(),choices("优先级",[["高","🔴 高"],["中","🌸 中"],["低","🍃 低"]],"中")),habit?"＋ 添加习惯":"＋ 添加待办"))+listSection(habit?"待打卡":"☀️ 待完成",open,r=>recordLine(r,"",r.date+" · "+(val(r,"优先级")||"中"),"",true))+listSection("✅ 已完成",done,r=>recordLine(r,"",r.date,"",true)),habit?"🌱":"📋",habit?"每一次小小的坚持都值得记录":"慢慢来，一件一件完成")}
-function financePage(){let rs=sorted(page),m=rs.filter(r=>r.date.startsWith(today().slice(0,7))),expenses=m.filter(r=>val(r,"收支")!=="收入"),income=sum(m.filter(r=>val(r,"收支")==="收入"),"金额"),expense=sum(expenses,"金额"),budget=sum(records("预算管理"),"预算金额"),cats=[["餐饮","🍜 餐饮"],["购物","🛍️ 购物"],["交通","🚇 交通"],["房租","🏠 房租"],["娱乐","🎮 娱乐"],["工资","💼 工资"],["其他","🌷 其他"]];let chart=[...new Set(expenses.map(r=>val(r,"分类")||"未分类"))].map(k=>{let n=sum(expenses.filter(r=>(val(r,"分类")||"未分类")===k),"金额");return '<div><div class="row between"><span>'+esc(k)+'</span><b>'+safeMoney(n)+'</b></div><div class="progress"><span style="width:'+(expense?Math.min(100,n/expense*100):0)+'%"></span></div></div>'}).join("");return showSpecial(stats(metric("本月支出",safeMoney(expense)),metric("本月收入",safeMoney(income),"green"),metric("结余",safeMoney(income-expense),"cream"),metric("预算使用",budget>0?Math.round(expense/budget*100)+"%":"未设置","lilac"))+section("✨ 记一笔",specialForm(page,choices("收支",[["支出","💸 支出"],["收入","🎉 收入"]],"支出")+'<small>选择分类（选填）</small>'+choices("分类",cats,"")+ '<div class="moneyinput">'+field("金额（元）","金额","0.00","number","",true)+'</div>'+two(dated(),optionalNote()),"＋ 记一笔"))+section("本月消费构成",chart||emptyMsg("暂无本月消费记录"))+section("📝 账单明细",rs.length?historyByDate(rs,r=>recordLine(r,"💰",(val(r,"分类")||"未分类")+(r.note?" · "+r.note:""),(val(r,"收支")==="收入"?"+":"−")+safeMoney(num(r,"金额")))):emptyMsg("还没有账单")),"💰","把每一笔生活开销记下来")}
-function calendarPage(){let rs=sorted(page),y=month.getFullYear(),m=month.getMonth(),n=new Date(y,m+1,0).getDate(),start=new Date(y,m,1).getDay(),sel=specialDate,cal='<div class="row between"><button data-month="-1">‹</button><h3>'+y+"年"+(m+1)+'月</h3><button data-month="1">›</button></div><div class="calendar compactcal">'+["日","一","二","三","四","五","六"].map(d=>'<small>'+d+'</small>').join("")+Array.from({length:start},()=>'<span></span>').join("")+Array.from({length:n},(_,i)=>{let d=y+"-"+String(m+1).padStart(2,"0")+"-"+String(i+1).padStart(2,"0");return '<button type="button" data-calday="'+d+'" class="'+(d===sel?"chosen":"")+'">'+(i+1)+(rs.some(r=>r.date===d)?'<i></i>':"")+'</button>'}).join("")+'</div>';return showSpecial(section("📆 我的日历",cal)+section("✨ 添加日程",specialForm(page,field("日程内容","title","准备面试、生日、约会…","text","",true)+two(field("日期","date","","date",sel),field("时间（选填）","时间","","time"))+optionalNote(),"＋ 添加日程"))+listSection(sel+" 的安排",rs.filter(r=>r.date===sel),r=>recordLine(r,"📌",(val(r,"时间")||"全天")+" · "+r.note))+listSection("即将到来",rs.filter(r=>r.date>sel).reverse().slice(0,12),r=>recordLine(r,"⏰",r.date+" "+val(r,"时间"))),"📅","把重要的日子安排好")}
-function diaryPage(){let rs=sorted(page);return showSpecial(section("✏️ 写下今天",specialForm(page,'<small>今天的心情（选填）</small>'+choices("心情",[["😊","😊"],["😌","😌"],["🥰","🥰"],["😢","😢"],["😴","😴"],["😤","😤"]],"")+field("标题（选填）","title","给今天起一个名字")+'<div class="paper">'+textArea("正文","note","今天发生了什么？想写什么都可以…")+'</div>'+two(dated(),choices("天气",[["晴","☀️"],["多云","⛅"],["雨","🌧️"],["雪","❄️"]],"")),"♡ 保存记录"))+section("📖 我的记录",rs.length?'<div class="diarylist">'+rs.map(r=>'<article class="journal"><div class="row between"><small>'+esc(r.date)+'</small><span>'+esc(val(r,"心情")+" "+val(r,"天气"))+'</span></div><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><p>'+esc(r.note)+'</p><button class="quiet" data-delete="'+esc(r.id)+'">移至回收站</button></article>').join("")+'</div>':emptyMsg("你的第一篇记录正在等你")),"📔","留住那些想记住的时刻")}
-function dancePage(){let rs=sorted(page),minutes=sum(rs,"练习分钟"),week=rs.filter(r=>r.date>=new Date(Date.now()-6*86400000).toLocaleDateString("sv-SE"));return showSpecial(stats(metric("累计练习",minutes+" 分钟"),metric("近7天",sum(week,"练习分钟")+" 分钟","green"),metric("练习次数",rs.length,"lilac"))+section("🩰 今天练什么",specialForm(page,field("舞蹈 / 动作名称","title","例如 crab、hiphop 基础","text","",true)+'<small>练习类型（选填）</small>'+choices("基本功/ISO/学舞",[["基本功","基本功"],["ISO","ISO"],["学舞GET","学舞 GET"],["复习","复习"]],"")+two(field("舞种","舞种","hiphop / jazz…"),field("练习分钟","练习分钟","30","number"))+two(dated(),field("视频链接（选填）","视频链接","https://…"))+optionalNote(),"＋ 记录练习"))+section("练习分类",stats(...["基本功","ISO","学舞GET","复习"].map(k=>metric(k,sum(rs.filter(r=>val(r,"基本功/ISO/学舞")===k),"练习分钟")+" min","cream"))))+listSection("🎵 练习历史",rs,r=>recordLine(r,"🩰",r.date+" · "+(val(r,"基本功/ISO/学舞")||"未分类"),val(r,"练习分钟")?val(r,"练习分钟")+" min":"")),"🩰","把每一次进步留在舞蹈日记里")}
-function sportPage(){let rs=sorted(page),isGym=page==="健身管理",isFood=page==="饮食管理",mainLabel=isGym?"训练项目":isFood?"食物名称":"睡眠记录",k=isGym?"练习分钟":isFood?"热量":"睡眠小时",unit=isGym?" min":isFood?" 千卡":" 小时";let form=isGym?field(mainLabel,"title","深蹲、跑步、力量训练…","text","",true)+two(field("组数","组数","3","number"),field("重量 kg","重量kg","","number"))+field("练习分钟","练习分钟","30","number"):isFood?field(mainLabel,"title","吃了什么？","text","",true)+choices("餐次",[["早餐","🌅 早餐"],["午餐","☀️ 午餐"],["晚餐","🌆 晚餐"],["加餐","🍵 加餐"]],"")+two(field("热量（选填）","热量","0","number"),field("饮水 ml（选填）","饮水ml","","number")):field("睡眠小时","睡眠小时","8","number","",true)+choices("睡眠感受",[["很好","😊 很好"],["一般","😌 一般"],["较差","😴 较差"]],"");return showSpecial(stats(metric("今日"+(isGym?"训练":isFood?"记录摄入":"睡眠"),sum(rs.filter(r=>r.date===today()),k)+unit),metric("记录次数",rs.length,"green"))+section(isGym?"💪 记录训练":isFood?"🥗 记录饮食":"🌙 记录睡眠",specialForm(page,form+two(dated(),optionalNote()),"＋ 保存记录"))+listSection("历史记录",rs,r=>recordLine(r,isGym?"💪":isFood?"🥗":"🌙",r.date+" · "+(isFood?val(r,"餐次"):isGym?val(r,"组数")+" 组":val(r,"睡眠感受")),val(r,k)?val(r,k)+unit:"")) ,isGym?"💪":isFood?"🥗":"🌙","按自己的节奏照顾好自己")}
-function wordPage(){let rs=sorted(page),known=rs.filter(r=>r.status==="已完成");return showSpecial(stats(metric("单词总数",rs.length),metric("已掌握",known.length,"green"),metric("待复习",rs.length-known.length,"cream"))+section("✨ 收录新单词",specialForm(page,field("Word","title","输入英文单词","text","",true)+two(field("释义（选填）","释义","中文意思"),field("音标（选填）","音标","/…/"))+field("例句（选填）","例句","写一个例句"),"＋ 加入单词本"))+section("📚 单词卡",rs.length?'<div class="wordgrid">'+rs.map(r=>'<article class="wordcard"><div class="row between"><button class="titlelink word" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><small>'+esc(val(r,"音标"))+'</small></div><details><summary>查看释义与例句</summary><p>'+esc(val(r,"释义")||"尚未填写")+'</p><p class="muted">'+esc(val(r,"例句"))+'</p></details><label class="row"><input type="checkbox" data-check="'+esc(r.id)+'" '+(r.status==="已完成"?"checked":"")+'> 已掌握</label></article>').join("")+'</div>':emptyMsg("从今天遇见的第一个单词开始")),"📚","先收集，再慢慢记住")}
-function jobPage(){let rs=sorted(page),stages=["收藏","已投递","待面试","已面试","Offer","结束"];return showSpecial(stats(metric("岗位总数",rs.length),metric("待面试",rs.filter(r=>val(r,"求职阶段")==="待面试").length,"lilac"),metric("已获 Offer",rs.filter(r=>val(r,"求职阶段")==="Offer").length,"green"))+section("💌 新增岗位",specialForm(page,field("岗位名称","title","例如 软件测试工程师","text","",true)+two(field("公司（选填）","公司",""),field("薪资（选填）","薪资",""))+field("招聘链接（选填）","招聘链接","https://…")+choices("求职阶段",stages.map(x=>[x,x]),"收藏")+two(field("地点（选填）","地点",""),field("面试日期（选填）","面试日期","","date")),"＋ 收藏岗位"))+section("求职进度",'<div class="jobstages">'+stages.map(k=>'<div class="joblane"><h3>'+esc(k)+' <small>'+rs.filter(r=>(val(r,"求职阶段")||"收藏")===k).length+'</small></h3>'+rs.filter(r=>(val(r,"求职阶段")||"收藏")===k).map(r=>'<article class="item"><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><p class="muted">'+esc([val(r,"公司"),val(r,"薪资")].filter(Boolean).join(" · "))+'</p>'+(val(r,"面试日期")?'<p>📅 '+esc(val(r,"面试日期"))+'</p>':"")+'<select data-id="'+esc(r.id)+'" data-field="求职阶段" aria-label="求职阶段">'+stages.map(x=>'<option '+(x===k?"selected":"")+'>'+esc(x)+'</option>').join("")+'</select></article>').join("")+'</div>').join("")+'</div>'),"💼","从收藏到面试，一步一步跟进")}
-function studyPage(){let rs=sorted(page);return showSpecial(stats(metric("今日学习",sum(rs.filter(r=>r.date===today()),"学习分钟")+" min"),metric("累计学习",sum(rs,"学习分钟")+" min","green"),metric("记录次数",rs.length,"lilac"))+section("📖 记一次学习",specialForm(page,field("学习内容","title","今天学了什么？","text","",true)+two(field("学习分钟","学习分钟","25","number"),dated())+field("技术方向 / 分类","技术方向","")+field("资料链接","资料链接","https://…")+textArea("学习笔记（选填）","note","记下今天学会的知识…"),"＋ 保存学习记录"))+listSection("学习历史",rs,r=>recordLine(r,"📖",r.date+" · "+val(r,"技术方向"),val(r,"学习分钟")?val(r,"学习分钟")+" min":"")),"📖","知识一点点积累")}
-function shoppingPage(){let rs=sorted(page),open=rs.filter(r=>r.status!=="已完成");return showSpecial(stats(metric("待购买",open.length),metric("预计花费",safeMoney(sum(open,"预计金额")),"cream"))+section("🛒 想买什么",specialForm(page,field("商品名称","title","想买的东西","text","",true)+two(field("预计金额","预计金额","0","number"),field("商品链接","商品链接","https://…")),"＋ 加入清单"))+listSection("购物清单",open,r=>recordLine(r,"",r.note,val(r,"预计金额")?safeMoney(num(r,"预计金额")):"",true))+listSection("已购买",rs.filter(r=>r.status==="已完成"),r=>recordLine(r,"",r.date,val(r,"预计金额")?safeMoney(num(r,"预计金额")):"",true)),"🛍️","喜欢的先收藏，需要时再买")}
-function renderSpecial(){if(!specialPages.has(page))return false;if(selected&&detailOnly())return true;if(page==="任务管理"||page==="习惯打卡")return tasksPage(page==="习惯打卡");if(page==="日常记账")return financePage();if(page==="日历日程")return calendarPage();if(page==="生活日记"||page==="个人复盘")return diaryPage();if(page==="舞蹈管理")return dancePage();if(["健身管理","饮食管理","睡眠记录"].includes(page))return sportPage();if(page==="单词本")return wordPage();if(page==="求职管理")return jobPage();if(page==="购物清单")return shoppingPage();return studyPage()}
-const additionalFields={"任务管理":[["优先级","select",["高","中","低"]]],"习惯打卡":[["优先级","select",["高","中","低"]]],"日历日程":[["时间","text"]],"生活日记":[["心情","text"],["天气","text"]],"个人复盘":[["心情","text"],["天气","text"]],"饮食管理":[["餐次","text"],["热量","number"]],"睡眠记录":[["睡眠感受","text"]],"求职管理":[["求职阶段","select",["收藏","已投递","待面试","已面试","Offer","结束"]]],"学习计划":[["技术方向","text"],["资料链接","url"]]};
-for(const [p,fs] of Object.entries(additionalFields)){fields[p]??=[];for(const f of fs)if(!fields[p].some(x=>x[0]===f[0]))fields[p].push(f)}
-document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;let d=b.dataset;if(d.pick){const f=b.closest("form");if(!f)return;f.elements.namedItem(d.pick).value=d.value;for(const x of b.parentNode.querySelectorAll("button"))x.classList.toggle("chosen",x===b);return}if("raw"in d){rawPage=page;selected=null;render()}if("specialback"in d){rawPage=null;selected=null;render()}if(d.specialopen){selected=d.specialopen;render()}if(d.calday){specialDate=d.calday;render()}});
-document.addEventListener("submit",e=>{let f=e.target,p=f.dataset.special;if(!p)return;let v=new FormData(f),title=String(v.get("title")||"").trim(),note=String(v.get("note")||"").trim(),date=String(v.get("date")||today()),data={};for(const [k,x] of v)if(!["title","note","date"].includes(k)&&String(x).trim()!=="")data[k]=String(x).trim();if(p==="日常记账"){if(!data["金额"]||!Number.isFinite(Number(data["金额"]))||Number(data["金额"])<=0){toast("请输入大于零的金额");return}title=data["分类"]||data["收支"]||"记账"}if(p==="睡眠记录"){if(!data["睡眠小时"]||Number(data["睡眠小时"])<=0||Number(data["睡眠小时"])>24){toast("请输入0至24小时之间的睡眠时长");return}title="睡眠记录"}if(["生活日记","个人复盘"].includes(p)&&!title&&note)title=date+" 的记录";if(!title){toast("先写下一点内容吧");return}let r={id:uid(),page:p,title,date,status:"待开始",note,data,created:Date.now()};db.records.push(r);for(const k of Object.keys(data))applyRules(r,k);if(save()){render();toast("记录已保存")}});
-
-
-/* V0.4: business pages no longer expose generic database views. */
-const pageThemes={
-"长期目标":["🎯","目标与里程碑","写一个想实现的目标","目标进度"],
-"简历管理":["📄","我的简历","简历名称","简历文件与版本"],
-"面试中心":["💬","面试题库","想复习的问题","复习卡片"],
-"开发项目":["💻","项目空间","新项目名称","项目进度"],
-"GitHub管理":["🐙","开源收藏","仓库名称","仓库收藏"],
-"听力训练":["🎧","听力练习","音频或练习名称","练习记录"],
-"口语训练":["🎙️","口语练习","话题或跟读材料","练习记录"],
-"阅读训练":["📖","阅读书桌","文章名称","阅读笔记"],
-"语法学习":["✏️","语法笔记","语法知识点","知识卡片"],
-"雅思备考":["🎓","雅思学习","练习或模考名称","练习记录"],
-"生活事务":["🌷","生活清单","今天想做的事","生活清单"],
-"家庭管理":["🏡","家庭小事","家庭事务名称","家庭记录"],
-"家务管理":["🧹","家务清单","需要做的家务","家务清单"],
-"出行旅行":["🧳","旅行手账","目的地或旅行计划","我的旅程"],
-"心愿清单":["🌠","愿望收藏","写下一个愿望","我的心愿"],
-"预算管理":["💌","预算信封","预算分类","预算分配"],
-"资产管理":["🪙","我的账户","账户名称","账户余额"],
-"订单管理":["📦","订单追踪","商品或订单名称","订单历史"],
-"消费分析":["📊","消费报告","",""],
-"健康记录":["🌿","身体记录","记录身体状态","健康日记"],
-"运动统计":["📈","运动周报","",""],
-"栗子不瞎忙":["🌰","栗子的创作桌","文章或视频选题","创作记录"],
-"山茶姐说两句":["🌺","山茶的写作桌","文章选题","创作记录"],
-"花现柚妮":["🍊","柚妮的素材簿","随拍主题","创作记录"],
-"选题灵感库":["💡","灵感便签","突然想到的点子","灵感墙"],
-"创作流水线":["🎬","创作计划","内容标题","创作阶段"],
-"运营数据":["📈","运营记录","内容名称","表现记录"],
-"个人档案":["🪪","我的资料","资料名称","个人档案"],
-"个人知识库":["📚","知识书架","笔记标题","知识笔记"],
-"AI工具箱":["🧰","AI工具收藏","工具名称","工具收藏"],
-"提示词库":["💬","提示词收藏","提示词名称","提示词卡片"],
-"skills管理":["🧩","技能收藏","skill 名称","技能配置"],
-"mcp管理":["🔌","MCP 收藏","服务名称","服务配置"],
-"快速记录":["📥","随手记","突然想到什么？","未整理记录"]};
-const checklistPages=new Set(["生活事务","家务管理","心愿清单"]);
-const libraryPages=new Set(["简历管理","GitHub管理","个人知识库","AI工具箱","提示词库","skills管理","mcp管理","语法学习","选题灵感库","个人档案"]);
-const creationPages=new Set(["栗子不瞎忙","山茶姐说两句","花现柚妮","创作流水线"]);
-const sessionPages=new Set(["听力训练","口语训练","阅读训练","雅思备考"]);
-const moreFields={"长期目标":[["进度%","number"]],"面试中心":[["参考答案","textarea"]],"运营数据":[["阅读/播放","number"],["点赞","number"],["评论","number"]],"出行旅行":[["目的地","text"],["行程链接","url"]],"AI工具箱":[["链接","url"]],"skills管理":[["配置链接","url"]],"mcp管理":[["配置链接","url"]],"订单管理":[["物流","text"]]};
-for(const [p,fs] of Object.entries(moreFields)){fields[p]??=[];for(const f of fs)if(!fields[p].some(x=>x[0]===f[0]))fields[p].push(f)}
-for(const p of sessionPages){fields[p]??=[];for(const f of [["学习分钟","number"],["资料链接","url"]])if(!fields[p].some(x=>x[0]===f[0]))fields[p].push(f)}
-for(const p of creationPages){fields[p]??=[];if(!fields[p].some(x=>x[0]==="发布平台"))fields[p].push(["发布平台","text"])}
-function detailOnly(){let r=records(page).find(x=>x.id===selected);if(!r){selected=null;return false}$("#workspace").innerHTML='<div class="specialwrap"><div class="specialhead"><div><small>'+esc(page)+'</small><h2>'+esc(r.title)+'</h2></div><button data-specialback>‹ 返回</button></div><section class="card stack editor"><label>名称'+inputField(r,"title","text")+'</label><div class="twocol"><label>日期'+inputField(r,"date","date")+'</label><label>状态'+inputField(r,"status","select",states)+'</label></div>'+defs(page).map(f=>'<label>'+esc(f[0])+inputField(r,...f)+'</label>').join("")+'<label>内容 / 备注'+inputField(r,"note","textarea")+'</label><small>修改后自动保存到当前设备</small><div class="row"><button data-archive="'+esc(r.id)+'">归档</button><button data-delete="'+esc(r.id)+'" class="danger">移至回收站</button></div></section></div>';return true}
-function themeHeading(icon,title,subtitle){return '<div class="pagebanner"><div><div class="kicker">MOCHI · MY LITTLE SPACE</div><h2>'+icon+' '+esc(title)+'</h2><p>'+esc(subtitle)+'</p></div><img src="./icon.svg" alt="" class="bannerbunny"></div>'}
-function customFieldForm(p){return defs(p).slice(0,5).map(([k,t,opts])=>t==="select"?'<small>'+esc(k)+'（选填）</small>'+choices(k,opts.map(x=>[x,x]),""):t==="textarea"?textArea(k+"（选填）",k,""):field(k+"（选填）",k,"",t==="number"?"number":t==="date"?"date":"text")).join("")}
-function reportPage(){let isMoney=page==="消费分析",rs=isMoney?records("日常记账"):["健身管理","舞蹈管理"].flatMap(records),key=isMoney?"金额":"练习分钟";if(isMoney)rs=rs.filter(r=>val(r,"收支")!=="收入");const last=Array.from({length:7},(_,i)=>new Date(Date.now()-(6-i)*86400000).toLocaleDateString("sv-SE")),values=last.map(d=>sum(rs.filter(r=>r.date===d),key)),max=Math.max(1,...values);return showSpecial(stats(metric("近7天合计",isMoney?safeMoney(values.reduce((a,b)=>a+b,0)):values.reduce((a,b)=>a+b,0)+" min"),metric("记录数",rs.length,"green"))+section("最近7天趋势",'<div class="trend">'+last.map((d,i)=>'<div><small>'+esc(isMoney?safeMoney(values[i]):values[i]+"m")+'</small><div class="bartrack"><i style="height:'+Math.max(2,values[i]/max*100)+'%"></i></div><small>'+d.slice(5)+'</small></div>').join("")+'</div>'),isMoney?"📊":"📈","数据来自你的真实记录")}
-function themedPage(){let t=pageThemes[page];if(!t)return false;let [emoji,title,placeholder,caption]=t,rs=sorted(page),body="";
-if(["消费分析","运动统计"].includes(page))return reportPage();
-if(checklistPages.has(page)){body=section("✨ 随手添加",specialForm(page,field("","title",placeholder,"text","",true),"＋ 添加"))+listSection(caption,rs.filter(r=>r.status!=="已完成"),r=>recordLine(r,emoji,r.note,"",true))+listSection("已完成",rs.filter(r=>r.status==="已完成"),r=>recordLine(r,emoji,r.note,"",true))}
-else if(page==="预算管理"||page==="资产管理"){let k=page==="预算管理"?"预算金额":"余额";body=stats(metric(page==="预算管理"?"预算总额":"账户合计",safeMoney(sum(rs,k))))+section("✨ "+(page==="预算管理"?"添加预算":"添加账户"),specialForm(page,field("名称","title",placeholder,"text","",true)+field(k,k,"0","number"),"＋ 保存"))+section(caption,rs.length?'<div class="envelopes">'+rs.map(r=>'<article class="envelope"><span>'+emoji+'</span><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><div class="stat">'+safeMoney(num(r,k))+'</div></article>').join("")+'</div>':emptyMsg("还没有记录"))}
-else if(page==="面试中心"){body=stats(metric("题目数",rs.length),metric("已掌握",rs.filter(r=>r.status==="已完成").length,"green"))+section("收录面试题",specialForm(page,field("问题","title",placeholder,"text","",true)+textArea("参考答案（选填）","参考答案","先记录问题也可以"),"＋ 加入题库"))+section(caption,rs.length?rs.map(r=>'<article class="flashcard"><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><details><summary>翻看答案</summary><p>'+esc(val(r,"参考答案")||r.note||"尚未填写答案")+'</p></details><label class="row"><input type="checkbox" data-check="'+esc(r.id)+'" '+(r.status==="已完成"?"checked":"")+'> 已掌握</label></article>').join(""):emptyMsg("第一道面试题"))}
-else if(page==="开发项目"||page==="长期目标"){body=section("建立新"+(page==="开发项目"?"项目":"目标"),specialForm(page,field("名称","title",placeholder,"text","",true)+field("进度（选填）","进度%","0","number")+optionalNote(),"＋ 创建"))+section(caption,rs.length?'<div class="projectgrid">'+rs.map(r=>{let progress=Math.max(0,Math.min(100,num(r,"进度%")));return '<article class="projecttile"><div class="row between"><span>'+emoji+'</span><small>'+esc(r.status)+'</small></div><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><p class="muted">'+esc(r.note)+'</p><div class="progress"><span style="width:'+progress+'%"></span></div><small>'+progress+'% 已完成</small></article>'}).join("")+'</div>':emptyMsg("从一个小目标开始"))}
-else if(libraryPages.has(page)){body='<div class="librarylayout">'+section("✨ 收藏 / 新建",specialForm(page,field("名称","title",placeholder,"text","",true)+customFieldForm(page)+textArea("内容（选填）","note","随手记录…"),"＋ 收录"))+section(caption,rs.length?'<div class="shelf">'+rs.map(r=>'<article class="shelfitem"><span class="bookicon">'+emoji+'</span><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><small>'+esc(r.note.slice(0,65)||r.date)+'</small></article>').join("")+'</div>':emptyMsg("这里等你填满喜欢的东西"))+'</div>'}
-else if(sessionPages.has(page)){body=stats(metric("累计练习",sum(rs,"学习分钟")+" min"),metric("记录次数",rs.length,"green"))+section("本次练习",specialForm(page,field("名称","title",placeholder,"text","",true)+two(field("时长（分钟）","学习分钟","","number"),dated())+field("材料链接（选填）","资料链接","https://…")+textArea("笔记","note","听写、跟读感受或阅读笔记…"),"＋ 保存练习"))+section(caption,rs.length?historyByDate(rs,r=>recordLine(r,emoji,r.note,val(r,"学习分钟")?val(r,"学习分钟")+" min":"")):emptyMsg("今天也可以学一点"))}
-else if(creationPages.has(page)){body=section("新建创作",specialForm(page,field("内容标题","title",placeholder,"text","",true)+field("发布平台","发布平台","公众号 / 小红书…")+textArea("内容草稿","note","写下灵感、文案或脚本"),"＋ 保存草稿"))+section(caption,'<div class="creationgrid">'+states.map(st=>'<div class="creategroup"><h3>'+({"待开始":"灵感","进行中":"创作中","已完成":"已发布"}[st])+'</h3>'+rs.filter(r=>r.status===st).map(r=>'<article class="journal"><button class="titlelink" data-specialopen="'+esc(r.id)+'">'+esc(r.title)+'</button><p>'+esc(r.note.slice(0,100))+'</p><small>'+esc(val(r,"发布平台"))+'</small></article>').join("")+'</div>').join("")+'</div>')}
-else {body=section("✨ 新记录",specialForm(page,field("名称","title",placeholder,"text","",true)+customFieldForm(page)+dated()+textArea("补充记录（选填）","note","写下想保留的内容"),"＋ 保存记录"))+section(caption,rs.length?historyByDate(rs,r=>recordLine(r,emoji,r.note)):emptyMsg("这里还没有记录"))}
-return showSpecial(body,emoji,title)}
-const oldSpecial=renderSpecial;
-renderSpecial=function(){if(db.custom.some(m=>m.id===group))return false;if(selected&&detailOnly())return true;if(specialPages.has(page))return oldSpecial();return themedPage()};
-
-render();if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script></body></html>
+const STORAGE_KEY="mochi_workbench_final_v1";
+const MODULES=[
+ {id:"hub",name:"个人中枢",icon:"⌂",color:"pink",desc:"把重要的事放在眼前",subs:[["tasks","今日待办","✓"],["schedule","日程安排","▦"],["habits","习惯打卡","✿"],["goals","目标计划","◎"],["inbox","收集箱","⌑"],["notes","随手笔记","✎"]]},
+ {id:"career",name:"职业与项目",icon:"▣",color:"lav",desc:"求职、学习与项目成长",subs:[["jobs","求职管理","♡"],["resume","简历管理","▤"],["interviews","面试中心","✧"],["tech","技术学习","⌘"],["projects","项目管理","▧"],["portfolio","作品集","▣"]]},
+ {id:"english",name:"英语学习",icon:"A",color:"apricot",desc:"每天一点点，慢慢积累",subs:[["words","今日单词","Aa"],["vocab","词汇本","▤"],["listening","听力训练","♫"],["speaking","口语练习","◖"],["reading","阅读练习","▥"],["grammar","语法笔记","✎"]]},
+ {id:"life",name:"生活与家庭",icon:"❀",color:"sage",desc:"把日子过成喜欢的样子",subs:[["journal","日记手账","▤"],["house","家庭事务","⌂"],["anniversaries","纪念日","♡"],["travel","旅行计划","⌁"],["habits","生活习惯","✿"],["pet","宠物小屋","🐰"],["album","个人相册","▧"]]},
+ {id:"finance",name:"购物与财务",icon:"◇",color:"apricot",desc:"理性消费，也好好生活",subs:[["shopping","购物清单","☑"],["wishlist","心愿收藏","♡"],["orders","订单管理","▤"],["ledger","日常记账","¥"],["budget","月度预算","◔"],["review","财务复盘","⌁"]]},
+ {id:"health",name:"健康运动",icon:"✿",color:"sage",desc:"照顾身体，也享受运动",subs:[["fitness","健身训练","✿"],["dance","舞蹈工作台","♬"],["body","身体档案","⌁"],["nutrition","饮食营养","◒"],["sleep","睡眠管理","☾"],["wellness","健康记录","♡"]]},
+ {id:"creator",name:"内容创作",icon:"✧",color:"pink",desc:"把灵感变成作品",subs:[["accounts","账号管理","◎"],["ideas","灵感选题","✧"],["production","内容制作","▧"],["assets","素材库","▤"],["publishing","发布计划","↗"]]},
+ {id:"knowledge",name:"知识与AI工具",icon:"⌘",color:"lav",desc:"收藏知识，搭建自己的工具箱",subs:[["notes","知识笔记","▤"],["tools","AI工具箱","⌘"],["prompts","Prompt收藏","✧"],["agents","Agent与MCP","⌘"],["library","学习资料","▣"]]},
+ {id:"archive",name:"历史归档",icon:"▤",color:"blue",desc:"让过去的记录也有地方安放",subs:[["all","全部归档","▤"],["completed","已完成事项","✓"],["projects","旧项目","▧"],["trash","回收站","⌫"],["backup","数据备份","⇧"]]}
+];
+const MODULE_MAP=Object.fromEntries(MODULES.map(m=>[m.id,m]));
+const SUBMODULE_COUNT=MODULES.reduce((sum,m)=>sum+m.subs.length,0);
+const TODAY=isoDate(new Date());
+function isoDate(d){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return isoDate(d)}
+function fmtDate(s){if(!s)return "未设置";const d=new Date(s+"T12:00:00");return `${d.getMonth()+1}月${d.getDate()}日`}
+function uid(){return "r_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function bunnySvg(){return `<svg viewBox="0 0 180 160" role="img" aria-label="麻薯兔子插画"><ellipse cx="63" cy="47" rx="19" ry="43" transform="rotate(-13 63 47)" fill="#fffaf7" stroke="#d8b8c2" stroke-width="3"/><ellipse cx="116" cy="43" rx="18" ry="42" transform="rotate(12 116 43)" fill="#fffaf7" stroke="#d8b8c2" stroke-width="3"/><ellipse cx="63" cy="48" rx="8" ry="29" transform="rotate(-13 63 48)" fill="#f2d9e1"/><ellipse cx="116" cy="44" rx="8" ry="28" transform="rotate(12 116 44)" fill="#f2d9e1"/><ellipse cx="90" cy="108" rx="60" ry="46" fill="#fffdfa" stroke="#d8b8c2" stroke-width="3"/><ellipse cx="90" cy="128" rx="24" ry="16" fill="#f8edf0"/><circle cx="70" cy="102" r="4" fill="#5e5055"/><circle cx="110" cy="102" r="4" fill="#5e5055"/><ellipse cx="90" cy="112" rx="5" ry="4" fill="#d58fa5"/><path d="M90 116q-7 8-13 1m13-1q7 8 13 1" fill="none" stroke="#8d6d78" stroke-width="2" stroke-linecap="round"/><ellipse cx="56" cy="114" rx="10" ry="5" fill="#f4cbd7" opacity=".8"/><ellipse cx="124" cy="114" rx="10" ry="5" fill="#f4cbd7" opacity=".8"/><path d="M76 60q14-18 28 0" fill="none" stroke="#d9a9ba" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="58" r="8" fill="#f0c8d6"/><path d="M90 52l3 6-3 6-3-6z" fill="#fff"/></svg>`}
+function catSvg(){return `<svg viewBox="0 0 150 130" role="img" aria-label="小猫插画"><path d="M35 50L27 12Q25 3 35 10L62 31Q75 25 88 31L116 10Q126 3 123 15L115 53Q128 72 119 96Q108 120 76 120Q43 120 31 98Q20 75 35 50Z" fill="#fffdfa" stroke="#cbb8b0" stroke-width="3"/><path d="M37 27L55 40 39 51Z M113 27L96 40 111 51Z" fill="#f2d8dd"/><circle cx="58" cy="76" r="4" fill="#5d5155"/><circle cx="93" cy="76" r="4" fill="#5d5155"/><path d="M75 84l-5 4h10z" fill="#d99bab"/><path d="M75 88q-8 9-14 2m14-2q8 9 14 2" fill="none" stroke="#8c747b" stroke-width="2" stroke-linecap="round"/><ellipse cx="45" cy="88" rx="9" ry="4" fill="#f3cdd5"/><ellipse cx="105" cy="88" rx="9" ry="4" fill="#f3cdd5"/></svg>`}
+function houseSvg(){return `<svg viewBox="0 0 150 120" role="img" aria-label="小屋插画"><path d="M18 56L75 12l57 44" fill="#d9b4c1" stroke="#a77e8f" stroke-width="4" stroke-linejoin="round"/><path d="M30 53V108H120V53L75 20Z" fill="#fff8f3" stroke="#b78f9b" stroke-width="3"/><rect x="62" y="69" width="27" height="39" rx="12" fill="#e9d7df" stroke="#b78f9b" stroke-width="2"/><rect x="41" y="62" width="15" height="17" rx="5" fill="#dce9df"/><rect x="96" y="62" width="15" height="17" rx="5" fill="#dce9df"/><path d="M15 108h120" stroke="#9caf91" stroke-width="5" stroke-linecap="round"/><circle cx="23" cy="96" r="8" fill="#e8c7d4"/><circle cx="130" cy="94" r="8" fill="#e8c7d4"/></svg>`}
+function flowerSvg(){return `<svg viewBox="0 0 100 100" role="img" aria-label="花朵插画"><path d="M50 48Q48 73 45 93" stroke="#92a88a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 75q-24-17-29 2 19 12 29-2m2 8q22-19 29-4-17 17-29 4" fill="#b7c9a9"/><g transform="translate(50 35)"><ellipse cy="-19" rx="11" ry="17" fill="#efcbd7"/><ellipse cy="19" rx="11" ry="17" fill="#efcbd7"/><ellipse cx="-19" rx="17" ry="11" fill="#f4dce4"/><ellipse cx="19" rx="17" ry="11" fill="#f4dce4"/><circle r="10" fill="#e6c58f"/></g></svg>`}
+function colorClass(color){return color==="sage"?"soft-sage":color==="lav"?"soft-lav":color==="apricot"?"soft-apricot":color==="blue"?"soft-lav":"soft-pink"}
+function bgColor(color){return color==="sage"?"#e8eee3":color==="lav"?"#efebf4":color==="apricot"?"#f7eee3":color==="blue"?"#eaf1f4":"#f5e6eb"}
+function seedState(){
+ const records=[
+  {id:uid(),module:"hub",sub:"tasks",title:"完成今天的英语跟读",category:"学习",date:TODAY,status:"进行中",done:false,kind:"task"},
+  {id:uid(),module:"hub",sub:"tasks",title:"整理测试面试错题",category:"职业",date:TODAY,status:"待开始",done:false,kind:"task"},
+  {id:uid(),module:"hub",sub:"tasks",title:"舞蹈基本功练习",category:"运动",date:TODAY,status:"已完成",done:true,kind:"task"},
+  {id:uid(),module:"health",sub:"dance",title:"Hiphop · Groove 基础训练",category:"课程",date:TODAY,status:"计划中",done:false,minutes:30,kind:"course",notes:"Bounce、Rock 与节奏变化"},
+  {id:uid(),module:"health",sub:"dance",title:"Jazz · 身体线条练习",category:"课程",date:addDays(1),status:"计划中",done:false,minutes:25,kind:"course"},
+  {id:uid(),module:"health",sub:"dance",title:"Crab 基础步伐复习",category:"练习",date:addDays(-2),status:"已完成",done:true,minutes:15,kind:"practice"},
+  {id:uid(),module:"health",sub:"fitness",title:"臀腿力量训练",category:"训练计划",date:TODAY,status:"待训练",done:false,minutes:35,kind:"workout"},
+  {id:uid(),module:"health",sub:"fitness",title:"核心稳定训练",category:"训练计划",date:addDays(2),status:"计划中",done:false,minutes:20,kind:"workout"},
+  {id:uid(),module:"career",sub:"jobs",title:"软件测试工程师",category:"投递岗位",date:addDays(-3),status:"已投递",done:false,company:"星河科技",kind:"job",notes:"接口自动化、Python、SQL"},
+  {id:uid(),module:"career",sub:"jobs",title:"自动化测试工程师",category:"投递岗位",date:addDays(-1),status:"待面试",done:false,company:"云朵互娱",interviewDate:addDays(2),kind:"job"},
+  {id:uid(),module:"career",sub:"jobs",title:"测试开发工程师",category:"投递岗位",date:addDays(-5),status:"已面试",done:false,company:"青禾软件",kind:"job"},
+  {id:uid(),module:"career",sub:"jobs",title:"AI应用测试",category:"投递岗位",date:addDays(-7),status:"收藏",done:false,company:"拾光智能",kind:"job"},
+  {id:uid(),module:"english",sub:"listening",title:"听力精听 15 分钟",category:"听力任务",date:TODAY,status:"待完成",done:false,kind:"task"},
+  {id:uid(),module:"english",sub:"speaking",title:"跟读练习 10 分钟",category:"口语任务",date:TODAY,status:"已完成",done:true,kind:"task"},
+  {id:uid(),module:"life",sub:"house",title:"整理书桌",category:"家庭事务",date:TODAY,status:"待处理",done:false,kind:"reminder"},
+  {id:uid(),module:"life",sub:"anniversaries",title:"给家人准备生日礼物",category:"纪念日",date:addDays(5),status:"提醒",done:false,kind:"reminder"},
+  {id:uid(),module:"finance",sub:"shopping",title:"补充洗发水",category:"购物清单",date:TODAY,status:"待购买",done:false,kind:"shopping"},
+  {id:uid(),module:"finance",sub:"shopping",title:"购买舞蹈练习服",category:"购物清单",date:addDays(3),status:"待购买",done:false,kind:"shopping"},
+  {id:uid(),module:"finance",sub:"ledger",title:"午餐",category:"日常支出",date:TODAY,status:"已记录",done:true,amount:28.5,kind:"expense"},
+  {id:uid(),module:"creator",sub:"ideas",title:"AI工具如何帮我整理面试错题",category:"选题灵感",date:TODAY,status:"待创作",done:false,kind:"idea",notes:"做成步骤清晰的经验分享"},
+  {id:uid(),module:"creator",sub:"ideas",title:"大学生的效率工具清单",category:"选题灵感",date:addDays(1),status:"待创作",done:false,kind:"idea"},
+  {id:uid(),module:"knowledge",sub:"prompts",title:"接口测试用例生成 Prompt",category:"提示词",date:addDays(-2),status:"已收藏",done:true,kind:"knowledge",notes:"根据接口文档生成边界值与异常场景"},
+  {id:uid(),module:"knowledge",sub:"tools",title:"Postman 自动化测试技巧",category:"工具笔记",date:addDays(-4),status:"已收藏",done:true,kind:"knowledge"},
+  {id:uid(),module:"career",sub:"projects",title:"OCR 文档识别工程闭环",category:"项目",date:addDays(-30),status:"已完成",done:true,kind:"project",archived:true}
+ ];
+ return {version:1,records,words:[{word:"consistent",meaning:"一致的；持续的",example:"Be consistent with your practice.",known:false},{word:"prioritize",meaning:"优先处理；确定优先顺序",example:"Prioritize the most important task.",known:false},{word:"reliable",meaning:"可靠的；可信赖的",example:"A reliable system is easy to maintain.",known:true}],weights:[{date:addDays(-35),value:53.2},{date:addDays(-28),value:53.5},{date:addDays(-21),value:53.1},{date:addDays(-14),value:52.9},{date:addDays(-7),value:53.0},{date:TODAY,value:52.8}],budgets:[{name:"日常餐饮",limit:900,spent:420},{name:"生活用品",limit:500,spent:185},{name:"兴趣运动",limit:600,spent:260}],petXp:42,petMood:"开心",petRoom:"奶油卧室",settings:{nickname:"麻薯",theme:"soft"}};
+}
+let storageMode="persistent";
+function loadState(){
+ try{
+  const storage=window.localStorage;
+  const raw=storage.getItem(STORAGE_KEY);
+  if(raw){const s=JSON.parse(raw);if(s&&Array.isArray(s.records)&&Array.isArray(s.words))return s;}
+ }catch(e){storageMode="memory";}
+ return seedState();
+}
+let state=loadState();
+let current={module:"home",sub:null};
+let drawerEditing=null;
+let drawerOpen=false;
+let toastTimer=null;
+let selectedDanceDay=TODAY;
+let danceSection=null;
+let activeSkill="全部";
+let wordIndex=0;
+let wordFlipped=false;
+let questionOpen=-1;
+let archiveQuery="";
+let subQuery="";
+let subStatus="全部";
+let searchQuery="";
+let searchResultsVisible=false;
+let lastDeleted=null;
+function saveState(){try{window.localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageMode="persistent";return true}catch(e){storageMode="memory";return false}}
+function showToast(msg,actionText,actionFn){
+ const positive=/(已保存|保存成功|已完成|已打卡|打卡成功|已标记|已恢复|已归档|已更新|已加入|已收藏|已切换|成长值|已删除|已移入)/.test(msg);
+ if(storageMode==="memory"&&positive&&!msg.includes("刷新前请导出"))msg+="（当前为临时内存模式，刷新前请导出 JSON 备份）";
+ const el=document.getElementById("toast");el.innerHTML=esc(msg)+(actionText?` <button id="toastAction">${esc(actionText)}</button>`:"");el.classList.add("show");clearTimeout(toastTimer);
+ if(actionText){document.getElementById("toastAction").onclick=()=>{actionFn&&actionFn();el.classList.remove("show")}}
+ toastTimer=setTimeout(()=>el.classList.remove("show"),4200);
+}
+function getModule(id){return MODULE_MAP[id]||MODULES[0]}
+function getSub(moduleId,subId){const m=getModule(moduleId);return m.subs.find(s=>s[0]===subId)}
+function allRecords(){return state.records||[]}
+function recordsFor(moduleId,subId,includeArchived=false){return allRecords().filter(r=>(!moduleId||r.module===moduleId)&&(!subId||r.sub===subId)&&(includeArchived||(!r.archived&&!r.deleted)))}
+function openPage(moduleId="home",subId=null){
+ current={module:moduleId,sub:subId};danceSection=null;subQuery="";subStatus="全部";searchResultsVisible=false;
+ document.getElementById("globalSearch").value="";
+ renderApp();window.scrollTo({top:0,behavior:"smooth"});
+}
+function pageHeader(title,subtitle,icon,back=true,action=""){
+ return `<div class="page-head"><div class="page-head-left">${back?`<button class="back-btn" data-action="back">‹ 返回</button>`:""}<div class="page-icon">${icon||"✿"}</div><div style="min-width:0"><h1 class="page-title">${esc(title)}</h1><p class="page-subtitle">${esc(subtitle||"")}</p></div></div>${action}</div>`;
+}
+function sectionHead(title,sub="",action=""){return `<div class="section-head"><div><h2 class="section-title">${title}</h2>${sub?`<p class="section-sub">${sub}</p>`:""}</div>${action}</div>`}
+function emptyState(title,desc,action=""){return `<div class="empty-state"><div class="empty-art">${bunnySvg()}</div><strong>${esc(title)}</strong><p>${esc(desc)}</p>${action}</div>`}
+function moduleTile(m){return `<button class="module-card" data-action="open-module" data-module="${m.id}"><span class="module-icon" style="background:${bgColor(m.color)}">${m.icon}</span><span style="min-width:0"><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></span><span class="chev">›</span></button>`}
+function shortcut(title,sub,icon,color,action,extra=""){return `<button class="shortcut" data-action="${action}" ${extra}><span class="shortcut-ico" style="background:${bgColor(color)}">${icon}</span><span style="min-width:0"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button>`}
+function taskRow(r){return `<div class="task-row"><input class="check" type="checkbox" ${r.done?"checked":""} data-action="toggle-done" data-id="${r.id}" aria-label="完成任务"><span class="task-text ${r.done?"done":""}">${esc(r.title)}</span><button class="text-link" data-action="edit-record" data-id="${r.id}">编辑</button></div>`}
+function recordCard(r,opts={}){
+ const m=getModule(r.module),sub=getSub(r.module,r.sub);
+ const badge=r.status||r.category||"记录";
+ return `<article class="record-card"><div class="record-mark" style="background:${bgColor(m.color)}">${m.icon}</div><div class="record-content">${r.photoData?`<img src="${r.photoData}" alt="本地照片" style="width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin-bottom:8px">`:""}<strong>${esc(r.title)}</strong><p>${esc(r.category||sub?.[1]||m.name)} · ${fmtDate(r.date)}${r.company?" · "+esc(r.company):""}${r.minutes?" · "+r.minutes+"分钟":""}${r.amount!=null?" · ¥"+Number(r.amount).toFixed(2):""}${r.weight!=null?" · "+r.weight+"kg":""}</p>${r.notes?`<p>${esc(r.notes)}</p>`:""}<div class="record-actions"><span class="pill">${esc(badge)}</span>${r.deleted?"":`<button class="action-mini" data-action="edit-record" data-id="${r.id}">编辑</button>`}${r.deleted?`<button class="action-mini" data-action="restore-record" data-id="${r.id}">恢复</button><button class="action-mini" data-action="permanent-delete" data-id="${r.id}">永久删除</button>`:r.archived?`<button class="action-mini" data-action="restore-record" data-id="${r.id}">恢复</button><button class="action-mini" data-action="delete-record" data-id="${r.id}">移入回收站</button>`:`<button class="action-mini" data-action="toggle-done" data-id="${r.id}">${r.done?"取消完成":"标记完成"}</button><button class="action-mini" data-action="archive-record" data-id="${r.id}">归档</button><button class="action-mini" data-action="delete-record" data-id="${r.id}">删除</button>`}</div></div></article>`;
+}
+function renderSidebar(){
+ const nav=document.getElementById("sideNav");
+ nav.innerHTML=MODULES.map(m=>`<button class="nav-item ${current.module===m.id?"active":""}" data-action="open-module" data-module="${m.id}"><span class="nav-icon">${m.icon}</span><span class="nav-text">${esc(m.name)}</span></button>`).join("");
+ document.getElementById("brandMark").innerHTML=bunnySvg();
+ const mod=getModule(current.module);
+ const title=current.module==="home"?"今日概览":current.module==="more"?"更多与设置":mod.name+(current.sub?" · "+(getSub(current.module,current.sub)?.[1]||""):"");
+ document.getElementById("crumbs").innerHTML=`<span>我的空间</span><span>›</span><strong>${esc(title)}</strong>`;
+ document.querySelectorAll("#mobileNav button").forEach(b=>b.classList.remove("active"));
+ const active=current.module==="home"?"go-home":current.module==="health"&&current.sub==="dance"?"go-dance":current.module==="health"&&current.sub==="fitness"?"go-fitness":current.module==="career"?"go-jobs":current.module==="more"?"open-more":"";
+ const activeBtn=document.querySelector(`#mobileNav [data-action="${active}"]`);if(activeBtn)activeBtn.classList.add("active");
+ document.getElementById("rightbar").innerHTML=`
+  <div class="right-card" style="text-align:center;background:linear-gradient(145deg,#f7e9ed,#f8f5f7)"><div style="width:94px;margin:0 auto 5px">${catSvg()}</div><strong style="font-size:13px">麻薯今天也陪着你</strong><div class="right-note">Lv.${Math.floor(state.petXp/20)+1} · ${state.petMood||"开心"}</div><div class="progress-track" style="margin-top:10px"><div class="progress-fill" style="width:${state.petXp%100}% ;background:#c795aa"></div></div></div>
+  <div class="right-card"><h3>今天的小重点</h3>${allRecords().filter(r=>r.date===TODAY&&!r.done&&!r.archived).slice(0,4).map(r=>`<div class="right-task"><span>○</span><span>${esc(r.title)}</span></div>`).join("")||`<div class="right-note">今天暂时没有待办，给自己一点自由时间。</div>`}</div>
+  <div class="right-card"><h3>快捷收集</h3><div class="right-note">灵感、链接、照片和临时任务都可以先放进收集箱，再慢慢整理。</div><button class="btn btn-soft btn-small" style="margin-top:12px;width:100%" data-action="open-sub" data-module="hub" data-sub="inbox">打开收集箱</button></div>`;
+}
+function renderApp(){renderSidebar();const page=document.getElementById("page");const warning=storageMode==="memory"?`<div class="storage-banner" role="status"><span>当前浏览器或预览环境禁用了本地存储。记录暂存在本次页面会话，刷新或关闭前请导出 JSON 备份。</span><button type="button" data-action="export-data">导出备份 JSON</button></div>`:"";page.innerHTML=warning+renderPage();renderDrawer();}
+function renderPage(){
+ if(current.module==="home")return renderHome();
+ if(current.module==="more")return renderMore();
+ if(current.sub){
+  if(current.module==="health"&&current.sub==="dance")return renderDance();
+  if(current.module==="health"&&current.sub==="fitness")return renderFitness();
+  if(current.module==="career"&&current.sub==="jobs")return renderJobs();
+  if(current.module==="english"&&current.sub==="words")return renderEnglish();
+  if(current.module==="life"&&current.sub==="pet")return renderPet();
+  if(current.module==="finance"&&current.sub==="budget")return renderBudget();
+  if(current.module==="creator"&&current.sub==="ideas")return renderCreatorIdeas();
+  if(current.module==="knowledge"&&current.sub==="prompts")return renderKnowledge();
+  if(current.module==="archive")return renderArchiveSub();
+  return renderGenericSub();
+ }
+ switch(current.module){
+  case "hub":return renderHub();
+  case "career":return renderCareer();
+  case "english":return renderEnglish();
+  case "life":return renderLife();
+  case "finance":return renderFinance();
+  case "health":return renderHealth();
+  case "creator":return renderCreator();
+  case "knowledge":return renderKnowledge();
+  case "archive":return renderArchiveHome();
+  default:return renderHome();
+ }
+}
+function renderHome(){
+ const tasks=recordsFor("hub","tasks").filter(r=>r.date===TODAY);
+ const done=tasks.filter(r=>r.done).length;
+ const week=allRecords().filter(r=>r.date>=addDays(-6)&&r.date<=TODAY&&r.done&&!r.archived);
+ const minutes=week.reduce((a,r)=>a+(Number(r.minutes)||0),0);
+ return `${`<section class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE SPACE JUST FOR YOU</div><h1>早安，今天也慢慢来吧 ♡</h1><p>${fmtDate(TODAY)} · 给重要的事留一点空间，也给自己留一点温柔。</p><div class="hero-actions"><button class="btn btn-primary" data-action="quick-add">＋ 记下一件事</button><button class="btn btn-soft" data-action="open-sub" data-module="hub" data-sub="schedule">查看今日安排</button></div></div><div class="hero-art">${bunnySvg()}</div></section>`}
+ <div class="grid two" style="align-items:start">
+  <section class="panel">${sectionHead("今日待办",`${done}/${tasks.length} 项已完成`,`<button class="text-link" data-action="open-sub" data-module="hub" data-sub="tasks">全部任务 →</button>`)}<div class="task-list">${tasks.length?tasks.slice(0,5).map(taskRow).join(""):emptyState("今天还没有安排","先写下一件最重要的小事。",`<button class="btn btn-soft btn-small" data-action="quick-add">添加待办</button>`)}</div></section>
+  <section class="panel soft-lav">${sectionHead("今日重点","不必塞满日程，留一点呼吸感。")}<div class="stat-pair"><div class="stat-box"><strong>${minutes} min</strong><small>近7天完成记录时长</small></div><div class="stat-box"><strong>${week.length}</strong><small>近7天完成事项</small></div></div><div style="margin-top:14px;display:flex;align-items:center;gap:12px"><span class="focus-illustration">${flowerSvg()}</span><div><strong style="font-size:12px">今天的提醒</strong><p class="inline-note">先做一件重要的事，再慢慢展开今天。</p></div></div></section>
+ </div>
+ <section class="panel" style="margin-top:14px">${sectionHead("快捷入口","常用的事情，两步以内开始。")}<div class="shortcut-grid">
+ ${shortcut("舞蹈练习","开始或记录训练","🩰","lav","go-dance")}
+ ${shortcut("健身训练","打开今日计划","✿","sage","go-fitness")}
+ ${shortcut("收藏岗位","记录新的机会","♡","pink","quick-job")}
+ ${shortcut("英语单词","打开今日词卡","A","apricot","go-words")}
+ ${shortcut("随手记","先放进收集箱","✎","blue","quick-add")}
+ ${shortcut("上传照片","整理私人相册","▧","lav","quick-photo")}
+ </div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("我的空间",`9 个一级模块 · ${SUBMODULE_COUNT} 个二级功能，各自有自己的工作方式。`)}<div class="module-overview">${MODULES.map(moduleTile).join("")}</div></section>`;
+}
+function renderHub(){
+ const m=getModule("hub");
+ return `${pageHeader(m.name,m.desc,m.icon,false,`<button class="btn btn-primary" data-action="quick-add">＋ 新增记录</button>`)}
+ <section class="hero" style="background:linear-gradient(115deg,#f6e9ed,#f8f4f0)"><div class="hero-copy"><div class="eyebrow">MY DAILY DESK</div><h1>把今天安排得刚刚好</h1><p>待办、日程、习惯与灵感，集中放在一个轻盈的桌面。</p></div><div class="hero-art">${houseSvg()}</div></section>
+ <div class="grid two"><section class="panel">${sectionHead("个人中枢功能","选择一个空间继续。")}<div class="module-overview">${m.subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="hub" data-sub="${s[0]}"><span class="module-icon" style="background:${bgColor(m.color)}">${s[2]}</span><span><strong>${s[1]}</strong><small>打开${s[1]}空间</small></span><span class="chev">›</span></button>`).join("")}</div></section><section class="panel soft-sage">${sectionHead("今天的节奏","先完成最重要的两三件事。")}<div class="task-list">${recordsFor("hub","tasks").slice(0,5).map(taskRow).join("")}</div></section></div>`;
+}
+function renderCareer(){
+ const jobs=recordsFor("career","jobs");
+ const statuses=["收藏","已投递","待面试","已面试","Offer"];
+ const counts=statuses.map(s=>jobs.filter(r=>r.status===s).length);
+ const interviews=jobs.filter(r=>r.interviewDate&&r.status==="待面试").sort((a,b)=>a.interviewDate.localeCompare(b.interviewDate));
+ const days=interviews.length?Math.ceil((new Date(interviews[0].interviewDate+"T00:00:00")-new Date(TODAY+"T00:00:00"))/86400000):null;
+ return `${pageHeader("职业发展","把求职、面试、学习和项目放进自己的职业空间。","▣",false,`<button class="btn btn-primary" data-action="quick-job">＋ 收藏岗位</button>`)}
+ <section class="panel soft-lav">${sectionHead("求职进度","从收藏到 Offer 的投递状态流。")}<div class="funnel">${statuses.map((s,i)=>`<div class="funnel-row"><span>${s}</span><div class="funnel-track"><div class="funnel-fill" style="width:${Math.max(5,counts[i]/Math.max(1,jobs.length)*100)}%"></div></div><strong>${counts[i]}</strong></div>`).join("")}</div><div class="inline-note" style="margin-top:10px">岗位状态可以在岗位详情中随时更新。</div></section>
+ <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("面试倒计时","最近一场待面试安排")}<div style="display:flex;align-items:center;gap:14px"><div class="progress-ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="47" fill="none" stroke="#eee8f1" stroke-width="8"/><circle cx="55" cy="55" r="47" fill="none" stroke="#b4a4c5" stroke-width="8" stroke-dasharray="295" stroke-dashoffset="${days===null?295:Math.max(0,Math.min(295,days*18))}" stroke-linecap="round"/></svg><strong>${days===null?"—":days===0?"今天":days+"天"}</strong></div><div><strong style="font-size:13px">${interviews[0]?esc(interviews[0].title):"暂无面试安排"}</strong><p class="inline-note">${interviews[0]?fmtDate(interviews[0].interviewDate)+" · "+esc(interviews[0].company||"公司待补充"):"收藏岗位后补充面试日期"}</p><button class="text-link" data-action="open-sub" data-module="career" data-sub="interviews">面试中心 →</button></div></div></section>
+ <section class="panel">${sectionHead("面试题库","常见问题，点击查看思路")}<div class="question-card" data-action="toggle-question"><strong>如何定位接口返回异常？</strong>${questionOpen===0?`<div class="question-answer">先复现并保留请求参数、响应码和响应体；再结合请求链路、服务日志、数据库状态逐层排查，最后验证修复并回归相关场景。</div>`:`<div class="inline-note" style="margin-top:6px">点击展开参考回答 →</div>`}</div><div class="question-card" style="margin-top:8px" data-action="toggle-question" data-index="1"><strong>如何设计接口自动化测试？</strong>${questionOpen===1?`<div class="question-answer">明确接口契约与前置条件，覆盖正常、边界、异常、鉴权、幂等和数据校验场景；使用可维护的测试数据与断言，纳入回归执行。</div>`:`<div class="inline-note" style="margin-top:6px">点击展开参考回答 →</div>`}</div></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("最近收藏岗位","点击岗位可编辑公司、状态和面试日期。",`<button class="text-link" data-action="open-sub" data-module="career" data-sub="jobs">全部岗位 →</button>`)}<div class="record-list">${jobs.slice(0,4).map(recordCard).join("")||emptyState("还没有岗位","收藏一个感兴趣的岗位开始吧。",`<button class="btn btn-soft btn-small" data-action="quick-job">收藏岗位</button>`)}</div></section>
+ <div class="grid three" style="margin-top:14px">${mCareerTiles()}</div>`;
+}
+function mCareerTiles(){return [["简历管理","resume","▤"],["技术学习","tech","⌘"],["项目管理","projects","▧"]].map(x=>`<button class="module-card" data-action="open-sub" data-module="career" data-sub="${x[1]}"><span class="module-icon" style="background:#efebf4">${x[2]}</span><span><strong>${x[0]}</strong><small>进入工作区</small></span><span class="chev">›</span></button>`).join("")}
+function renderHealth(){
+ return `${pageHeader("健康运动","健身与舞蹈各自独立，也共享运动数据。","✿",false)}
+ <section class="hero" style="background:linear-gradient(115deg,#e8eee3,#f8f4ec)"><div class="hero-copy"><div class="eyebrow">MOVE AT YOUR OWN PACE</div><h1>让身体保持喜欢的状态</h1><p>不追求每天满分，只记录真实发生的每一点进步。</p></div><div class="hero-art">${flowerSvg()}</div></section>
+ <div class="grid two"><button class="panel soft-sage" style="text-align:left;border:1px solid #e5ebdf" data-action="go-fitness"><div style="font-size:30px">✿</div><h2 class="section-title">健身训练</h2><p class="section-sub">训练计划 · 动作库 · 身体档案</p><span class="pill sage">打开健身工作台 →</span></button><button class="panel soft-lav" style="text-align:left;border:1px solid #e9e2ef" data-action="go-dance"><div style="font-size:30px">♬</div><h2 class="section-title">舞蹈工作台</h2><p class="section-sub">Hiphop · Jazz · 编舞学习</p><span class="pill lav">打开舞蹈教室 →</span></button></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("身体照护","其他健康记录也有独立的空间。")}<div class="module-overview">${getModule("health").subs.filter(s=>!["fitness","dance"].includes(s[0])).map(s=>`<button class="module-card" data-action="open-sub" data-module="health" data-sub="${s[0]}"><span class="module-icon" style="background:#e8eee3">${s[2]}</span><span><strong>${s[1]}</strong><small>查看与管理记录</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function weekDays(){
+ const d=new Date();const day=(d.getDay()+6)%7;const mon=new Date(d);mon.setDate(d.getDate()-day);
+ return Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return isoDate(x)});
+}
+function renderDance(){
+ if(danceSection)return renderDanceSection();
+ const days=weekDays(),courses=recordsFor("health","dance").filter(r=>r.date===selectedDanceDay&&r.kind!=="checkin");
+ const check=recordsFor("health","dance").find(r=>r.kind==="checkin"&&r.date===TODAY);
+ const skills=["Bounce","Rock","Roll","Crab","Two Step","Running Man","Chest ISO","Hip ISO","Jazz Walk","Body Roll"];
+ const filtered=activeSkill==="全部"?skills:skills.filter(s=>s.toLowerCase().includes(activeSkill.toLowerCase()));
+ return `${pageHeader("舞蹈工作台","把音乐、舞种和每一次练习都收进自己的舞蹈教室。","♬",true,`<button class="btn btn-primary" data-action="quick-dance">＋ 记录练舞</button>`)}
+ <section class="panel soft-lav">${sectionHead("本周课表","选择日期，查看当天课程与练习安排。")}<div class="week-strip">${days.map(d=>{const dt=new Date(d+"T12:00:00"),names=["日","一","二","三","四","五","六"];return `<button class="day-chip ${selectedDanceDay===d?"active":""}" data-action="select-dance-day" data-date="${d}"><small>周${names[dt.getDay()]}</small><strong>${dt.getDate()}</strong><small>${d===TODAY?"今天":""}</small></button>`}).join("")}</div><div class="record-list">${courses.length?courses.map(r=>`<div class="course-card"><div class="course-thumb">${r.category==="课程"?"♬":"✧"}</div><div class="course-main"><strong>${esc(r.title)}</strong><small>${esc(r.category)} · ${r.minutes||20}分钟 · ${esc(r.status||"计划中")}</small></div><button class="icon-btn" data-action="edit-record" data-id="${r.id}" aria-label="编辑课程">›</button></div>`).join(""):emptyState("这一天还没有课程","可以安排一节课，也可以留白休息。",`<button class="btn btn-soft btn-small" data-action="quick-dance">添加课程</button>`)}</div></section>
+ <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("今日练舞打卡","打卡后会同步到运动统计。")}<div style="display:flex;align-items:center;gap:12px"><div style="width:66px;height:66px;border-radius:22px;background:#f1e5f3;display:grid;place-items:center;font-size:28px">🩰</div><div style="flex:1"><strong style="font-size:13px">${check?.done?"今天已经练过啦":"今天想跳一会儿吗？"}</strong><p class="inline-note">${check?.done?"这次练习已经记入你的足迹。":"不用很久，几分钟也算开始。"}</p></div></div><button class="btn ${check?.done?"btn-sage":"btn-primary"}" style="width:100%;margin-top:13px" data-action="dance-checkin">${check?.done?"✓ 已打卡 · 点击取消":"完成今日练舞打卡"}</button></section>
+ <section class="panel soft-pink">${sectionHead("练舞足迹","本周完成练习")}<div class="metric"><strong>${recordsFor("health","dance").filter(r=>r.done&&r.date>=addDays(-6)).reduce((a,r)=>a+(Number(r.minutes)||0),0)}</strong><span>分钟</span></div><p class="inline-note">包含课程与基本功练习，按实际记录汇总。</p><div class="tag-row" style="margin-top:12px"><span class="pill">Hiphop</span><span class="pill lav">Jazz</span><span class="pill sage">ISO</span></div></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("动作库","按你正在学习的动作快速进入。")}<div class="tag-row">${["全部","Bounce","Rock","Crab","ISO","Jazz"].map(s=>`<button class="skill-tag ${activeSkill===s?"active":""}" data-action="filter-skill" data-skill="${s}">${s}</button>`).join("")}</div><div class="tag-row" style="margin-top:12px">${filtered.map(s=>`<button class="skill-tag" data-action="skill-record" data-skill="${s}">${s}　＋</button>`).join("")}</div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("舞蹈学习空间","四个独立区域，分别管理技能、练习、编舞和体能。")}<div class="grid two">${[["skills","舞种技能","Hiphop · Jazz · 共享基本功","♬","lav"],["practice","练习记录","计时 · 历史 · 训练足迹","⏱","pink"],["choreo","编舞收藏","想学 · 学习中 · 已GET","🎬","apricot"],["conditioning","舞蹈体能","核心 · 力量 · 柔韧与平衡","💪","sage"]].map(x=>`<button class="module-card" data-action="dance-section" data-section="${x[0]}"><span class="module-icon" style="background:${bgColor(x[4])}">${x[3]}</span><span><strong>${x[1]}</strong><small>${x[2]}</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function renderDanceSection(){
+ const labels={skills:["舞种技能","Hiphop、Jazz 与共享基本功"],practice:["练习记录","每次练习都算数"],choreo:["编舞收藏","把想学的舞蹈慢慢练成自己的"],conditioning:["舞蹈体能","为动作控制打基础"]};
+ const info=labels[danceSection]||labels.skills;
+ let body="";
+ if(danceSection==="skills"){
+  const groups=[["Hiphop 基础步伐","Crab · Two Step · Running Man · Bounce · Rock"],["Hiphop 音乐性","节拍 · 重拍 · 切分 · Freestyle"],["Jazz 基础","Jazz Walk · Jazz Square · Pas de Bourrée"],["共享 ISO","头部 · 肩部 · 胸部 · 胯部"],["Jazz 技巧","转圈 · 踢腿 · 平衡 · 线条"]];
+  body=`<section class="panel soft-lav"><div class="tag-row"><span class="pill lav">Hiphop</span><span class="pill">Jazz</span><span class="pill sage">共享基本功</span></div><div class="record-list" style="margin-top:12px">${groups.map((g,i)=>`<div class="course-card"><div class="course-thumb">${i===3?"✿":"♬"}</div><div class="course-main"><strong>${g[0]}</strong><small>${g[1]}</small></div><button class="action-mini" data-action="skill-record" data-skill="${g[0]}">＋ 练习</button></div>`).join("")}</div></section>`;
+ }else if(danceSection==="practice"){
+  const rs=recordsFor("health","dance").filter(r=>["practice","checkin"].includes(r.kind));
+  body=`<section class="panel">${sectionHead("练习历史","训练时长与内容可以在详情中补充。",`<button class="btn btn-primary btn-small" data-action="quick-dance">＋ 记录练习</button>`)}<div class="record-list">${rs.length?rs.map(recordCard).join(""):emptyState("还没有练习记录","从一次短练习开始吧。",`<button class="btn btn-soft btn-small" data-action="quick-dance">记录练习</button>`)}</div></section>`;
+ }else if(danceSection==="choreo"){
+  const rs=recordsFor("health","dance").filter(r=>r.kind==="choreo");
+  body=`<section class="panel soft-pink">${sectionHead("我的编舞收藏","收藏链接后，可以逐步补充分段、视频和复习日期。",`<button class="btn btn-primary btn-small" data-action="quick-choreo">＋ 收藏编舞</button>`)}<div class="record-list">${rs.length?rs.map(recordCard).join(""):emptyState("还没有收藏编舞","把想学的舞蹈先收藏下来。",`<button class="btn btn-soft btn-small" data-action="quick-choreo">收藏第一支编舞</button>`)}</div></section>`;
+ }else{
+  const rs=recordsFor("health","fitness").filter(r=>r.kind==="workout");
+  body=`<section class="panel soft-sage">${sectionHead("舞蹈专项体能","核心、力量、心肺、柔韧和平衡训练。",`<button class="btn btn-primary btn-small" data-action="quick-workout">＋ 记录体能</button>`)}<div class="record-list">${rs.length?rs.map(recordCard).join(""):emptyState("还没有体能训练","选择一个适合自己的基础训练。",`<button class="btn btn-soft btn-small" data-action="quick-workout">添加训练</button>`)}</div></section>`;
+ }
+ return `${pageHeader(info[0],info[1],"♬",false,`<button class="back-btn" data-action="back-dance-section">‹ 返回舞蹈首页</button>`)}${body}`;
+}
+function renderFitness(){
+ const check=recordsFor("health","fitness").find(r=>r.kind==="checkin"&&r.date===TODAY);
+ const weights=state.weights||[],vals=weights.map(x=>x.value),min=Math.min(...vals)-0.5,max=Math.max(...vals)+0.5,range=max-min||1;
+ const pts=weights.map((x,i)=>`${12+i*(276/Math.max(1,weights.length-1))},${92-((x.value-min)/range)*70}`).join(" ");
+ const path=`M ${pts.replaceAll(" ", " L ")}`;
+ const workouts=recordsFor("health","fitness").filter(r=>r.kind==="workout");
+ return `${pageHeader("健身训练","训练计划、动作库和身体变化，按自己的节奏管理。","✿",true,`<button class="btn btn-primary" data-action="quick-workout">＋ 记录训练</button>`)}
+ <section class="panel soft-sage">${sectionHead("今日训练","按计划开始，也可以临时调整。")}<div class="course-card"><div class="course-thumb" style="background:#e7eee1">✿</div><div class="course-main"><strong>${workouts.find(r=>r.date===TODAY)?.title||"自由训练日"}</strong><small>${workouts.find(r=>r.date===TODAY)?.minutes||30}分钟 · 可调整动作与强度</small></div><button class="btn btn-sage btn-small" data-action="quick-workout">开始</button></div><div class="task-row" style="margin-top:8px"><input class="check" type="checkbox" ${check?.done?"checked":""} data-action="fitness-checkin"><span class="task-text ${check?.done?"done":""}">完成今日运动打卡</span><span class="pill sage">${check?.done?"已完成":"待打卡"}</span></div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("本周计划","训练计划可以随时新增、编辑或调整。")}<div class="record-list">${workouts.slice(0,4).map(r=>`<div class="course-card"><div class="course-thumb" style="background:#e8eee3">🏋</div><div class="course-main"><strong>${esc(r.title)}</strong><small>${fmtDate(r.date)} · ${r.minutes||20}分钟</small></div><button class="action-mini" data-action="edit-record" data-id="${r.id}">编辑</button></div>`).join("")}</div></section>
+ <section class="panel soft-apricot" style="margin-top:14px">${sectionHead("身体变化 · 体重趋势","只记录趋势，不给身体贴标签。")}<div class="metric"><strong>${weights.length?weights[weights.length-1].value.toFixed(1):"—"}</strong><span>kg · 最近记录</span></div><div class="chart-wrap"><svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="weightFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c5a17f" stop-opacity=".28"/><stop offset="1" stop-color="#c5a17f" stop-opacity="0"/></linearGradient></defs><path d="${path} L 288 105 L 12 105 Z" fill="url(#weightFill)"/><polyline points="${pts}" fill="none" stroke="#b78f6c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${weights.map((x,i)=>`<circle cx="${12+i*(276/Math.max(1,weights.length-1))}" cy="${92-((x.value-min)/range)*70}" r="3.5" fill="#b78f6c"/>`).join("")}</svg></div><button class="btn btn-soft btn-small" data-action="quick-weight">＋ 记录体重</button></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("常用训练空间","动作库和历史记录")}<div class="shortcut-grid">${shortcut("动作库","按身体部位找动作","🏋","sage","open-sub",`data-module="health" data-sub="body"`)}${shortcut("训练历史","回顾每次训练","↗","lav","open-sub",`data-module="health" data-sub="fitness"`)}${shortcut("身体档案","体重与围度","⌁","apricot","open-sub",`data-module="health" data-sub="body"`)}${shortcut("舞蹈专项","Hiphop · Jazz","♬","pink","go-dance")}</div></section>`;
+}
+function renderJobs(){
+ const jobs=recordsFor("career","jobs"),statuses=["收藏","已投递","待面试","已面试","Offer"];
+ const next=jobs.filter(r=>r.interviewDate&&r.status==="待面试").sort((a,b)=>a.interviewDate.localeCompare(b.interviewDate))[0];
+ return `${pageHeader("求职管理","岗位状态流、面试安排和准备题库。","♡",true,`<button class="btn btn-primary" data-action="quick-job">＋ 收藏岗位</button>`)}
+ <section class="panel soft-lav">${sectionHead("投递状态流","岗位走到哪一步，一眼就能看到。")}<div class="funnel">${statuses.map((s,i)=>{const n=jobs.filter(r=>r.status===s).length;return `<div class="funnel-row"><span>${s}</span><div class="funnel-track"><div class="funnel-fill" style="width:${Math.max(3,n/Math.max(1,jobs.length)*100)}%;background:${["#c3b2d2","#c99fb0","#d6b18a","#9fb3a0","#91ad99"][i]}"></div></div><strong>${n}</strong></div>`}).join("")}</div></section>
+ <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("面试倒计时","最近的待面试安排")}<div style="display:flex;align-items:center;gap:13px"><div class="progress-ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="47" fill="none" stroke="#eee8f1" stroke-width="8"/><circle cx="55" cy="55" r="47" fill="none" stroke="#b4a4c5" stroke-width="8" stroke-dasharray="295" stroke-dashoffset="${next?Math.max(0,Math.min(295,(new Date(next.interviewDate)-new Date(TODAY))*18)):295}" stroke-linecap="round"/></svg><strong>${next?Math.ceil((new Date(next.interviewDate+"T00:00:00")-new Date(TODAY+"T00:00:00"))/86400000)+"天":"—"}</strong></div><div><strong>${next?esc(next.company||next.title):"暂无面试"}</strong><p class="inline-note">${next?fmtDate(next.interviewDate):"给岗位补充面试日期即可显示倒计时。"}</p></div></div></section>
+ <section class="panel">${sectionHead("面试题库","点开卡片查看参考思路")}<div class="question-card" data-action="toggle-question" data-index="0"><strong>数据库数据和后端日志如何联合排查？</strong>${questionOpen===0?`<div class="question-answer">先根据请求ID或业务主键定位日志，再确认接口参数、业务分支、SQL执行与事务结果；核对数据库记录、状态变化和时间戳，形成请求到数据落库的完整链路。</div>`:`<div class="inline-note" style="margin-top:6px">点击查看回答思路</div>`}</div><div class="question-card" style="margin-top:8px" data-action="toggle-question" data-index="1"><strong>如何设计接口异常场景？</strong>${questionOpen===1?`<div class="question-answer">覆盖缺失参数、类型错误、边界值、未授权、重复请求、超时、依赖服务异常和数据不一致，并明确预期状态码、响应体与数据副作用。</div>`:`<div class="inline-note" style="margin-top:6px">点击查看回答思路</div>`}</div></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("最近岗位","编辑岗位可更新投递状态和面试时间。")}<div class="record-list">${jobs.slice(0,6).map(recordCard).join("")||emptyState("还没有岗位","收藏一份岗位JD开始管理。",`<button class="btn btn-soft btn-small" data-action="quick-job">收藏岗位</button>`)}</div></section>`;
+}
+function renderEnglish(){
+ const w=state.words[wordIndex%Math.max(1,state.words.length)]||{word:"practice",meaning:"练习；实践",example:"Practice makes progress."};
+ const done=recordsFor("english").filter(r=>r.done&&r.date===TODAY).length;
+ const total=recordsFor("english").filter(r=>r.date===TODAY).length;
+ return `${pageHeader("英语学习","单词、听力和口语分开练，记录每天一点进步。","A",true,`<button class="btn btn-primary" data-action="quick-word">＋ 添加单词</button>`)}
+ <div class="grid two"><section class="panel soft-lav">${sectionHead("今日单词","点击卡片翻面，再标记是否掌握。")}<div class="word-card" data-action="flip-word">${wordFlipped?`<div class="word" style="font-size:22px">${esc(w.meaning)}</div><div class="word-hint">${esc(w.example)}</div>`:`<div class="word">${esc(w.word)}</div><div class="word-hint">点击查看释义与例句</div>`}</div><div class="drawer-actions"><button class="btn btn-soft" data-action="prev-word">上一张</button><button class="btn btn-soft" data-action="next-word">下一张</button><button class="btn btn-primary" data-action="word-known">我记住了</button></div></section>
+ <section class="panel">${sectionHead("今日学习进度","完成任务会自动更新进度。")}<div style="display:flex;align-items:center;gap:14px"><div class="progress-ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="47" fill="none" stroke="#f0eaf2" stroke-width="8"/><circle cx="55" cy="55" r="47" fill="none" stroke="#b4a4c5" stroke-width="8" stroke-dasharray="295" stroke-dashoffset="${295-(total?done/total:0)*295}" stroke-linecap="round"/></svg><strong>${total?Math.round(done/total*100):0}%</strong></div><div><strong style="font-size:13px">${done}/${total} 项完成</strong><p class="inline-note">不追求打满，只记录真实进度。</p></div></div><div class="task-list" style="margin-top:10px">${recordsFor("english").filter(r=>r.date===TODAY).map(taskRow).join("")}</div></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("听力与口语","轻量任务，完成后点选即可。")}<div class="shortcut-grid">${shortcut("听力精听","15分钟 · 跟读与复述","♫","apricot","quick-listening")}${shortcut("口语练习","10分钟 · 影子跟读","◖","lav","quick-speaking")}</div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("学习分类","进入各自的练习空间。")}<div class="module-overview">${getModule("english").subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="english" data-sub="${s[0]}"><span class="module-icon" style="background:#f7eee3">${s[2]}</span><span><strong>${s[1]}</strong><small>查看学习记录</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function renderLife(){
+ const reminders=recordsFor("life").filter(r=>!r.done).slice(0,4);
+ return `${pageHeader("生活与家庭","日常琐事、纪念日和小小陪伴，都值得被好好收纳。","❀",false,`<button class="btn btn-primary" data-action="quick-add">＋ 记一件事</button>`)}
+ <section class="hero" style="background:linear-gradient(115deg,#e8eee3,#f7f0e6)"><div class="hero-copy"><div class="eyebrow">A SOFT PLACE TO LAND</div><h1>把生活过成喜欢的样子</h1><p>有些事情值得计划，有些瞬间只需要记下来。</p><div class="hero-actions"><button class="btn btn-sage" data-action="pet-play">陪麻薯玩一会儿</button></div></div><div class="hero-art">${catSvg()}</div></section>
+ <div class="grid two"><section class="panel soft-sage"><div style="display:flex;align-items:center;gap:13px"><div style="width:88px">${bunnySvg()}</div><div><span class="pill sage">陪伴成长</span><h2 class="section-title" style="margin-top:7px">麻薯的小窝</h2><p class="section-sub">${esc(state.petRoom||"奶油卧室")} · Lv.${Math.floor(state.petXp/20)+1} · ${state.petMood||"开心"} · ${state.petXp} 成长值</p><button class="text-link" data-action="open-sub" data-module="life" data-sub="pet">进入宠物小屋 →</button></div></div></section>
+ <section class="panel">${sectionHead("生活提醒","不让重要的小事悄悄溜走。")}<div class="task-list">${reminders.map(taskRow).join("")||`<div class="inline-note">暂时没有待处理提醒。</div>`}</div><button class="btn btn-soft btn-small" style="margin-top:9px" data-action="quick-add">＋ 添加提醒</button></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("生活空间","每个空间都可以慢慢填充。")}<div class="module-overview">${getModule("life").subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="life" data-sub="${s[0]}"><span class="module-icon" style="background:#e8eee3">${s[2]}</span><span><strong>${s[1]}</strong><small>打开${s[1]}</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function renderPet(){
+ return `${pageHeader("麻薯的小窝","每天来看看它，给自己一个温柔的小停顿。","🐰",true)}
+ <section class="panel soft-pink" style="text-align:center;padding:24px"><div style="max-width:175px;margin:0 auto">${bunnySvg()}</div><h2 style="font-size:20px;margin:8px 0 3px">麻薯</h2><span class="pill">Lv.${Math.floor(state.petXp/20)+1} · ${state.petMood||"开心"}</span><p class="section-sub">成长值 ${state.petXp} · 下一等级还差 ${20-state.petXp%20} 点</p><div class="progress-track" style="max-width:260px;margin:12px auto"><div class="progress-fill" style="width:${state.petXp%20/20*100}%;background:#c795aa"></div></div><div class="drawer-actions" style="max-width:340px;margin:16px auto 0"><button class="btn btn-soft" data-action="pet-feed">♡ 喂食</button><button class="btn btn-primary" data-action="pet-play">✿ 陪它玩</button></div></section>
+ <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("小窝装饰","装饰功能先用轻量主题切换。")}<div class="shortcut-grid">${["奶油卧室","花园窗台","阅读角落","粉色小屋"].map((x,i)=>`<button class="shortcut" data-action="pet-room" data-room="${x}"><span class="shortcut-ico" style="background:${["#f6e8ed","#e8eee3","#efebf4","#f7eee3"][i]}">${["⌂","❀","▤","♡"][i]}</span><span><strong>${x}</strong><small>选择场景</small></span></button>`).join("")}</div></section><section class="panel soft-sage">${sectionHead("陪伴记录","成长值来自真实的工作台打卡。")}<p class="section-sub">完成学习、运动和生活习惯后，麻薯会慢慢成长。不会因为体重或消费数据获得奖励。</p><button class="btn btn-sage btn-small" data-action="go-home">回到今日首页</button></section></div>`;
+}
+function renderFinance(){
+ const shopping=recordsFor("finance","shopping");
+ return `${pageHeader("购物与财务","把预算、购物清单和日常支出放在一起。","◇",false,`<button class="btn btn-primary" data-action="quick-expense">＋ 记一笔</button>`)}
+ <section class="panel soft-apricot">${sectionHead("本月预算","关注花费节奏，不需要过度记账。")}${(state.budgets||[]).map(b=>`<div class="budget-row"><div class="budget-meta"><strong>${esc(b.name)}</strong><span>¥${b.spent} / ¥${b.limit}</span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,b.spent/b.limit*100)}%"></div></div></div>`).join("")}<button class="text-link" data-action="open-sub" data-module="finance" data-sub="budget">管理预算 →</button></section>
+ <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("购物清单","买完就勾选，不必填写完整商品资料。")}<div class="task-list">${shopping.map(taskRow).join("")||emptyState("清单还是空的","想到要买的东西就先记下来。",`<button class="btn btn-soft btn-small" data-action="quick-shopping">添加商品</button>`)}</div><button class="btn btn-soft btn-small" style="margin-top:9px" data-action="quick-shopping">＋ 添加商品</button></section>
+ <section class="panel soft-pink">${sectionHead("本月消费","来自已记录的支出。")}<div class="metric"><strong>¥${allRecords().filter(r=>r.module==="finance"&&r.kind==="expense"&&r.date.slice(0,7)===TODAY.slice(0,7)).reduce((a,r)=>a+(Number(r.amount)||0),0).toFixed(2)}</strong></div><p class="inline-note">你可以只记录金额和用途，商家、类别等信息可以稍后补充。</p><button class="btn btn-soft btn-small" data-action="open-sub" data-module="finance" data-sub="ledger">查看账单</button></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("财务空间","预算、订单、心愿清单和复盘。")}<div class="module-overview">${getModule("finance").subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="finance" data-sub="${s[0]}"><span class="module-icon" style="background:#f7eee3">${s[2]}</span><span><strong>${s[1]}</strong><small>打开${s[1]}</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function renderBudget(){
+ return `${pageHeader("月度预算","按类别查看预算进度，也可以随时调整。","◔",true,`<button class="btn btn-soft" data-action="edit-budget">编辑预算</button>`)}
+ <section class="panel soft-apricot">${sectionHead("预算进度","以下为示例预算，可通过编辑预算调整。")}${(state.budgets||[]).map(b=>`<div class="budget-row"><div class="budget-meta"><strong>${esc(b.name)}</strong><span>已用 ¥${b.spent} · 总额 ¥${b.limit}</span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,b.spent/b.limit*100)}%"></div></div></div>`).join("")}</section>`;
+}
+function renderCreator(){
+ return `${pageHeader("内容创作","从一个灵感开始，慢慢把它变成作品。","✧",false,`<button class="btn btn-primary" data-action="quick-idea">＋ 新建选题</button>`)}
+ <section class="panel soft-pink">${sectionHead("灵感选题","横向浏览灵感卡片，点击可继续编辑。",`<button class="text-link" data-action="open-sub" data-module="creator" data-sub="ideas">全部选题 →</button>`)}${renderIdeaCards()}</section>
+ <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("创作流程","从想法到发布")}<div class="timeline"><div class="timeline-item"><span class="timeline-date">01 · 灵感</span><strong>收集选题和参考资料</strong></div><div class="timeline-item"><span class="timeline-date">02 · 制作</span><strong>脚本、素材与剪辑</strong></div><div class="timeline-item"><span class="timeline-date">03 · 发布</span><strong>安排发布时间并复盘</strong></div></div></section><section class="panel soft-apricot">${sectionHead("我的账号","把不同账号分开管理。")}<button class="btn btn-soft btn-small" data-action="open-sub" data-module="creator" data-sub="accounts">管理账号</button><p class="inline-note">支持记录平台、定位、更新频率和内容方向。</p></section></div>
+ <section class="panel" style="margin-top:14px">${sectionHead("创作工具空间","素材、制作和发布计划。")}<div class="module-overview">${getModule("creator").subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="creator" data-sub="${s[0]}"><span class="module-icon" style="background:#f5e6eb">${s[2]}</span><span><strong>${s[1]}</strong><small>进入工作区</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function renderIdeaCards(){
+ const ideas=recordsFor("creator","ideas");
+ return ideas.length?`<div class="hscroll">${ideas.map((r,i)=>`<article class="idea-card"><div class="idea-art">${["✧","✿","♡","▧"][i%4]}</div><div class="idea-body"><strong>${esc(r.title)}</strong><small>${esc(r.status||"待创作")} · ${fmtDate(r.date)}</small><button class="text-link" data-action="edit-record" data-id="${r.id}">编辑选题 →</button></div></article>`).join("")}</div>`:emptyState("还没有选题","把突然想到的灵感先收集起来。",`<button class="btn btn-soft btn-small" data-action="quick-idea">新建选题</button>`);
+}
+function renderCreatorIdeas(){return `${pageHeader("灵感选题","用卡片管理想法，不用把灵感塞进表格。","✧",true,`<button class="btn btn-primary" data-action="quick-idea">＋ 新建选题</button>`)}<section class="panel soft-pink">${renderIdeaCards()}</section>`}
+function renderKnowledge(){
+ const notes=recordsFor("knowledge");
+ return `${pageHeader("知识与AI工具","把常用工具、提示词、Agent经验和资料收进自己的知识书架。","⌘",false,`<button class="btn btn-primary" data-action="quick-knowledge">＋ 收藏知识</button>`)}
+ <section class="panel soft-lav">${sectionHead("我的知识书架","卡片式收藏，按主题慢慢整理。")}<div class="knowledge-wall">${notes.length?notes.map((r,i)=>`<article class="knowledge-card"><span class="pill ${i%2?"sage":"lav"}">${esc(r.category||"知识收藏")}</span><strong>${esc(r.title)}</strong><small>${fmtDate(r.date)} · ${esc(r.status||"已收藏")}</small><div><button class="text-link" data-action="edit-record" data-id="${r.id}">打开详情 →</button></div></article>`).join(""):emptyState("书架还空着","收藏一篇笔记、工具或提示词。",`<button class="btn btn-soft btn-small" data-action="quick-knowledge">添加收藏</button>`)}</div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("知识分类","按用途进入不同资料空间。")}<div class="module-overview">${getModule("knowledge").subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="knowledge" data-sub="${s[0]}"><span class="module-icon" style="background:#efebf4">${s[2]}</span><span><strong>${s[1]}</strong><small>查看收藏内容</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
+}
+function renderArchiveHome(){
+ const archived=allRecords().filter(r=>r.archived);
+ return `${pageHeader("历史归档","过去的记录不会消失，需要时仍然可以找回来。","▤",false,`<button class="btn btn-soft" data-action="export-data">⇩ 导出备份</button>`)}
+ <section class="panel">${sectionHead("归档搜索","输入关键词后点击搜索。")}<form id="archiveSearchForm" class="search-line"><input class="field" id="archiveSearch" placeholder="搜索标题、分类或备注…" value="${esc(archiveQuery)}"><button class="btn btn-primary" type="submit">搜索</button></form><div id="archiveResults">${renderArchiveResults()}</div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("归档时间线","最近归档的记录")}<div class="timeline">${archived.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,8).map(r=>`<div class="timeline-item"><span class="timeline-date">${fmtDate(r.date)}</span><strong>${esc(r.title)}</strong><button class="text-link" data-action="restore-record" data-id="${r.id}">恢复记录</button></div>`).join("")||`<div class="inline-note">还没有归档记录。</div>`}</div></section>`;
+}
+function renderArchiveResults(){
+ let rs=allRecords().filter(r=>r.archived);
+ if(archiveQuery)rs=rs.filter(r=>(r.title+" "+r.category+" "+(r.notes||"")).toLowerCase().includes(archiveQuery.toLowerCase()));
+ return rs.length?`<div class="record-list">${rs.map(recordCard).join("")}</div>`:emptyState("没有找到归档记录","试试其他关键词，或查看全部归档。");
+}
+function renderArchiveSub(){
+ const sub=current.sub;let rs=allRecords();
+ if(sub==="trash")rs=rs.filter(r=>r.deleted);
+ else if(sub==="completed")rs=rs.filter(r=>r.done&&!r.archived);
+ else if(sub==="projects")rs=rs.filter(r=>r.kind==="project"||r.sub==="projects");
+ else if(sub==="all")rs=rs.filter(r=>r.archived&&!r.deleted);
+ else if(sub==="backup")return `${pageHeader("数据备份","导出或导入完整 JSON 数据。","⇧",true)}${renderDataTools()}`;
+ return `${pageHeader(getSub("archive",sub)?.[1]||"历史归档","按时间查看和恢复记录。","▤",true)}<section class="panel"><div class="record-list">${rs.length?rs.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(recordCard).join(""):emptyState("这里暂时没有记录","之后的记录可以归档到这里。")}</div></section>`;
+}
+function renderMore(){
+ return `${pageHeader("更多与设置","所有模块、数据管理和个人设置。","☷",false)}
+ <section class="panel">${sectionHead("全部工作空间",`9 个一级模块 · ${SUBMODULE_COUNT} 个二级功能，进入后再选择具体功能。`)}<div class="more-grid">${MODULES.map(m=>`<button class="more-tile" data-action="open-module" data-module="${m.id}"><span class="tile-icon" style="background:${bgColor(m.color)}">${m.icon}</span><span><strong>${esc(m.name)}</strong><small>${m.subs.length} 个功能</small></span></button>`).join("")}</div></section>
+ <section class="panel" style="margin-top:14px">${sectionHead("数据与备份","所有数据保存在当前浏览器。")} ${renderDataTools()}</section>
+ <section class="panel" style="margin-top:14px">${sectionHead("关于麻薯工作台")}<div class="inline-note">单文件离线版 · B+C 治愈系小动物世界 × 韩系精致少女风。没有外部 CDN、图片依赖或密钥。</div><div class="drawer-actions"><button class="btn btn-soft" data-action="restore-demo">恢复示例数据</button></div></section>`;
+}
+function renderDataTools(){
+ return `<div class="grid two"><div class="panel soft-sage" style="box-shadow:none"><strong style="font-size:12px">导出数据</strong><p class="section-sub">把记录、单词、预算和设置保存为 JSON 文件。</p><button class="btn btn-sage btn-small" data-action="export-data">下载备份 JSON</button></div><div class="panel soft-lav" style="box-shadow:none"><strong style="font-size:12px">导入数据</strong><p class="section-sub">选择此前导出的 JSON 文件恢复数据。</p><button class="btn btn-soft btn-small" data-action="import-data">选择 JSON 文件</button></div></div><div class="inline-note" style="margin-top:10px">提示：导入会覆盖当前浏览器中的工作台数据，建议先导出备份。</div>`;
+}
+function renderGenericSub(){
+ const m=getModule(current.module),s=getSub(current.module,current.sub),rs=recordsFor(current.module,current.sub);
+ let filtered=rs.filter(r=>!r.archived);
+ if(subQuery)filtered=filtered.filter(r=>(r.title+" "+r.category+" "+(r.notes||"")).toLowerCase().includes(subQuery.toLowerCase()));
+ if(subStatus!=="全部")filtered=filtered.filter(r=>r.status===subStatus);
+ const statuses=["全部",...new Set(rs.map(r=>r.status).filter(Boolean))];
+ return `${pageHeader(s?.[1]||m.name,m.desc,s?.[2]||m.icon,true,`<button class="btn btn-primary" data-action="quick-add">＋ 新增记录</button>`)}
+ <section class="panel ${colorClass(m.color)}"><div class="search-line"><input class="field" id="subQueryInput" placeholder="搜索当前页面记录…" value="${esc(subQuery)}"><select class="field small" id="subStatusSelect">${statuses.map(x=>`<option ${subStatus===x?"selected":""}>${esc(x)}</option>`).join("")}</select><button class="btn btn-soft btn-small" data-action="apply-sub-filter">筛选</button></div><div class="section-head"><div><h2 class="section-title">${esc(s?.[1]||"记录")}</h2><p class="section-sub">共 ${filtered.length} 条记录 · 可随时补充详情</p></div><span class="pill">${esc(m.name)}</span></div><div class="record-list">${filtered.map(recordCard).join("")||emptyState("这里还没有记录","先添加一个标题即可保存，其他信息可以以后再补。",`<button class="btn btn-soft btn-small" data-action="quick-add">＋ 新增第一条</button>`)}</div></section>`;
+}
+function renderDataToolsPage(){return renderDataTools()}
+function renderSubPageHeader(){}
+function renderPetCompanion(){}
+function renderSearchResults(){
+ const box=document.getElementById("searchOverlay");if(!box)return;
+ if(!searchQuery.trim()){box.classList.add("hidden");box.innerHTML="";return}
+ const q=searchQuery.toLowerCase();
+ const rs=allRecords().filter(r=>(r.title+" "+r.category+" "+(r.notes||"")+" "+(r.company||"")).toLowerCase().includes(q)).slice(0,8);
+ box.classList.remove("hidden");
+ box.innerHTML=`<div class="section-head"><strong class="section-title">搜索结果</strong><button class="text-link" data-action="clear-search">关闭</button></div>${rs.length?`<div class="record-list">${rs.map(r=>`<div class="record-card"><div class="record-mark">${getModule(r.module).icon}</div><div class="record-content"><strong>${esc(r.title)}</strong><p>${esc(getModule(r.module).name)} · ${fmtDate(r.date)}</p><button class="text-link" data-action="edit-record" data-id="${r.id}">打开记录 →</button></div></div>`).join("")}</div>`:`<div class="inline-note">没有找到匹配记录。</div>`}`;
+}
+function openDrawer(record=null,defaults={}){
+ drawerEditing=record?record.id:null;drawerOpen=true;
+ const d=record||{title:defaults.title||"",category:defaults.category||"随手记录",date:defaults.date||TODAY,status:defaults.status||"待处理",notes:"",module:defaults.module||((current.module==="home"||current.module==="more")?"hub":current.module),sub:defaults.sub||current.sub||((current.module==="home"||current.module==="more")?"tasks":getModule(current.module).subs[0][0]),minutes:"",amount:"",company:"",interviewDate:"",kind:defaults.kind||"record"};
+ renderDrawer(d);
+ document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("drawer").classList.add("open");
+ setTimeout(()=>document.getElementById("recordTitle")?.focus(),150);
+}
+function closeDrawer(){
+ drawerOpen=false;document.getElementById("drawerBackdrop").classList.remove("open");document.getElementById("drawer").classList.remove("open");
+}
+function renderDrawer(d){
+ const drawer=document.getElementById("drawer");if(!drawer)return;
+ if(!drawerOpen){drawer.innerHTML="";return}
+ d=d||{title:"",category:"随手记录",date:TODAY,status:"待处理",module:current.module==="home"||current.module==="more"?"hub":current.module,sub:current.sub||"tasks",kind:"record"};
+ const moduleOptions=MODULES.map(m=>`<option value="${m.id}" ${d.module===m.id?"selected":""}>${esc(m.name)}</option>`).join("");
+ const subOptions=getModule(d.module).subs.map(s=>`<option value="${s[0]}" ${d.sub===s[0]?"selected":""}>${esc(s[1])}</option>`).join("");
+ drawer.innerHTML=`<div class="drawer-handle"></div><div class="drawer-head"><h2>${drawerEditing?"编辑记录":"快速记录"}</h2><button class="icon-btn" data-action="close-drawer">×</button></div>
+ <form id="recordForm" novalidate>
+ <input type="hidden" name="kind" value="${esc(d.kind||"record")}">
+ <div class="form-group"><label class="field-label" for="recordTitle">标题 <span style="color:#c37e94">*</span></label><input id="recordTitle" name="title" class="field" required maxlength="120" aria-describedby="recordTitleError" placeholder="写下这件事…" value="${esc(d.title)}"><p id="recordTitleError" class="field-error" role="alert" aria-live="polite"></p></div>
+ <div class="drawer-grid" style="margin-top:12px"><div class="form-group"><label class="field-label">分类</label><input name="category" class="field" maxlength="50" placeholder="例如：学习、练习" value="${esc(d.category||"")}"></div><div class="form-group"><label class="field-label">日期</label><input name="date" type="date" class="field" value="${esc(d.date||TODAY)}"></div></div>
+ <details style="margin-top:14px" ${drawerEditing?"open":""}><summary style="font-size:12px;color:#9a7587;cursor:pointer;padding:7px 0">＋ 更多选项（可稍后补充）</summary>
+ <div class="drawer-grid" style="margin-top:10px"><div class="form-group"><label class="field-label">所属模块</label><select name="module" id="drawerModule" class="field">${moduleOptions}</select></div><div class="form-group"><label class="field-label">具体功能</label><select name="sub" id="drawerSub" class="field">${subOptions}</select></div>
+ <div class="form-group"><label class="field-label">状态</label><input name="status" class="field" maxlength="40" value="${esc(d.status||"待处理")}"></div><div class="form-group"><label class="field-label">时长（分钟）</label><input name="minutes" type="number" min="0" step="1" class="field" value="${esc(d.minutes??"")}" placeholder="选填"></div>
+ <div class="form-group"><label class="field-label">金额（元）</label><input name="amount" type="number" min="0" step="0.01" class="field" value="${esc(d.amount??"")}" placeholder="选填"></div><div class="form-group"><label class="field-label">体重（kg）</label><input name="weight" type="number" min="0" step="0.1" class="field" value="${esc(d.weight??"")}" placeholder="选填"></div><div class="form-group"><label class="field-label">公司 / 来源</label><input name="company" class="field" value="${esc(d.company||"")}" placeholder="选填"></div>
+ <div class="form-group"><label class="field-label">面试日期</label><input name="interviewDate" type="date" class="field" value="${esc(d.interviewDate||"")}"></div><div class="form-group"><label class="field-label">链接</label><input name="url" type="url" class="field" value="${esc(d.url||"")}" placeholder="https://…"></div></div>
+ <div class="form-group" style="margin-top:11px"><label class="field-label">照片附件（本地保存）</label><input name="photo" type="file" accept="image/*" class="field"></div><div class="form-group" style="margin-top:11px"><label class="field-label">备注</label><textarea name="notes" class="field" rows="3" maxlength="1000" placeholder="想到什么再补充…">${esc(d.notes||"")}</textarea></div>
+ </details>
+ <div class="drawer-actions"><button type="button" class="btn btn-ghost" data-action="close-drawer">取消</button><button type="submit" class="btn btn-primary">${drawerEditing?"保存修改":"保存记录"}</button></div>
+ </form>`;
+}
+let isSavingRecord=false;
+async function saveDrawer(form){
+ if(isSavingRecord)return;
+ const titleInput=form.querySelector('[name="title"]');
+ const errorNode=document.getElementById("recordTitleError");
+ const title=String(titleInput?.value||"").trim();
+ if(!title){
+  if(titleInput){titleInput.setAttribute("aria-invalid","true");titleInput.focus();}
+  if(errorNode)errorNode.textContent="标题不能为空，请先写下这条记录的名称。";
+  showToast("标题不能为空，请填写后再保存");
+  return;
+ }
+ if(titleInput){titleInput.removeAttribute("aria-invalid");}
+ if(errorNode)errorNode.textContent="";
+ isSavingRecord=true;
+ const submitButton=form.querySelector('button[type="submit"]');
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="正在保存…";}
+ form.setAttribute("aria-busy","true");
+ try{
+  const fd=new FormData(form);
+  const id=drawerEditing;
+  const old=id?allRecords().find(r=>r.id===id):null;
+  let photoData=old?.photoData||"";
+  const photoFile=form.querySelector('[name="photo"]')?.files?.[0];
+  if(photoFile){
+   if(photoFile.size>1500000)throw new Error("照片请控制在 1.5MB 以内，避免占满本地空间。");
+   photoData=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||""));
+    reader.onerror=()=>reject(new Error("照片读取失败，请重新选择照片。"));
+    reader.readAsDataURL(photoFile);
+   });
+  }
+  const rec={...(old||{}),id:id||uid(),title,photoData,weight:fd.get("weight")?Number(fd.get("weight")):null,category:String(fd.get("category")||"").trim()||"随手记录",date:String(fd.get("date")||TODAY),status:String(fd.get("status")||"待处理"),module:String(fd.get("module")||old?.module||"hub"),sub:String(fd.get("sub")||old?.sub||"tasks"),minutes:fd.get("minutes")?Number(fd.get("minutes")):null,kind:String(fd.get("kind")||old?.kind||"record"),amount:fd.get("amount")?Number(fd.get("amount")):null,company:String(fd.get("company")||""),interviewDate:String(fd.get("interviewDate")||""),url:String(fd.get("url")||""),notes:String(fd.get("notes")||""),updatedAt:new Date().toISOString()};
+  if(!old)rec.createdAt=new Date().toISOString();
+  if(old?.kind==="expense"&&old.budgetName){const prior=(state.budgets||[]).find(b=>b.name===old.budgetName);if(prior)prior.spent=Math.max(0,prior.spent-(Number(old.amount)||0));}
+  if(rec.kind==="expense"&&Number(rec.amount)>0){const budgets=state.budgets||[];const matched=budgets.find(b=>rec.category.includes(b.name)||b.name.includes(rec.category))||budgets[0];if(matched){rec.budgetName=matched.name;matched.spent=(Number(matched.spent)||0)+Number(rec.amount);}}
+  if(old)state.records=state.records.map(r=>r.id===id?rec:r);else state.records.unshift(rec);
+  if(rec.kind==="measurement"&&rec.weight>0){state.weights=state.weights||[];state.weights.push({date:rec.date,value:rec.weight});state.weights.sort((a,b)=>a.date.localeCompare(b.date));}
+  if(rec.kind==="word"&&!old)state.words.unshift({word:title,meaning:rec.notes||"待补充释义",example:"",known:false});
+  const persisted=saveState();
+  closeDrawer();
+  renderApp();
+  showToast(persisted?(old?"修改已保存":"记录已保存"):(old?"修改已保存在当前页面":"记录已保存在当前页面")+"；当前浏览器不允许持久化，刷新前请导出 JSON 备份。");
+ }catch(err){
+  const message=err?.message||"请检查输入内容后重试。";
+  showToast("保存失败："+message);
+  if(submitButton){submitButton.disabled=false;submitButton.textContent=drawerEditing?"保存修改":"保存记录";}
+  form.removeAttribute("aria-busy");
+ }finally{
+  isSavingRecord=false;
+ }
+}
+function toggleDone(id){
+ const r=allRecords().find(x=>x.id===id);if(!r)return;r.done=!r.done;r.status=r.done?"已完成":(r.status==="已完成"?"待处理":r.status);saveState();renderApp();showToast(r.done?"已标记完成":"已取消完成");
+}
+function toggleCheckin(sub,title,minutes){
+ let r=allRecords().find(x=>x.module==="health"&&x.sub===sub&&x.kind==="checkin"&&x.date===TODAY);
+ if(r){r.done=!r.done;r.status=r.done?"已打卡":"待打卡"}else{state.records.unshift({id:uid(),module:"health",sub,title,category:"运动打卡",date:TODAY,status:"已打卡",done:true,minutes,kind:"checkin"})}
+ state.petXp=Math.max(0,(state.petXp||0)+(r?(r.done?5:-5):5));state.petMood="开心";saveState();renderApp();showToast(r?.done===false?"已取消打卡":"打卡成功，麻薯获得成长值！");
+}
+function deleteRecord(id){
+ const r=state.records.find(x=>x.id===id);if(!r)return;if(r.deleted)return;if(r.kind==="expense"&&r.budgetName){const b=state.budgets.find(x=>x.name===r.budgetName);if(b)b.spent=Math.max(0,b.spent-(Number(r.amount)||0))}r.deleted=true;r.archived=true;saveState();renderApp();showToast("记录已移入回收站，可随时恢复")
+}
+function permanentDeleteRecord(id){const idx=state.records.findIndex(r=>r.id===id);if(idx<0)return;state.records.splice(idx,1);saveState();renderApp();showToast("记录已永久删除")
+}
+function archiveRecord(id){const r=allRecords().find(x=>x.id===id);if(!r)return;r.archived=true;saveState();renderApp();showToast("已移入历史归档")}
+function restoreRecord(id){const r=allRecords().find(x=>x.id===id);if(!r)return;if(r.deleted&&r.kind==="expense"&&r.budgetName){const b=state.budgets.find(x=>x.name===r.budgetName);if(b)b.spent=(Number(b.spent)||0)+(Number(r.amount)||0)}r.archived=false;r.deleted=false;saveState();renderApp();showToast("记录已恢复")}
+function exportData(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`mochi-workbench-${TODAY}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast("JSON 备份已生成");
+}
+function importData(){document.getElementById("importFile").click()}
+function restoreDemo(){
+ if(!window.confirm("恢复示例数据会覆盖当前浏览器中的记录。建议先导出备份。确定继续吗？"))return;
+ state=seedState();saveState();openPage("home");showToast("示例数据已恢复");
+}
+function updateDrawerSub(){
+ const m=document.getElementById("drawerModule"),s=document.getElementById("drawerSub");if(!m||!s)return;const selected=s.value;s.innerHTML=getModule(m.value).subs.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("");if(getModule(m.value).subs.some(x=>x[0]===selected))s.value=selected;
+}
+function quickAddDefaults(kind){
+ const moduleId=current.module==="home"||current.module==="more"?"hub":current.module;const subId=current.sub||((current.module==="home"||current.module==="more")?"inbox":getModule(current.module).subs[0][0]);const kinds={jobs:"job",dance:"practice",fitness:"workout",ideas:"idea",prompts:"knowledge",shopping:"shopping",ledger:"expense",vocab:"word",album:"photo"};
+ const defaults={module:moduleId,sub:subId,kind:kind||kinds[subId]||"record"};openDrawer(null,defaults);
+}
+function actionHandler(action,el){
+ const id=el.dataset.id;
+ switch(action){
+ case "go-home":openPage("home");break;
+ case "go-dance":openPage("health","dance");break;
+ case "go-fitness":openPage("health","fitness");break;
+ case "go-jobs":openPage("career");break;
+ case "go-words":openPage("english","words");break;
+ case "open-more":openPage("more");break;
+ case "open-module":openPage(el.dataset.module);break;
+ case "open-sub":openPage(el.dataset.module,el.dataset.sub);break;
+ case "back":if(current.sub)openPage(current.module);else openPage("home");break;
+ case "quick-add":quickAddDefaults();break;
+ case "quick-job":openDrawer(null,{module:"career",sub:"jobs",category:"投递岗位",status:"收藏",kind:"job"});break;
+ case "quick-dance":openDrawer(null,{module:"health",sub:"dance",category:"练习",status:"待练习",kind:"practice"});break;
+ case "quick-choreo":openDrawer(null,{module:"health",sub:"dance",category:"编舞收藏",status:"想学",kind:"choreo"});break;
+ case "quick-workout":openDrawer(null,{module:"health",sub:"fitness",category:"训练计划",status:"待训练",kind:"workout"});break;
+ case "quick-weight":openDrawer(null,{module:"health",sub:"body",category:"体重记录",kind:"measurement"});break;
+ case "quick-expense":openDrawer(null,{module:"finance",sub:"ledger",category:"日常餐饮",status:"已记录",kind:"expense"});break;
+ case "quick-shopping":openDrawer(null,{module:"finance",sub:"shopping",category:"购物清单",status:"待购买",kind:"shopping"});break;
+ case "quick-idea":openDrawer(null,{module:"creator",sub:"ideas",category:"选题灵感",status:"待创作",kind:"idea"});break;
+ case "quick-knowledge":openDrawer(null,{module:"knowledge",sub:"notes",category:"知识收藏",status:"已收藏",kind:"knowledge"});break;
+ case "quick-word":openDrawer(null,{module:"english",sub:"vocab",category:"英语单词",status:"待学习",kind:"word"});break;
+ case "quick-photo":openDrawer(null,{module:"life",sub:"album",category:"相册照片",status:"已保存",kind:"photo"});break;
+ case "quick-listening":openDrawer(null,{module:"english",sub:"listening",category:"听力任务",kind:"task"});break;
+ case "quick-speaking":openDrawer(null,{module:"english",sub:"speaking",category:"口语任务",kind:"task"});break;
+ case "edit-record":{const r=allRecords().find(x=>x.id===id);if(r)openDrawer(r);break}
+ case "toggle-done":toggleDone(id);break;
+ case "archive-record":archiveRecord(id);break;
+ case "restore-record":restoreRecord(id);break;
+ case "delete-record":deleteRecord(id);break;
+ case "permanent-delete":permanentDeleteRecord(id);break;
+ case "close-drawer":closeDrawer();break;
+ case "dance-checkin":toggleCheckin("dance","今日舞蹈练习打卡",20);break;
+ case "fitness-checkin":toggleCheckin("fitness","今日健身训练打卡",30);break;
+ case "select-dance-day":selectedDanceDay=el.dataset.date;renderApp();break;
+ case "dance-section":danceSection=el.dataset.section;renderApp();break;
+ case "back-dance-section":danceSection=null;renderApp();break;
+ case "filter-skill":activeSkill=el.dataset.skill;renderApp();break;
+ case "skill-record":openDrawer(null,{module:"health",sub:"dance",category:"技能练习",kind:"practice",title:el.dataset.skill});break;
+ case "flip-word":wordFlipped=!wordFlipped;renderApp();break;
+ case "next-word":wordIndex=(wordIndex+1)%Math.max(1,state.words.length);wordFlipped=false;renderApp();break;
+ case "prev-word":wordIndex=(wordIndex-1+Math.max(1,state.words.length))%Math.max(1,state.words.length);wordFlipped=false;renderApp();break;
+ case "word-known":if(state.words[wordIndex]){state.words[wordIndex].known=true;saveState();wordIndex=(wordIndex+1)%state.words.length;wordFlipped=false;renderApp();showToast("已加入掌握记录")}break;
+ case "toggle-question":questionOpen=Number(el.dataset.index??0)===questionOpen?-1:Number(el.dataset.index??0);renderApp();break;
+ case "pet-feed":state.petXp+=3;state.petMood="满足";saveState();renderApp();showToast("麻薯吃饱啦，成长值 +3");break;
+ case "pet-play":state.petXp+=4;state.petMood="开心";saveState();renderApp();showToast("陪麻薯玩了一会儿，成长值 +4");break;
+ case "pet-room":state.petRoom=el.dataset.room;saveState();renderApp();showToast("小窝已切换为："+el.dataset.room);break;
+ case "export-data":exportData();break;
+ case "import-data":importData();break;
+ case "restore-demo":restoreDemo();break;
+ case "apply-sub-filter":{const q=document.getElementById("subQueryInput");const s=document.getElementById("subStatusSelect");subQuery=q?.value||"";subStatus=s?.value||"全部";renderApp();break}
+ case "clear-search":searchQuery="";document.getElementById("globalSearch").value="";renderSearchResults();break;
+ case "edit-budget":openBudgetEditor();break;
+ }
+}
+function openBudgetEditor(){
+ const html=`<div class="drawer-handle"></div><div class="drawer-head"><h2>编辑月度预算</h2><button class="icon-btn" data-action="close-drawer">×</button></div><form id="budgetForm">${(state.budgets||[]).map((b,i)=>`<div class="drawer-grid" style="margin-bottom:10px"><div><label class="field-label">预算类别</label><input class="field" name="name${i}" value="${esc(b.name)}"></div><div><label class="field-label">预算金额</label><input class="field" type="number" min="0" name="limit${i}" value="${b.limit}"></div></div>`).join("")}<div class="drawer-actions"><button type="button" class="btn btn-ghost" data-action="close-drawer">取消</button><button class="btn btn-primary" type="submit">保存预算</button></div></form>`;
+ drawerOpen=true;drawerEditing=null;document.getElementById("drawer").innerHTML=html;document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("drawer").classList.add("open");
+}
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-action]");if(!el)return;
+ if(el.type==="checkbox"&&el.dataset.action==="toggle-done")return;
+ actionHandler(el.dataset.action,el);
+});
+document.addEventListener("input",e=>{
+ if(e.target?.id==="recordTitle"){
+  const errorNode=document.getElementById("recordTitleError");
+  if(errorNode&&String(e.target.value||"").trim()){errorNode.textContent="";e.target.removeAttribute("aria-invalid");}
+ }
+});
+document.addEventListener("change",e=>{
+ const el=e.target;
+ if(el.id==="drawerModule")updateDrawerSub();
+ if(el.dataset.action==="toggle-done")toggleDone(el.dataset.id);
+ if(el.dataset.action==="fitness-checkin")toggleCheckin("fitness","今日健身训练打卡",30);
+});
+document.addEventListener("submit",async e=>{
+ if(e.target.id==="recordForm"){
+  e.preventDefault();
+  try{await saveDrawer(e.target);}catch(err){showToast("保存失败，请稍后重试；当前输入仍保留在抽屉中。");}
+  return;
+ }
+ if(e.target.id==="budgetForm"){e.preventDefault();const fd=new FormData(e.target);state.budgets=state.budgets.map((b,i)=>({...b,name:String(fd.get("name"+i)||b.name),limit:Number(fd.get("limit"+i)||b.limit)}));saveState();closeDrawer();renderApp();showToast("预算已更新")}
+ if(e.target.id==="archiveSearchForm"){e.preventDefault();archiveQuery=document.getElementById("archiveSearch").value.trim();document.getElementById("archiveResults").innerHTML=renderArchiveResults()}
+});
+document.getElementById("globalSearch").addEventListener("input",e=>{searchQuery=e.target.value;renderSearchResults()});
+document.getElementById("importFile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{const text=await file.text(),data=JSON.parse(text);if(!data||!Array.isArray(data.records)||!Array.isArray(data.words))throw new Error("格式不正确");state={...seedState(),...data};saveState();closeDrawer();openPage("home");showToast("数据导入成功")}catch(err){showToast("导入失败：请确认这是麻薯工作台 JSON 备份")}e.target.value="";
+});
+document.getElementById("drawerBackdrop").addEventListener("click",e=>{if(e.target.id==="drawerBackdrop")closeDrawer()});
+renderApp();
+</script>
+</body>
+</html>
