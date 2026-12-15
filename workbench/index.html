@@ -217,6 +217,7 @@ svg{display:block;max-width:100%}
 .inline-note{font-size:10px;color:var(--muted)}
 .storage-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px solid #efdfc8;border-radius:14px;background:#fff8ed;color:#927451;font-size:11px;line-height:1.45}
 .storage-banner button{flex:none;border:1px solid #ead8bb;background:#fffdf8;border-radius:99px;padding:6px 10px;color:#927451;font-size:10px}
+.migration-banner{margin:0 0 14px;padding:9px 13px;border:1px solid #dce9d7;border-radius:14px;background:#f4f8f0;color:#71856a;font-size:11px;line-height:1.45}
 .hidden{display:none!important}
 @media(max-width:1240px){
  .app-shell{grid-template-columns:206px minmax(0,1fr)}
@@ -388,11 +389,49 @@ function seedState(){
  return {version:1,records,words:[{word:"consistent",meaning:"一致的；持续的",example:"Be consistent with your practice.",known:false},{word:"prioritize",meaning:"优先处理；确定优先顺序",example:"Prioritize the most important task.",known:false},{word:"reliable",meaning:"可靠的；可信赖的",example:"A reliable system is easy to maintain.",known:true}],weights:[{date:addDays(-35),value:53.2},{date:addDays(-28),value:53.5},{date:addDays(-21),value:53.1},{date:addDays(-14),value:52.9},{date:addDays(-7),value:53.0},{date:TODAY,value:52.8}],budgets:[{name:"日常餐饮",limit:900,spent:420},{name:"生活用品",limit:500,spent:185},{name:"兴趣运动",limit:600,spent:260}],petXp:42,petMood:"开心",petRoom:"奶油卧室",settings:{nickname:"麻薯",theme:"soft"}};
 }
 let storageMode="persistent";
+let legacyMigrationCount=0;
+const LEGACY_PAGE_MAP={
+ "今日工作台":["hub","tasks","task"],"任务管理":["hub","tasks","task"],"日历日程":["hub","schedule","schedule"],"习惯打卡":["hub","habits","task"],"个人复盘":["hub","goals","note"],"长期目标":["hub","goals","goal"],
+ "求职管理":["career","jobs","job"],"简历管理":["career","resume","resume"],"面试中心":["career","interviews","interview"],"技术学习":["career","tech","study"],"开发项目":["career","projects","project"],"GitHub管理":["career","portfolio","project"],
+ "学习计划":["english","vocab","task"],"单词本":["english","words","word"],"听力训练":["english","listening","task"],"口语训练":["english","speaking","task"],"阅读训练":["english","reading","task"],"语法学习":["english","grammar","note"],"雅思备考":["english","reading","task"],
+ "生活事务":["life","house","reminder"],"家庭管理":["life","house","reminder"],"家务管理":["life","house","reminder"],"出行旅行":["life","travel","travel"],"生活日记":["life","journal","journal"],"心愿清单":["finance","wishlist","wishlist"],"个人相册":["life","journal","photo"],"宠物小屋":["life","pet","pet"],
+ "日常记账":["finance","ledger","expense"],"预算管理":["finance","budget","budget"],"资产管理":["finance","review","finance"],"购物清单":["finance","shopping","shopping"],"订单管理":["finance","orders","order"],"消费分析":["finance","review","finance"],
+ "健康记录":["health","wellness","health"],"健身管理":["health","fitness","workout"],"舞蹈管理":["health","dance","practice"],"饮食管理":["health","nutrition","nutrition"],"睡眠记录":["health","sleep","sleep"],"运动统计":["health","body","measurement"],
+ "栗子不瞎忙":["creator","accounts","account"],"山茶姐说两句":["creator","accounts","account"],"花现柚妮":["creator","accounts","account"],"选题灵感库":["creator","ideas","idea"],"创作流水线":["creator","production","production"],"运营数据":["creator","publishing","publishing"],
+ "个人档案":["hub","notes","note"],"个人知识库":["knowledge","notes","knowledge"],"AI工具箱":["knowledge","tools","knowledge"],"提示词库":["knowledge","prompts","knowledge"],"skills管理":["knowledge","agents","knowledge"],"mcp管理":["knowledge","agents","knowledge"],"自动化中心":["knowledge","agents","knowledge"],
+ "快速记录":["hub","inbox","record"],"模块管理":["hub","notes","note"],"历史归档":["archive","all","archive"],"回收站":["archive","trash","trash"],"全局设置":["hub","notes","note"]
+};
+function migrateLegacyState(legacy){
+ const migrated=seedState();
+ const oldRecords=Array.isArray(legacy?.records)?legacy.records:[];
+ const mapped=oldRecords.map((r,index)=>{
+  const page=String(r?.page||"快速记录");
+  const [module,sub,kind]=LEGACY_PAGE_MAP[page]||["hub","inbox","record"];
+  const data=r?.data&&typeof r.data==="object"?r.data:{};
+  const detailLines=Object.entries(data).filter(([,v])=>v!==null&&v!==undefined&&String(v)!=="").map(([k,v])=>k+"："+(typeof v==="string"?v:JSON.stringify(v)));
+  const notes=[String(r?.note||"").trim(),...detailLines].filter(Boolean).join("\n");
+  const numeric=(...keys)=>{for(const k of keys){const v=Number(data[k]);if(Number.isFinite(v)&&v>0)return v;}return null;};
+  const created=typeof r?.created==="number"?new Date(r.created).toISOString():(typeof r?.created==="string"?r.created:new Date().toISOString());
+  return {id:String(r?.id||uid()),module,sub,kind,title:String(r?.title||"旧版未命名记录"),category:String(data["分类"]||data["基本功/ISO/学舞"]||page),date:String(r?.date||TODAY),status:String(r?.status||"待处理"),done:!!r?.done||["已完成","已打卡","完成"].includes(String(r?.status||"")),notes,minutes:numeric("练习分钟","学习分钟"),amount:numeric("金额","预计金额"),weight:numeric("体重","体重kg"),company:String(data["公司"]||""),interviewDate:String(data["面试日期"]||""),url:String(data["招聘链接"]||data["商品链接"]||data["视频链接"]||data["资料链接"]||data["发布链接"]||""),archived:!!r?.archived,deleted:!!r?.deleted,legacyPage:page,legacyData:data,createdAt:created,legacyIndex:index};
+ });
+ migrated.records=[...mapped,...migrated.records];
+ migrated.petXp=Math.max(Number(migrated.petXp)||0,Number(legacy?.pet?.points)||0);
+ if(legacy?.pet?.name)migrated.settings.nickname=String(legacy.pet.name);
+ legacyMigrationCount=mapped.length;
+ return migrated;
+}
 function loadState(){
  try{
   const storage=window.localStorage;
   const raw=storage.getItem(STORAGE_KEY);
   if(raw){const s=JSON.parse(raw);if(s&&Array.isArray(s.records)&&Array.isArray(s.words))return s;}
+  const legacyRaw=storage.getItem("mochi-workbench-v1");
+  if(legacyRaw){
+   const legacy=JSON.parse(legacyRaw);
+   const migrated=migrateLegacyState(legacy);
+   try{storage.setItem(STORAGE_KEY,JSON.stringify(migrated));}catch(e){storageMode="memory";}
+   return migrated;
+  }
  }catch(e){storageMode="memory";}
  return seedState();
 }
@@ -458,7 +497,7 @@ function renderSidebar(){
   <div class="right-card"><h3>今天的小重点</h3>${allRecords().filter(r=>r.date===TODAY&&!r.done&&!r.archived).slice(0,4).map(r=>`<div class="right-task"><span>○</span><span>${esc(r.title)}</span></div>`).join("")||`<div class="right-note">今天暂时没有待办，给自己一点自由时间。</div>`}</div>
   <div class="right-card"><h3>快捷收集</h3><div class="right-note">灵感、链接、照片和临时任务都可以先放进收集箱，再慢慢整理。</div><button class="btn btn-soft btn-small" style="margin-top:12px;width:100%" data-action="open-sub" data-module="hub" data-sub="inbox">打开收集箱</button></div>`;
 }
-function renderApp(){renderSidebar();const page=document.getElementById("page");const warning=storageMode==="memory"?`<div class="storage-banner" role="status"><span>当前浏览器或预览环境禁用了本地存储。记录暂存在本次页面会话，刷新或关闭前请导出 JSON 备份。</span><button type="button" data-action="export-data">导出备份 JSON</button></div>`:"";page.innerHTML=warning+renderPage();renderDrawer();}
+function renderApp(){renderSidebar();const page=document.getElementById("page");const warning=storageMode==="memory"?`<div class="storage-banner" role="status"><span>当前浏览器或预览环境禁用了本地存储。记录暂存在本次页面会话，刷新或关闭前请导出 JSON 备份。</span><button type="button" data-action="export-data">导出备份 JSON</button></div>`:"";const migrated=legacyMigrationCount?`<div class="migration-banner" role="status">已从旧版工作台迁移 ${legacyMigrationCount} 条记录；旧版存储数据仍保留，可随时回滚。</div>`:"";page.innerHTML=warning+migrated+renderPage();renderDrawer();}
 function renderPage(){
  if(current.module==="home")return renderHome();
  if(current.module==="more")return renderMore();
