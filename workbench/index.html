@@ -1178,12 +1178,12 @@ const groups10={
  health:[['movement','运动',['dance','fitness']],['body','健康',['body','nutrition','sleep','wellness']]],
  creator:[['create','创作',['ideas','production','assets','publishing']],['account','账号',['accounts']]],
  knowledge:[['notes','知识',['notes','prompts','library']],['tools','工具',['tools','agents']]],
- archive:[['history','归档',['all','completed','projects','trash']],['backup','数据',['backup']]]
+ archive:[['history','归档',['all','all@timeline','completed','projects','trash']],['backup','数据',['backup']]]
 };
-const short10={'jobs@overview':'概览','jobs@positions':'岗位','jobs@questions':'题库','resume':'简历','interviews':'面试记录','ledger':'日常记账','review':'财务复盘','budget':'月度预算','shopping':'购物清单','wishlist':'心愿收藏','orders':'订单管理','words':'今日单词','listening':'听力','speaking':'口语','vocab':'词汇本','reading':'阅读','grammar':'语法','tasks':'待办','schedule':'日程','habits':'习惯','goals':'目标','inbox':'收集箱','notes':'笔记','journal':'日记','house':'家庭事务','anniversaries':'纪念日','travel':'旅行','album':'相册','pet':'宠物','tech':'技术学习','projects':'项目管理','portfolio':'作品集','ideas':'选题','production':'制作','assets':'素材','publishing':'发布','accounts':'账号','prompts':'Prompt','library':'学习资料','tools':'AI工具','agents':'Agent与MCP','body':'身体档案','nutrition':'饮食','sleep':'睡眠','wellness':'健康记录','all':'全部归档','completed':'已完成','trash':'回收站','backup':'数据备份'};
+const short10={'all@timeline':'时间线','jobs@overview':'概览','jobs@positions':'岗位','jobs@questions':'题库','resume':'简历','interviews':'面试记录','ledger':'日常记账','review':'财务复盘','budget':'月度预算','shopping':'购物清单','wishlist':'心愿收藏','orders':'订单管理','words':'今日单词','listening':'听力','speaking':'口语','vocab':'词汇本','reading':'阅读','grammar':'语法','tasks':'待办','schedule':'日程','habits':'习惯','goals':'目标','inbox':'收集箱','notes':'笔记','journal':'日记','house':'家庭事务','anniversaries':'纪念日','travel':'旅行','album':'相册','pet':'宠物','tech':'技术学习','projects':'项目管理','portfolio':'作品集','ideas':'选题','production':'制作','assets':'素材','publishing':'发布','accounts':'账号','prompts':'Prompt','library':'学习资料','tools':'AI工具','agents':'Agent与MCP','body':'身体档案','nutrition':'饮食','sleep':'睡眠','wellness':'健康记录','all':'全部归档','completed':'已完成','trash':'回收站','backup':'数据备份'};
 function label10(m,id){return (id==='projects'&&m==='archive'?'旧项目':id==='notes'&&m==='hub'?'随手笔记':short10[id])||getSub(m,id.split('@')[0])?.[1]||id}
 const isStudio10=(m,sub)=>(m==='health'&&['dance','fitness'].includes(sub))||(m==='life'&&sub==='pet');
-function routeToken10(m=current.module,sub=current.sub){return m==='career'&&sub==='jobs'?'jobs@'+(viewState09['career:jobs']||'overview'):sub}
+function routeToken10(m=current.module,sub=current.sub){return m==='career'&&sub==='jobs'?'jobs@'+(viewState09['career:jobs']||'overview'):m==='archive'&&sub==='all'&&viewState09['archive:all']==='timeline'?'all@timeline':sub}
 function routeGroup10(m,token){return groups10[m]?.find(g=>g[2].includes(token))}
 function routeBtn10(m,id,label,active){return '<button type="button" data-action="route10" data-module="'+esc(m)+'" data-route="'+esc(id)+'" aria-pressed="'+active+'">'+esc(label)+'</button>'}
 function routeNav10(m){const token=routeToken10(),gs=groups10[m],g=routeGroup10(m,token)||gs[0];return '<nav class="route-nav10" aria-label="模块导航"><div class="route-primary10" style="--route-count:'+gs.length+'">'+gs.map(a=>routeBtn10(m,a[2][0],a[1],a===g)).join('')+'</div>'+(g[2].length>1?'<div class="route-secondary10">'+g[2].map(id=>routeBtn10(m,id,label10(m,id),id===token)).join('')+'</div>':'')+'</nav>'}
@@ -1202,7 +1202,14 @@ if(sub==='shopping'){head.querySelector(':scope > .btn')?.remove()}for(const p o
 const openDrawerBefore10=openDrawer;
 openDrawer=function(record=null,defaults={}){const m=record?.module||defaults.module||current.module,sub=record?.sub||defaults.sub||current.sub;if(!record&&m==='career'&&sub==='jobs'&&viewState09['career:jobs']==='questions'){viewState09['career:jobs']='positions';if(current.module===m&&current.sub===sub)renderApp()}return openDrawerBefore10(record,defaults)};
 const actBefore10=actionHandler;
-actionHandler=function(action,el){if(action==='route10'){const m=el.dataset.module,token=el.dataset.route;if(!routeGroup10(m,token))return;const [sub,view]=token.split('@');if(view)viewState09[m+':'+sub]=view;return openPage(m,sub)}return actBefore10(action,el)};
+actionHandler=function(action,el){if(action==='route10'){const m=el.dataset.module,token=el.dataset.route;if(!routeGroup10(m,token))return;const [sub,view]=token.split('@');if(view)viewState09[m+':'+sub]=view;else if(m==='archive'&&sub==='all')viewState09['archive:all']='records';return openPage(m,sub)}return actBefore10(action,el)};
+
+
+/* Preserve archive timeline and actual training history after deduplication. */
+const renderPage10=renderPage;
+renderPage=function(){if(current.module==='archive'&&current.sub==='all'&&viewState09['archive:all']==='timeline'){const rs=allRecords().filter(r=>r.archived&&!r.deleted).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));return pageHeader('归档时间线','','▤',true)+'<section class="panel">'+sectionHead('时间线','')+'<div class="timeline">'+(rs.length?rs.map(r=>'<div class="timeline-item"><span class="timeline-date">'+fmtDate(r.date)+'</span><strong>'+esc(r.title)+'</strong><button class="text-link" data-action="restore-record" data-id="'+esc(r.id)+'">恢复记录</button></div>').join(''):'<p class="compact-info09">还没有归档记录。</p>')+'</div></section>'}return renderPage10()};
+const fitness10=renderFitness;renderFitness=function(){const html=fitness10(),rs=recordsFor('health','fitness').filter(r=>['workout','checkin'].includes(r.kind));return html.replace(/<section class="panel" style="margin-top:14px"><div class="section-head"><div><h2 class="section-title">常用训练空间[\s\S]*$/,'<section class="panel" style="margin-top:14px">'+sectionHead('训练历史','')+'<div class="record-list">'+(rs.length?rs.map(recordCard).join(''):'<p class="compact-info09">还没有训练记录。</p>')+'</div></section>')};
+views09['health:fitness'][3]=['library','训练历史',['训练历史','常用训练空间']];
 
 renderApp();
 </script>
