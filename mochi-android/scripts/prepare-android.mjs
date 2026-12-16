@@ -20,6 +20,7 @@ let opening = manifest.slice(appStart, appEnd + 1);
 opening = opening.replace(/ android:allowBackup="[^"]*"/g, '').replace(/ android:label="[^"]*"/g, '').replace(/ android:icon="[^"]*"/g, '').replace(/ android:roundIcon="[^"]*"/g, '');
 opening = opening.replace('<application', '<application android:allowBackup="false" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"');
 manifest = manifest.slice(0, appStart) + opening + manifest.slice(appEnd + 1);
+manifest = manifest.replace(/<manifest([^>]*)>/, (m) => m+'\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />');
 await writeFile(manifestPath, manifest, 'utf8');
 const valuesDir = resolve(main, 'app/src/main/res/values');
 await mkdir(valuesDir, { recursive: true });
@@ -34,3 +35,7 @@ try {
 } catch {}
 await writeFile(stringsPath, strings, 'utf8');
 console.log('Applied Mochi app label, local-only backup policy, icon and native JSON export plugin.');
+const gradlePath = resolve(main, 'app/build.gradle');
+let gradle = await readFile(gradlePath, 'utf8');
+gradle=gradle.replace(/versionCode\s+\d+/, 'versionCode 2').replace(/versionName\s+"[^"]+"/, 'versionName "2.0"');
+await writeFile(gradlePath, gradle, 'utf8');
