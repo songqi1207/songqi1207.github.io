@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -15,11 +15,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Use hosted Android SDK
-        run: |
-          test -d "$ANDROID_HOME"
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          log-accepted-android-sdk-licenses: false
+      - run: test -f "$ANDROID_HOME/platforms/android-35/android.jar"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
