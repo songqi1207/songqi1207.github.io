@@ -1,0 +1,60 @@
+name: Build Mochi Workbench Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mochi-android/**'
+      - 'workbench/index.html'
+      - '.github/workflows/build-mochi-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build offline Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Install dependencies
+        working-directory: mochi-android
+        run: npm install --no-audit --no-fund
+      - name: Build offline web bundle
+        working-directory: mochi-android
+        run: npm run build
+      - name: Generate native Android project
+        working-directory: mochi-android
+        run: npx cap add android
+      - name: Apply app identity and native backup bridge
+        working-directory: mochi-android
+        run: node scripts/prepare-android.mjs
+      - name: Sync Capacitor and build APK
+        working-directory: mochi-android
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mochi-workbench-android-apk
+          path: mochi-android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
