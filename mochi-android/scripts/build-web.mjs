@@ -29,7 +29,7 @@ const nativeExport = [
   '}'
 ].join('\n');
 html = html.replace(exportPattern, nativeExport);
-html = html.replace(/V0\.11/g, 'APP 1.0').replace(/麻薯工作台 · 0\.11/g, '麻薯工作台 · APP 1.0');
+html = html.replace(/V0\.12/g, 'APP 2.0').replace(/麻薯工作台 · 0\.12/g, '麻薯工作台 · APP 2.0');
 if (!html.includes('type="module" src="./native-bridge.js"')) {
   html = html.replace('</body>', '<script type="module" src="./native-bridge.js"></script>\n</body>');
 }
