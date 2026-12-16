@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbf8f4">
-<title>麻薯工作台 · Mochi Workbench</title>
+<title>麻薯工作台 · V0.7</title>
 <style>
 :root{
  --bg:#f8f5f1;--paper:#fffdfa;--paper2:#fffaf7;--ink:#51484d;--muted:#958990;
@@ -242,7 +242,7 @@ svg{display:block;max-width:100%}
  .topbar{height:58px;margin-bottom:13px;border-bottom:1px solid #eee7e3;gap:8px;}
  /* The page itself already has a title; keep the mobile masthead stable and one-line. */
  .crumbs{flex:0 0 auto;min-width:0;white-space:nowrap;font-size:12px;}
- .crumbs:before{content:"麻薯工作台";font-size:14px;font-weight:760;letter-spacing:.01em;color:var(--ink)}
+ .crumbs:before{content:"麻薯工作台 · 0.7";font-size:14px;font-weight:760;letter-spacing:.01em;color:var(--ink)}
  .crumbs span,.crumbs strong{display:none}
  .top-actions{gap:6px;flex:0 0 auto;min-width:0}
  .search-wrap{width:clamp(76px,25vw,112px);flex:0 1 auto;}
@@ -352,6 +352,9 @@ svg{display:block;max-width:100%}
 }
 @media(max-width:360px){.main{padding-left:12px;padding-right:12px}.page-head-left{flex-basis:150px}.page-title{font-size:19px}.page-head .btn{font-size:11px;padding:8px 10px}.shortcut strong,.more-tile strong{font-size:12px}.shortcut small,.more-tile small{font-size:10px}.shortcut-ico,.more-tile .tile-icon{width:29px;height:29px}.hero-art{width:66px;flex-basis:66px}.hero h1{font-size:20px}#drawer .drawer-grid{grid-template-columns:1fr}}
 
+/* V0.7 entry layout */
+.context-composer{margin:0 0 14px;scroll-margin-top:12px}.context-composer form{margin-top:12px}.composer-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}.composer-label{display:grid;gap:5px;font-size:12px;color:#796c73;font-weight:650;min-width:0}.measure-input{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:13px;padding-right:12px}.measure-input .field{border:0;min-width:0;background:transparent;font-size:20px;font-weight:700}.measure-input span{font-size:12px;white-space:nowrap;color:var(--muted)}.composer-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.composer-chips button{border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:white;color:#796776;min-height:36px}.composer-chips .chosen{background:var(--lav-soft);border-color:var(--lav);color:#725984}.composer-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.composer-foot small{font-size:11px;color:var(--muted)}.composer-foot .btn{min-height:42px;white-space:nowrap}.context-composer .field-error:empty{display:none}.new-document{margin-bottom:12px}.document-mode>:not(.page-path):not(.page-head):not(#drawer):not(.storage-banner):not(.migration-banner){display:none!important}.document-mode #drawer{display:block;position:static;inset:auto;transform:none;max-height:none;overflow:visible}.document-mode .page-head>.btn{display:none}.document-entry .entry-core{grid-template-columns:1fr}.document-entry .entry-extra{margin-bottom:10px}.release-mark{font-size:10px;color:var(--muted);white-space:nowrap}.document-entry textarea{min-height:130px}.composer-fields input,.composer-fields select{min-height:44px}.entry-sheet{display:none}#drawer.open{display:block!important;position:static!important;transform:none!important;inset:auto!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}.entry-sheet .drawer-actions{position:static!important;background:none!important}.entry-sheet .drawer-head button{align-items:center;justify-content:center}@media(max-width:760px){.composer-fields{grid-template-columns:1fr}.composer-label{font-size:13px}.composer-fields .field{font-size:16px}.measure-input .field{font-size:23px}.composer-foot .btn{min-height:44px}.context-composer{padding:14px}.release-mark{font-size:9px}.document-mode #drawer{margin-bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -359,7 +362,7 @@ svg{display:block;max-width:100%}
  <aside class="sidebar">
   <div class="brand">
    <div class="brand-mark" id="brandMark"></div>
-   <div class="brand-copy"><div class="brand-name">麻薯工作台</div><div class="brand-sub">MOCHI WORKBENCH</div></div>
+   <div class="brand-copy"><div class="brand-name">麻薯工作台</div><div class="brand-sub">MOCHI WORKBENCH · V0.7</div></div>
   </div>
   <div class="nav-label">我的空间</div>
   <nav class="side-nav" id="sideNav"></nav>
@@ -389,8 +392,7 @@ svg{display:block;max-width:100%}
  <button data-action="go-jobs"><span class="nav-emoji">♡</span><span class="nav-caption">求职</span></button>
  <button data-action="open-more"><span class="nav-emoji">☷</span><span class="nav-caption">更多</span></button>
 </nav>
-<div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
-<section class="drawer" id="drawer" aria-label="记录编辑抽屉"></section>
+<section class="entry-sheet" id="drawer" aria-label="页面内记录编辑"></section>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 <script>
@@ -796,11 +798,11 @@ function openDrawer(record=null,defaults={}){
  drawerEditing=record?record.id:null;drawerOpen=true;
  const d=record||{title:defaults.title||"",category:defaults.category||"随手记录",date:defaults.date||TODAY,status:defaults.status||"待处理",notes:"",module:defaults.module||((current.module==="home"||current.module==="more")?"hub":current.module),sub:defaults.sub||current.sub||((current.module==="home"||current.module==="more")?"tasks":getModule(current.module).subs[0][0]),minutes:"",amount:"",company:"",interviewDate:"",kind:defaults.kind||"record"};
  renderDrawer(d);
- document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("drawer").classList.add("open");
+ document.getElementById("drawer").classList.add("open");
  setTimeout(()=>document.getElementById("recordTitle")?.focus(),150);
 }
 function closeDrawer(){
- drawerOpen=false;document.getElementById("drawerBackdrop").classList.remove("open");document.getElementById("drawer").classList.remove("open");
+ drawerOpen=false;document.getElementById("drawer").classList.remove("open");
 }
 function renderDrawer(d){
  const drawer=document.getElementById("drawer");if(!drawer)return;
@@ -964,7 +966,7 @@ function actionHandler(action,el){
 }
 function openBudgetEditor(){
  const html=`<div class="drawer-handle"></div><div class="drawer-head"><h2>编辑月度预算</h2><button class="icon-btn" data-action="close-drawer">×</button></div><form id="budgetForm">${(state.budgets||[]).map((b,i)=>`<div class="drawer-grid" style="margin-bottom:10px"><div><label class="field-label">预算类别</label><input class="field" name="name${i}" value="${esc(b.name)}"></div><div><label class="field-label">预算金额</label><input class="field" type="number" min="0" name="limit${i}" value="${b.limit}"></div></div>`).join("")}<div class="drawer-actions"><button type="button" class="btn btn-ghost" data-action="close-drawer">取消</button><button class="btn btn-primary" type="submit">保存预算</button></div></form>`;
- drawerOpen=true;drawerEditing=null;document.getElementById("drawer").innerHTML=html;document.getElementById("drawerBackdrop").classList.add("open");document.getElementById("drawer").classList.add("open");
+ drawerOpen=true;drawerEditing=null;document.getElementById("drawer").innerHTML=html;document.getElementById("drawer").classList.add("open");
 }
 document.addEventListener("click",e=>{
  const el=e.target.closest("[data-action]");if(!el)return;
@@ -997,7 +999,7 @@ document.getElementById("importFile").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{const text=await file.text(),data=JSON.parse(text);if(!data||!Array.isArray(data.records)||!Array.isArray(data.words))throw new Error("格式不正确");state={...seedState(),...data};saveState();closeDrawer();openPage("home");showToast("数据导入成功")}catch(err){showToast("导入失败：请确认这是麻薯工作台 JSON 备份")}e.target.value="";
 });
-document.getElementById("drawerBackdrop").addEventListener("click",e=>{if(e.target.id==="drawerBackdrop")closeDrawer()});
+
 
 /* V0.6 in-flow editor: retain existing persistence, validation and record actions. */
 const entryNode=document.getElementById('drawer');
@@ -1016,7 +1018,7 @@ renderApp=function(){const wasOpen=drawerOpen;entryNode.remove();originalRenderA
 closeDrawer=function(){drawerOpen=false;entryDraft=null;entryNode.classList.remove('open');entryNode.innerHTML='';};
 openPage=function(m='home',s=null){closeDrawer();searchQuery='';renderSearchResults();return originalOpenPage(m,s)};
 openDrawer=function(record=null,defaults={}){if(isSavingRecord)return;closeDrawer();const module=record?.module||defaults.module||((current.module==='home'||current.module==='more'||current.module==='archive')?'hub':current.module);const sub=record?.sub||defaults.sub||(module===current.module?current.sub:null)||getModule(module).subs[0][0];const kind=entryKind(module,sub,record?.kind||defaults.kind);const d=record?{...record,kind}:{module,sub,kind,title:defaults.title||'',category:defaults.category||getSub(module,sub)?.[1]||'记录',date:defaults.date||(module==='health'&&sub==='dance'?selectedDanceDay:TODAY),status:defaults.status||(kind==='job'?'收藏':kind==='choreo'?'想学':'待处理'),notes:''};entryRoute(d);drawerEditing=record?.id||null;drawerOpen=true;entryDraft=d;entryMode='record';renderDrawer(d);entryPlace();entryScroll();};
-openBudgetEditor=function(){closeDrawer();originalBudgetEditor();document.getElementById('drawerBackdrop').classList.remove('open');entryMode='budget';entryPlace();entryNode.querySelector('.drawer-head button').textContent='取消';entryScroll();};
+openBudgetEditor=function(){closeDrawer();originalBudgetEditor();entryMode='budget';entryPlace();entryNode.querySelector('.drawer-head button').textContent='取消';entryScroll();};
 pageHeader=function(title,subtitle,icon,back=true,action=''){let path='';if(danceSection&&current.module==='health'&&current.sub==='dance'){path='<button data-action="open-module" data-module="health">健康运动</button><span>›</span><button data-action="back-dance-section">舞蹈工作台</button><span>›</span>';action=action.replace(/<button[^>]*data-action="back-dance-section"[^>]*>[\s\S]*?<\/button>/,'');}else if(current.sub){path='<button data-action="open-module" data-module="'+esc(current.module)+'">'+esc(getModule(current.module).name)+'</button><span>›</span>'}else if(current.module!=='home'&&current.module!=='more'){path='<button data-action="open-more">全部空间</button><span>›</span>'}return (path?'<nav class="page-path" aria-label="当前位置">'+path+'<strong>'+esc(title)+'</strong></nav>':'')+originalPageHeader(title,subtitle,icon,false,action)};
 actionHandler=function(action,el){if(action==='go-jobs')return openPage('career','jobs');if(action==='quick-add'&&current.module==='archive')return openDrawer(null,{module:'hub',sub:'inbox',kind:'record'});if(action==='back-dance-section'||action==='dance-section'){closeDrawer();originalActionHandler(action,el);window.scrollTo({top:0,behavior:'instant'});return}return originalActionHandler(action,el)};
 const originalSaveDrawer=saveDrawer;
@@ -1027,6 +1029,27 @@ renderSidebar=function(){originalSidebar();const sidebar=document.getElementById
 const originalGenericSub=renderGenericSub;
 renderGenericSub=function(){return originalGenericSub().replace(/<button class="btn btn-primary" data-action="quick-add">＋ 新增记录<\/button>/,'').replace(/<div class="search-line">/, '<form class="quick-inline" id="inlineQuickForm" novalidate><input class="field" name="title" maxlength="120" placeholder="直接输入名称，添加记录" aria-label="记录名称"><button class="btn btn-primary" type="submit">＋ 添加</button></form><p class="field-error" id="inlineQuickError" role="alert"></p><div class="search-line">')};
 document.addEventListener('submit',e=>{if(e.target.id!=='inlineQuickForm')return;e.preventDefault();const title=e.target.elements.title.value.trim();if(!title){document.getElementById('inlineQuickError').textContent='请输入名称后添加。';e.target.elements.title.focus();return}const module=current.module,sub=current.sub,kind=entryKind(module,sub,'record');if(['measurement','expense','photo','word','job','workout','practice'].includes(kind)){openDrawer(null,{module,sub,kind,title});return}state.records.unshift({id:uid(),module,sub,kind,title,category:getSub(module,sub)?.[1]||'记录',date:TODAY,status:'待处理',done:false,createdAt:new Date().toISOString()});const persisted=saveState();subQuery='';subStatus='全部';renderApp();showToast(persisted?'已添加记录':'已添加到当前页面，刷新前请导出备份');});
+
+/* V0.7 contextual entry workflows; no overlay or bottom sheet. */
+const composerDefs={
+ 'health:dance':{kind:'practice',heading:'随手记一次练习',placeholder:'例如 Crab / ISO',label:'练习内容（选填）',measure:'minutes',unit:'分钟',presets:[5,10,15,30],category:'练习',fallback:'舞蹈练习',status:'已完成'},
+ 'health:fitness':{kind:'workout',heading:'添加训练',placeholder:'例如 核心稳定',label:'训练名称',measure:'minutes',unit:'分钟',presets:[15,20,30,45],category:'训练计划',status:'待训练'},
+ 'health:body':{kind:'measurement',heading:'记录体重',measure:'weight',unit:'kg',category:'体重记录',fallback:'体重记录',status:'已记录'},
+ 'finance:ledger':{kind:'expense',heading:'记一笔支出',placeholder:'例如 午餐',label:'用途（选填）',measure:'amount',unit:'元',category:'日常支出',fallback:'日常支出',status:'已记录'},
+ 'career:jobs':{kind:'job',heading:'收藏一个机会',placeholder:'岗位名称或招聘链接',label:'岗位名称',category:'投递岗位',status:'收藏'},
+ 'english:vocab':{kind:'word',heading:'添加单词',placeholder:'英文单词',label:'单词',category:'英语单词',status:'待学习'},
+ 'creator:ideas':{kind:'idea',heading:'捕捉灵感',placeholder:'突然想到的选题',label:'选题',category:'选题灵感',status:'待创作'}
+};
+const writingPages=new Set(['journal','notes','prompts','resume','projects','production','portfolio','interviews','travel','album','assets','agents','library']);
+function composerDef(){if(current.module==='health'&&current.sub==='dance'&&['choreo','conditioning'].includes(danceSection))return null;return composerDefs[current.module+':'+current.sub]||null}
+function composerHTML(c){const text=c.placeholder?'<label class="composer-label">'+esc(c.label)+'<input class="field" name="title" maxlength="120" placeholder="'+esc(c.placeholder)+'"></label>':'';const number=c.measure?'<label class="composer-label">'+(c.measure==='amount'?'金额':c.measure==='weight'?'体重':'时长')+'<div class="measure-input"><input class="field" inputmode="decimal" name="measure" type="number" min="0" step="'+(c.measure==='minutes'?'1':'0.01')+'" placeholder="0"><span>'+esc(c.unit)+'</span></div></label>':'';const chips=c.presets?'<div class="composer-chips">'+c.presets.map(n=>'<button type="button" data-duration="'+n+'">'+n+' min</button>').join('')+'</div>':'';const second=c.kind==='word'?'<label class="composer-label">释义（选填）<input class="field" name="meaning" placeholder="中文释义"></label>':c.kind==='job'?'<label class="composer-label">公司（选填）<input class="field" name="company" placeholder="公司名称"></label>':c.kind==='expense'?'<label class="composer-label">消费分类<select class="field" name="category">'+[...new Set(['日常支出',...(state.budgets||[]).map(b=>b.name),'交通','其他'])].map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></label>':'';return '<section class="panel context-composer '+colorClass(getModule(current.module).color)+'" id="contextComposer"><h2 class="section-title">'+esc(c.heading)+'</h2><form id="contextForm" novalidate><div class="composer-fields">'+(c.kind==='expense'?number+text:text+number)+second+'</div>'+chips+'<div class="composer-foot"><small>'+(c.kind==='practice'?'记录日期：'+fmtDate(selectedDanceDay):'保存后可补充详情')+'</small><button class="btn btn-primary" type="submit">'+(c.kind==='job'?'收藏':c.kind==='idea'?'收下灵感':'保存记录')+'</button></div><p class="field-error" id="contextError" role="alert"></p></form></section>'}
+const render07=renderApp,open07=openDrawer,close07=closeDrawer,generic07=renderGenericSub;
+renderGenericSub=function(){let html=generic07();if(composerDef())return html.replace(/<form class="quick-inline"[\s\S]*?<p class="field-error" id="inlineQuickError" role="alert"><\/p>/,'');if(writingPages.has(current.sub))return html.replace(/<form class="quick-inline"[\s\S]*?<p class="field-error" id="inlineQuickError" role="alert"><\/p>/,'<button class="btn btn-primary new-document" data-action="quick-add">＋ 新建'+esc(getSub(current.module,current.sub)?.[1]||'记录')+'</button>');return html};
+renderApp=function(){render07();const page=document.getElementById('page'),c=composerDef();if(c){const header=page.querySelector('.page-head')||page.querySelector('.hero');if(header)header.insertAdjacentHTML('afterend',composerHTML(c));else page.insertAdjacentHTML('afterbegin',composerHTML(c))}if(drawerOpen&&entryNode.classList.contains('document-entry'))page.classList.add('document-mode');else page.classList.remove('document-mode')};
+closeDrawer=function(){entryNode.classList.remove('document-entry');document.getElementById('page').classList.remove('document-mode');close07()};
+openDrawer=function(record=null,defaults={}){if(isSavingRecord)return;const m=record?.module||defaults.module||current.module;const s=record?.sub||defaults.sub||current.sub;const c=composerDefs[m+':'+s];const kind=entryKind(m,s,record?.kind||defaults.kind);if(!record&&c&&c.kind===kind){if(current.module!==m||current.sub!==s)openPage(m,s);if(m==='health'&&s==='dance'&&['choreo','conditioning'].includes(danceSection)){danceSection='practice';renderApp()}const form=document.getElementById('contextForm');if(form){if(defaults.title&&form.elements.title)form.elements.title.value=defaults.title;document.getElementById('contextComposer').scrollIntoView({block:'start',behavior:'smooth'});(form.elements.title||form.elements.measure)?.focus({preventScroll:true});return}}open07(record,defaults);if(record||writingPages.has(s)||kind==='choreo'||kind==='photo'){entryNode.classList.add('document-entry');document.getElementById('page').classList.add('document-mode');const d=entryNode.querySelector('.entry-destination');if(d)d.textContent='独立编辑页 · '+d.textContent;const h=entryNode.querySelector('.drawer-head h2');if(h&&writingPages.has(s))h.textContent=(record?'编辑':'新建')+(getSub(m,s)?.[1]||'记录');if(writingPages.has(s)){const notes=entryNode.querySelector('[name=notes]')?.closest('.form-group');const core=entryNode.querySelector('.entry-core');if(notes&&core){notes.querySelector('label').textContent='正文 / 备注（选填）';notes.querySelector('textarea').rows=7;core.append(notes)}}}};
+document.addEventListener('click',e=>{const chip=e.target.closest('[data-duration]');if(!chip)return;const f=chip.closest('form');if(f?.elements.measure){f.elements.measure.value=chip.dataset.duration;f.querySelectorAll('[data-duration]').forEach(b=>b.classList.toggle('chosen',b===chip))}});
+document.addEventListener('submit',e=>{if(e.target.id!=='contextForm')return;e.preventDefault();const form=e.target,c=composerDef();if(!c)return;const fd=new FormData(form),title=String(fd.get('title')||'').trim()||c.fallback||'',n=Number(fd.get('measure')),raw=String(fd.get('measure')||'');const error=document.getElementById('contextError');if(!title){error.textContent='请填写名称后保存。';form.elements.title?.focus();return}if(c.measure&&((!raw&&c.kind!=='workout')||(raw&&(!Number.isFinite(n)||n<=0)))){error.textContent='请填写大于 0 的'+(c.measure==='weight'?'体重':c.measure==='amount'?'金额':'时长')+'。';form.elements.measure?.focus();return}const r={id:uid(),module:current.module,sub:current.sub,title,kind:c.kind,category:String(fd.get('category')||c.category),date:c.kind==='practice'?selectedDanceDay:TODAY,status:c.status,done:c.kind==='practice'||c.kind==='expense'||c.kind==='measurement',company:String(fd.get('company')||''),notes:String(fd.get('meaning')||''),createdAt:new Date().toISOString()};if(c.measure&&raw)r[c.measure]=n;if(c.kind==='word')state.words.unshift({word:title,meaning:r.notes||'待补充释义',example:'',known:false});if(c.kind==='measurement'){state.weights.push({date:r.date,value:n});state.weights.sort((a,b)=>a.date.localeCompare(b.date))}if(c.kind==='expense'){const b=state.budgets.find(b=>b.name===r.category);if(b){r.budgetName=b.name;b.spent=(Number(b.spent)||0)+n}}state.records.unshift(r);const ok=saveState();subQuery='';subStatus='全部';renderApp();showToast(ok?'记录已保存':'已保存到本次会话，刷新前请导出备份')});
 
 renderApp();
 </script>
