@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#fbf8f4">
-<title>麻薯清单 · 5.3</title>
+<title>麻薯清单 · 5.4</title>
 <style>
 :root{
  --bg:#f8f5f1;--paper:#fffdfa;--paper2:#fffaf7;--ink:#51484d;--muted:#958990;
@@ -1230,7 +1230,7 @@ document.addEventListener('change',e=>{const id=e.target.dataset.widgetSize09;if
 /* V0.10: actual record destinations, one group bar and only relevant sub-tabs */
 const groups10={
  hub:[['today','今日',['tasks','schedule','habits']],['plan','计划',['goals']],['collect','收集',['inbox','notes']]],
- career:[['job','求职',['jobs@overview','jobs@positions','resume','jobs@questions','interviews']],['growth','学习与项目',['tech','projects','portfolio']]],
+ career:[['job','求职',['jobs@positions','interviews','resume','jobs@questions']],['growth','学习与项目',['tech','projects','portfolio']]],
  english:[['study','学习',['words','listening','speaking']],['library','积累',['vocab','reading','grammar']]],
  life:[['daily','日常',['journal','house','habits']],['plan','计划',['anniversaries','travel']],['keep','收藏与陪伴',['album','pet']]],
  finance:[['income','收支',['ledger','review']],['budget','预算',['budget']],['shopping','购物',['shopping','wishlist','orders']]],
@@ -1239,10 +1239,10 @@ const groups10={
  knowledge:[['notes','知识',['notes','prompts','library']],['tools','工具',['tools','agents']]],
  archive:[['history','归档',['all','all@timeline','completed','projects','trash']],['backup','数据',['backup']]]
 };
-const short10={'all@timeline':'时间线','jobs@overview':'概览','jobs@positions':'岗位','jobs@questions':'题库','resume':'简历','interviews':'面试记录','ledger':'日常记账','review':'财务复盘','budget':'月度预算','shopping':'购物清单','wishlist':'心愿收藏','orders':'订单管理','words':'今日单词','listening':'听力','speaking':'口语','vocab':'词汇本','reading':'阅读','grammar':'语法','tasks':'待办','schedule':'日程','habits':'习惯','goals':'目标','inbox':'收集箱','notes':'笔记','journal':'日记','house':'家庭事务','anniversaries':'纪念日','travel':'旅行','album':'相册','pet':'宠物','tech':'技术学习','projects':'项目管理','portfolio':'作品集','ideas':'选题','production':'制作','assets':'素材','publishing':'发布','accounts':'账号','prompts':'Prompt','library':'学习资料','tools':'AI工具','agents':'Agent与MCP','body':'身体档案','nutrition':'饮食','supplements':'补剂','sleep':'睡眠','wellness':'健康记录','all':'全部归档','completed':'已完成','trash':'回收站','backup':'数据备份'};
+const short10={'all@timeline':'时间线','jobs@overview':'概览','jobs@positions':'我的岗位','jobs@questions':'题库','resume':'简历','interviews':'面试记录','ledger':'日常记账','review':'财务复盘','budget':'月度预算','shopping':'购物清单','wishlist':'心愿收藏','orders':'订单管理','words':'今日单词','listening':'听力','speaking':'口语','vocab':'词汇本','reading':'阅读','grammar':'语法','tasks':'待办','schedule':'日程','habits':'习惯','goals':'目标','inbox':'收集箱','notes':'笔记','journal':'日记','house':'家庭事务','anniversaries':'纪念日','travel':'旅行','album':'相册','pet':'宠物','tech':'技术学习','projects':'项目管理','portfolio':'作品集','ideas':'选题','production':'制作','assets':'素材','publishing':'发布','accounts':'账号','prompts':'Prompt','library':'学习资料','tools':'AI工具','agents':'Agent与MCP','body':'身体档案','nutrition':'饮食','supplements':'补剂','sleep':'睡眠','wellness':'健康记录','all':'全部归档','completed':'已完成','trash':'回收站','backup':'数据备份'};
 function label10(m,id){return (id==='projects'&&m==='archive'?'旧项目':id==='notes'&&m==='hub'?'随手笔记':short10[id])||getSub(m,id.split('@')[0])?.[1]||id}
 const isStudio10=(m,sub)=>(m==='health'&&['dance','fitness'].includes(sub))||(m==='life'&&sub==='pet');
-function routeToken10(m=current.module,sub=current.sub){return m==='career'&&sub==='jobs'?'jobs@'+(viewState09['career:jobs']||'overview'):m==='archive'&&sub==='all'&&viewState09['archive:all']==='timeline'?'all@timeline':sub}
+function routeToken10(m=current.module,sub=current.sub){return m==='career'&&sub==='jobs'?'jobs@'+(viewState09['career:jobs']||'positions'):m==='archive'&&sub==='all'&&viewState09['archive:all']==='timeline'?'all@timeline':sub}
 function routeGroup10(m,token){return groups10[m]?.find(g=>g[2].includes(token))}
 function routeBtn10(m,id,label,active){return '<button type="button" data-action="route10" data-module="'+esc(m)+'" data-route="'+esc(id)+'" aria-pressed="'+active+'">'+esc(label)+'</button>'}
 function routeNav10(m){const token=routeToken10(),gs=groups10[m],g=routeGroup10(m,token)||gs[0];return '<nav class="route-nav10" aria-label="模块导航"><div class="route-primary10" style="--route-count:'+gs.length+'">'+gs.map(a=>routeBtn10(m,a[2][0],a[1],a===g)).join('')+'</div>'+(g[2].length>1?'<div class="route-secondary10">'+g[2].map(id=>routeBtn10(m,id,label10(m,id),id===token)).join('')+'</div>':'')+'</nav>'}
@@ -1435,5 +1435,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 </script>
 <link rel="stylesheet" href="today-habits.css?v=54">
 <script src="today-habits.js?v=54"></script>
+<link rel="stylesheet" href="career-targets.css?v=55">
+<script src="career-targets.js?v=55"></script>
 </body>
 </html>
