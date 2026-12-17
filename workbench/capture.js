@@ -8,7 +8,7 @@ function itemRow(r){
  const id=esc(r.id);
  const quantity=r.shoppingQuantity??r.quantity??'';
  return `<article class="capture-shop-row"><label class="capture-shop-check"><input class="check" type="checkbox" data-action="capture-buy" data-value="${id}" ${r.done?'checked':''}><span>${esc(r.title)}</span></label>
- <div class="capture-shop-edit">${quantity!==''?`<span class="pill">${esc(quantity)}</span>`:''}${button('编辑','capture-item-edit',r.id)}</div>
+ <div class="capture-shop-edit">${quantity!==''?`<span class="pill">${esc(quantity)}</span>`:''}${button('编辑','capture-item-edit',r.id)}<button type="button" class="text-link" data-action="capture-item-delete" data-value="${id}" aria-label="删除：${esc(r.title)}">删除</button></div>
  ${r.notes?`<p>${esc(r.notes)}</p>`:''}
  ${r.done&&typeof window.mochiUseRow25==='function'?window.mochiUseRow25(r):''}
  ${editing===r.id?itemEditor(r):''}</article>`;
@@ -40,9 +40,13 @@ openPage=function(m,s){if(currentShop()&&!(m==='finance'&&s==='shopping')){editi
 const actionBefore=actionHandler;
 actionHandler=function(a,el){
  const id=el.dataset.value;
- if(!currentShop()||!['capture-buy','capture-item-edit','capture-item-cancel'].includes(a))return actionBefore(a,el);
+ if(!currentShop()||!['capture-buy','capture-item-edit','capture-item-cancel','capture-item-delete'].includes(a))return actionBefore(a,el);
  if(a==='capture-item-cancel'){editing=null;return renderApp();}
  const r=items().find(r=>r.id===id);if(!r)return;
+ if(a==='capture-item-delete'){
+  showPurchased=!!document.querySelector('.capture-purchased[open]');if(editing===r.id)editing=null;
+  return deleteRecord(r.id);
+ }
  if(a==='capture-item-edit'){
   editing=r.id;showPurchased=r.done||!!document.querySelector('.capture-purchased[open]');renderApp();
   document.querySelector('#capture-shopping-edit [name=title]')?.focus({preventScroll:true});return;

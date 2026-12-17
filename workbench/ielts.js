@@ -258,7 +258,7 @@ function practiceConsole(d,date,saved,now){
  ${first?`<div class="il-day-links"><a class="il-tool-link" href="${firstAnswers}" target="_blank" rel="noopener noreferrer">${studyIcon('book')}<span>官方答案</span>${studyIcon('external')}</a>${practiceLink('listen')}</div>`:`<p class="il-check-output">${esc(d.deliver)}</p>`}
  ${canSave?`<label class="il-check-toggle"><input type="checkbox" data-il-check ${marks.checked?'checked':''}>已核对</label>`:''}</details>
  <details><summary>${studyIcon('book')}<b>练法提示</b></summary>${d.focus?`<p><b>重点：</b>${esc(d.focus)}</p>`:''}${trainingHints(d)}</details></div>
- ${saved?`<div class="il-console-logged"><span>${studyIcon('check')}已记 ${fmt(saved.minutes)}${scoreText(saved)}${saved.ieltsOutcome==='independent'?' · 能独立完成':saved.ieltsOutcome==='retry'?' · 留待回练':''}</span>${btn('编辑记录','yt-edit',saved.id)}${nextPlannedDay(logs())!==date?btn('接着练下一项','yt-day-current'):''}</div>`:canSave?`<form id="ielts-quick-log" class="il-quick-log" data-date="${esc(date)}"><label>实际用时<input class="es-field" type="number" name="minutes" min="1" max="720" step="1" inputmode="numeric" required placeholder="分钟"></label><button class="btn btn-primary es-button" type="submit">记时长</button>${btn('详细记录','yt-day-log',date)}<details class="il-quick-result"><summary>补记练习结果</summary><select class="es-field" name="outcome" id="il-quick-outcome" aria-label="练习结果">${resultOptions}</select><input class="es-field" name="checkpoint" maxlength="120" aria-label="下次重点" placeholder="下次重点（选填）"></details><p class="es-error" role="alert"></p></form>`:'<span class="es-muted">到当天可记录时长。</span>'}
+ ${saved?`<div class="il-console-logged"><span>${studyIcon('check')}已记 ${fmt(saved.minutes)}${scoreText(saved)}${saved.ieltsOutcome==='independent'?' · 能独立完成':saved.ieltsOutcome==='retry'?' · 留待回练':''}</span>${btn('编辑记录','yt-edit',saved.id)}${heDeleteBtn(saved,'yt-delete','删除记录')}${nextPlannedDay(logs())!==date?btn('接着练下一项','yt-day-current'):''}</div>`:canSave?`<form id="ielts-quick-log" class="il-quick-log" data-date="${esc(date)}"><label>实际用时<input class="es-field" type="number" name="minutes" min="1" max="720" step="1" inputmode="numeric" required placeholder="分钟"></label><button class="btn btn-primary es-button" type="submit">记时长</button>${btn('详细记录','yt-day-log',date)}<details class="il-quick-result"><summary>补记练习结果</summary><select class="es-field" name="outcome" id="il-quick-outcome" aria-label="练习结果">${resultOptions}</select><input class="es-field" name="checkpoint" maxlength="120" aria-label="下次重点" placeholder="下次重点（选填）"></details><p class="es-error" role="alert"></p></form>`:'<span class="es-muted">到当天可记录时长。</span>'}
  </section>`;
 }
 function dueReviews(date,rows){
@@ -329,13 +329,13 @@ function editor(){
  <p class="es-error" role="alert"></p><button type="submit" class="btn btn-primary es-button">保存学习记录</button></form></section>`;
 }
 function recordRow(r){
- return `<article class="ielts-record"><div class="es-row"><div><b>${esc(studyTitle(r.title))}</b><small>${esc(r.date)} · ${names[r.ieltsSkill]||'备考'} · ${fmt(Number(r.minutes)||0)}${kinds[r.ieltsKind]?' · '+kinds[r.ieltsKind]:''}${scoreText(r)}</small></div>${btn('编辑','yt-edit',r.id)}</div>${r.notes?`<p>${esc(r.notes)}</p>`:''}</article>`;
+ return `<article class="ielts-record"><div class="es-row"><div><b>${esc(studyTitle(r.title))}</b><small>${esc(r.date)} · ${names[r.ieltsSkill]||'备考'} · ${fmt(Number(r.minutes)||0)}${kinds[r.ieltsKind]?' · '+kinds[r.ieltsKind]:''}${scoreText(r)}</small></div><div class="he-actions">${btn('编辑','yt-edit',r.id)}${heDeleteBtn(r,'yt-delete')}</div></div>${r.notes?`<p>${esc(r.notes)}</p>`:''}</article>`;
 }
 function history(){
  const rows=logs(),old=heEnglish().filter(x=>x.ieltsExercise);
  return `<section class="es-paper"><div class="es-row"><h2>学习记录</h2>${btn('记学习时长','yt-new','',true)}</div>
  ${rows.map(recordRow).join('')||'<p class="es-muted">还没记录。看完课或做完练习，填实际花的分钟数就好。</p>'}
- ${old.length?`<details class="ielts-record"><summary>此前的雅思练习（${old.length} 条，不计入新时长）</summary>${old.map(r=>`<p>${esc(r.date)} · ${esc(r.title)}${r.ieltsResult?' · '+esc(r.ieltsResult):''}</p>`).join('')}</details>`:''}</section>`;
+ ${old.length?`<details class="ielts-record"><summary>此前的雅思练习（${old.length} 条，不计入新时长）</summary>${old.map(r=>`<div class="ielts-record"><p>${esc(r.date)} · ${esc(r.title)}${r.ieltsResult?' · '+esc(r.ieltsResult):''}</p><div class="he-actions">${btn('编辑','yt-legacy-edit',r.id)}${heDeleteBtn(r,'yt-delete')}</div></div>`).join('')}</details>`:''}</section>`;
 }
 const scoreGuide='https://www.ielts.org/take-a-test/your-results/ielts-scoring-in-detail';
 const focusCfg=()=>settings().focus||{};
@@ -437,7 +437,7 @@ function focusWeek(){
  <section class="es-paper ifoc-card"><h2>一周六次，按顺序练</h2><p class="es-muted">安排在有空的六次；剩下一天休息或处理到期复习。分钟数是预算，每次按实际填。</p>
  <ol class="ifoc-list">${rows.map(x=>{const old=focusSaved(x);return `<li><details id="ifoc-slot-${x.i}" ${x===next?'open':''}><summary>${esc(x.name)} · ${x.min} 分钟${old?' · 已练':''}</summary><p>${esc(x.body)}</p>
  <div class="il-day-links">${guideLink(x.lesson)}${practiceLink(x.practice)}</div><p><b>练完留下：</b>${esc(x.evidence)}</p>
- ${old?btn('编辑这次记录','yt-edit',old.id):rank.known?btn('练完记时长','yt-focus-log',String(x.i),true):''}</details></li>`;}).join('')}</ol></section>
+ ${old?btn('编辑这次记录','yt-edit',old.id)+heDeleteBtn(old,'yt-delete','删除记录'):rank.known?btn('练完记时长','yt-focus-log',String(x.i),true):''}</details></li>`;}).join('')}</ol></section>
  ${renderReviewPlan(heDay(),logs())}${focusMilestones()}`;
 }
 function focusMilestones(){
@@ -581,12 +581,12 @@ function focusPage(){
 const teacherState=()=>Array.isArray(state.englishTeaching)?state.englishTeaching:[];
 const sampleTeach={stage:'示例 · 入门口语',title:'第一次见面：能介绍自己',goal:'学生能不看提示介绍名字、来自哪里，以及一个爱好。',warm:'看两张情境图，猜第一次见面可以聊什么；老师示范一遍。',task:'两人交换角色问答，再换一张人物卡；每人至少说 3 句完整的话。',evidence:'请学生独立介绍 30 秒；记下一个已经能说清的点、一个还需要提示的点。'};
 function teaching(){
- const list=teacherState(),v=teachEdit?list.find(x=>x.id===teachEdit)||{}:{},card=(o,isExample=false)=>`<section class="es-paper ifoc-card"><span class="es-kicker">${isExample?'可参照的例子':esc(o.stage||'备课草稿')}</span><h2>${esc(o.title)}</h2><dl class="ifoc-lesson">${[['本课目标',o.goal],['热身与示范',o.warm],['学生练什么',o.task],['怎样看是否学会／课后反馈',o.evidence]].filter(x=>x[1]).map(([k,t])=>`<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>${isExample?'':btn('编辑教案','yt-teach-edit',o.id)}</section>`;
+ const all=teacherState(),list=all.filter(x=>!x.deleted),trash=all.filter(x=>x.deleted),v=teachEdit?list.find(x=>x.id===teachEdit)||{}:{},card=(o,isExample=false)=>`<section class="es-paper ifoc-card"><span class="es-kicker">${isExample?'可参照的例子':esc(o.stage||'备课草稿')}</span><h2>${esc(o.title)}</h2><dl class="ifoc-lesson">${[['本课目标',o.goal],['热身与示范',o.warm],['学生练什么',o.task],['怎样看是否学会／课后反馈',o.evidence]].filter(x=>x[1]).map(([k,t])=>`<div><dt>${k}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>${isExample?'':`<div class="he-actions">${btn('编辑教案','yt-teach-edit',o.id)}${heDeleteBtn(o,'yt-teach-delete','删除教案')}</div>`}</section>`;
  return `<div class="es-app ielts-app"><section class="es-paper ifoc-card"><span class="es-kicker">英语学习 · 教师区</span><h2>我的英语教学</h2><p>备课以学生要做出的表现为目标。教学草稿与自己的雅思记录分开保存。</p>${btn('新建一份教案','yt-teach-edit','',true)} ${focusOpen('ieltsfocus','回我的雅思')}</section>
  ${teachEdit?`<section class="es-paper ifoc-card"><h2>${v.id?'编辑教案':'新建教案'}</h2><form class="ielts-plan ifoc-form" id="ielts-teach-form"><label>课题<input class="es-field" name="title" value="${esc(v.title||'')}" required maxlength="100"></label><label>适用水平／课型<input class="es-field" name="stage" value="${esc(v.stage||'')}" maxlength="100" placeholder="例如：入门口语"></label>
  ${[['goal','学生学完能做什么'],['warm','热身与示范'],['task','课堂练习'],['evidence','验收方式／课后反馈']].map(([k,n])=>`<label>${n}<textarea class="es-field" name="${k}" maxlength="1200" rows="3">${esc(v[k]||'')}</textarea></label>`).join('')}
  <p role="alert" class="es-error"></p><button class="btn btn-primary es-button" type="submit">保存教案</button>${btn('取消','yt-teach-cancel')}</form></section>`:''}
- ${list.map(o=>card(o)).join('')}${card(sampleTeach,true)}</div>`;
+ ${list.map(o=>card(o)).join('')}${trash.length?`<details class="es-paper ifoc-card"><summary>最近删除的教案 · ${trash.length}</summary>${trash.map(o=>`<div class="es-row ielts-record"><b>${esc(o.title)}</b>${btn('恢复','yt-teach-restore',o.id)}</div>`).join('')}</details>`:''}${card(sampleTeach,true)}</div>`;
 }
 
 function ielts(){
@@ -666,7 +666,19 @@ actionHandler=function(a,el){
   const q=focusTrail()[Number(v)];if(!q||!focusRank().known)return;
   const old=focusSaved(q);entry=old?{...old,skill:old.ieltsSkill,task:old.ieltsTask}:{title:q.name,skill:q.k,minutes:q.min,ieltsKind:q.k==='review'?'review':'practice',ieltsFocus:focusWeekKey(q)};
  }
- if(a==='yt-teach-edit'){teachEdit=v||'create';}
+ if(a==='yt-teach-edit'){
+  if(current.sub!=='teaching'||v&&!teacherState().some(x=>x.id===v&&!x.deleted))return;
+  teachEdit=v||'create';
+ }
+ if(a==='yt-teach-delete'||a==='yt-teach-restore'){
+  if(current.module!=='english'||current.sub!=='teaching')return;
+  const old=state.englishTeaching, list=teacherState(), target=list.find(x=>x.id===v), deleting=a==='yt-teach-delete';
+  if(!target||Boolean(target.deleted)===deleting)return;
+  state.englishTeaching=list.map(x=>x.id===v?{...x,deleted:deleting}:x);
+  if(!saveState()){state.englishTeaching=old;showToast('未能保存，原教案仍保留');return;}
+  if(teachEdit===v)teachEdit=null;
+  renderApp();showToast(deleting?'已移到最近删除，可恢复':'教案已恢复');return;
+ }
  if(a==='yt-teach-cancel')teachEdit=null;
  if(a==='yt-tab'&&['daily','plan','history'].includes(v)){tab=v;entry=null;}
  if(a==='yt-plan-target'){if(['study','ieltsfocus'].includes(current.sub)){focusTab='profile';focusEdit=true;}else{tab='plan';profileOpen=true;}entry=null;}
@@ -687,7 +699,21 @@ actionHandler=function(a,el){
  if(a==='yt-new'){const [id,index]=v.split('-');const t=phases.find(p=>p.id===id)?.tasks[Number(index)];entry=t?{task:v,skill:t[0],title:t[2]}:{skill:sectionOf(current.sub)||'listening'};}
  if(a==='yt-lesson'){const k=sectionOf(current.sub)||(current.sub===specialSection?'listening':'');if(k&&lessonKeys(k).includes(v))entry={skill:k,ieltsKind:'lesson',title:lessons[v][0]};}
  if(a==='yt-drill'){const k=sectionOf(current.sub)||(current.sub===specialSection?'listening':''),d=drill[k]?.[Number(v)];if(d)entry={skill:k,ieltsKind:'practice',title:d[0]};}
- if(a==='yt-edit'){const old=logs().find(r=>r.id===v);if(!old)return;entry={...old,skill:old.ieltsSkill,task:old.ieltsTask};}
+ if(a==='yt-legacy-edit'){
+  const old=heEnglish().find(r=>r.id===v&&r.ieltsExercise&&!r.ieltsStudy);if(old&&current.module==='english')openDrawer(old);return;
+ }
+ if(a==='yt-delete'){
+  if(current.module!=='english')return;
+  const old=heEnglish().find(r=>r.id===v&&(r.ieltsStudy||r.ieltsExercise));if(!old)return;
+  if(!heTrashRecord(old)){showToast('没有删除，学习记录仍保留');return;}
+  if(entry?.id===old.id)entry=null;
+  renderApp();showToast('学习记录已移到回收站，可恢复');return;
+ }
+ if(a==='yt-edit'){
+  const old=logs().find(r=>r.id===v);if(!old)return;
+  if(!inIelts(current.sub)&&![specialSection,'study','ieltsfocus'].includes(current.sub))openPage('english',sections.includes(old.ieltsSkill)?sectionId(old.ieltsSkill):specialSection);
+  entry={...old,skill:old.ieltsSkill,task:old.ieltsTask};
+ }
  renderApp();
  if(['yt-new','yt-edit','yt-lesson','yt-drill','yt-day-log','yt-review-due','yt-focus-log'].includes(a)){const f=document.querySelector('#ielts-editor [name=minutes]');f?.closest('section')?.scrollIntoView({block:'nearest'});f?.focus({preventScroll:true});}
 };
@@ -735,7 +761,7 @@ document.addEventListener('submit',ev=>{
  }
  if(f.id==='ielts-teach-form'){
   const title=heText(d,'title',100);if(!title)return heError(f,'先填一个课题。');
-  const old=state.englishTeaching, list=teacherState(), id=list.some(o=>o.id===teachEdit)?teachEdit:uid();
+  const old=state.englishTeaching, list=teacherState(), id=list.some(o=>o.id===teachEdit&&!o.deleted)?teachEdit:uid();
   const record={id,title,stage:heText(d,'stage',100),goal:heText(d,'goal',1200),warm:heText(d,'warm',1200),task:heText(d,'task',1200),evidence:heText(d,'evidence',1200)};
   state.englishTeaching=[record,...list.filter(o=>o.id!==id)];
   if(!saveState()){state.englishTeaching=old;return heError(f,'保存失败，请检查浏览器存储。');}

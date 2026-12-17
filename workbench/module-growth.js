@@ -40,11 +40,18 @@ renderApp=function(){paintXp();return beforeGrowthApp();};
 const beforeGrowthPet=renderPet;
 renderPet=function(){
  const s=scores(),month=heDay().slice(0,7),currentSavings=state.moduleGrowth49?.savings?.[month];
- const view='<section class="module-growth49" aria-label="模块成长"><h3>模块成长</h3><div class="growth-grid49">'+Object.entries(rules).map(([k,[name,rule]])=>'<div class="growth-item49"><strong>'+name+'</strong><small>Lv.'+(Math.floor(s[k]/perLevel)+1)+' · '+s[k]+' 分</small><progress aria-label="'+name+'升级进度" value="'+s[k]%perLevel+'" max="'+perLevel+'"></progress><p>'+rule+'</p></div>').join('')+'</div><details><summary>登记本月实际存下的钱</summary><form id="savingsForm49"><label for="savingsInput49">'+esc(month)+' 月净存金额（元）</label><div><input class="field" id="savingsInput49" name="amount" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" required value="'+(Number.isFinite(currentSavings)?currentSavings:'')+'" placeholder="例如 500"><button type="submit" class="btn btn-soft btn-small">保存</button></div><p>填这个月实际存下的总额；改金额会重算，不会重复加分。</p></form></details></section>';
+ const view='<section class="module-growth49" aria-label="模块成长"><h3>模块成长</h3><div class="growth-grid49">'+Object.entries(rules).map(([k,[name,rule]])=>'<div class="growth-item49"><strong>'+name+'</strong><small>Lv.'+(Math.floor(s[k]/perLevel)+1)+' · '+s[k]+' 分</small><progress aria-label="'+name+'升级进度" value="'+s[k]%perLevel+'" max="'+perLevel+'"></progress><p>'+rule+'</p></div>').join('')+'</div><details><summary>登记本月实际存下的钱</summary><form id="savingsForm49"><label for="savingsInput49">'+esc(month)+' 月净存金额（元）</label><div><input class="field" id="savingsInput49" name="amount" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" required value="'+(Number.isFinite(currentSavings)?currentSavings:'')+'" placeholder="例如 500"><button type="submit" class="btn btn-soft btn-small">'+(Number.isFinite(currentSavings)?'保存修改':'保存')+'</button>'+(Number.isFinite(currentSavings)?'<button type="button" data-action="remove-savings49" class="text-link">删除</button>':'')+'</div><p>填这个月实际存下的总额；改金额会重算，不会重复加分。</p></form></details></section>';
  return beforeGrowthPet().replace('</section><div class="grid two"',view+'</section><div class="grid two"');
 };
 const previousGrowthAction=actionHandler;
 actionHandler=function(action,el){
+ if(action==='remove-savings49'){
+  const bucket=state.moduleGrowth49,month=heDay().slice(0,7),prev=bucket?.savings||{};
+  if(!Object.hasOwn(prev,month))return;
+  const next={...prev};delete next[month];bucket.savings=next;
+  if(!saveState()){bucket.savings=prev;paintXp();return showToast('未保存，记录仍保留');}
+  renderApp();showToast('本月存款记录已删除，财务积分已重算');return;
+ }
  if(action==='pet-feed'||action==='pet-play'){
   state.petMood=action==='pet-feed'?'满足':'开心';saveState();renderApp();
   showToast(action==='pet-feed'?'麻薯吃饱啦':'麻薯玩得很开心');

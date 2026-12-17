@@ -11,6 +11,8 @@ const safeLink=u=>/^https?:\/\//i.test(u||'');
 const href=(u,label)=>safeLink(u)?`<a class="text-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`:'';
 const data=(f,k,n=1000)=>heText(f,k,n);
 const ago=()=>new Date().toISOString();
+const softRemove=(r,label='删除')=>`<button type="button" class="text-link fit-delete-link52" data-action="delete-record" data-id="${esc(r.id)}" aria-label="${label}：${esc(r.title)}">${label}</button>`;
+
 const jobs=()=>recordsFor('career','jobs').filter(r=>r.kind==='job');
 const ideas=()=>recordsFor('creator','ideas');
 const inbox=()=>recordsFor('hub','inbox');
@@ -20,13 +22,16 @@ const stages={idea:'灵感',making:'制作中',ready:'待发布',published:'已�
 const unfinished=r=>!r.done&&!['Offer','未通过','不再跟进'].includes(r.status);
 const dueJobs=()=>jobs().filter(r=>unfinished(r)&&r.nextFollowUp&&r.nextFollowUp<=heDay()).sort((a,b)=>a.nextFollowUp.localeCompare(b.nextFollowUp));
 const phase=r=>Object.hasOwn(stages,r.workflowStage)?r.workflowStage:r.status==='已发布'?'published':'idea';
-let jobEditor=null,jobMode='summary',creativeEditor=null,inboxEditor=null,fitEditor=null,scheduleEditor=null;
+let jobEditor=null,jobMode='summary',interviewIndex=null,creativeEditor=null,inboxEditor=null,fitEditor=null,scheduleEditor=null;
 function form(id,fields,label='保存',cancel='wf-cancel'){
  return `<form id="${id}" class="he-form wf-form">${fields}${error}<div class="he-actions he-wide"><button class="btn btn-primary" type="submit">${label}</button>${act('取消',cancel)}</div></form>`;
 }
 function jobForm(r){
- if(jobMode==='interview')return form('wf-interview',`<p class="he-wide wf-context">${format(r.company)} · ${format(r.title)}</p>
- ${field('interviewDate','本轮面试日期','date',{interviewDate:heDay()})}${field('round','面试轮次',['初试','二面','终面','其他'])}${field('questions','面试问题与复盘','textarea')}${field('nextFollowUp','下次跟进日期（选填）','date',{nextFollowUp:r.nextFollowUp||''})}`, '保存面试记录');
+ if(jobMode==='interview'){
+  const old=interviewIndex===null?null:r.interviewRounds?.[interviewIndex];
+  return form('wf-interview',`<p class="he-wide wf-context">${format(r.company)} · ${format(r.title)}</p>
+ ${field('interviewDate','本轮面试日期','date',{interviewDate:old?.date||heDay()})}${field('round','面试轮次',['初试','二面','终面','其他'],old||{})}${field('questions','面试问题与复盘','textarea',{questions:old?.notes||''})}${field('nextFollowUp','下次跟进日期（选填）','date',{nextFollowUp:r.nextFollowUp||''})}`,'保存面试记录');
+ }
  const rows=resume(), selected=r.resumeRecordId||'';
  const cv=`<label class="he-field"><span>关联简历（选填）</span><select class="field" name="resumeId"><option value="">不关联</option>${rows.map(x=>`<option value="${esc(x.id)}" ${x.id===selected?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`;
  return form('wf-job',field('title','岗位名称','text',r)+field('company','公司','text',r)+field('status','进展',states,{...r,status:states.includes(r.status)?r.status:'收藏'})+field('url','招聘链接（选填）','url',r)+
@@ -37,13 +42,13 @@ function jobCard(r,follow=false){
  return `<article class="wf-card"><div class="he-row"><div><h3>${format(r.title)}</h3><p>${format(r.company)} · ${format(r.status||'收藏')}</p></div>${act(follow?'打开岗位':'更新进展','wf-job-edit',r.id)}</div>
  ${r.nextFollowUp?`<p class="wf-context">跟进：${format(r.nextFollowUp)}${r.nextFollowUp<heDay()&&unfinished(r)?' · 已到期':''}</p>`:''}
  ${!follow?`${r.interviewDate?`<p>面试：${format(r.interviewDate)}</p>`:''}${chosen||r.resumeLabel?`<p>简历：${format(chosen?.title||r.resumeLabel)}${chosen&&r.resumeLabel?' · '+format(r.resumeLabel):''}</p>`:''}${href(r.url,'招聘原链接')}${r.notes?`<details><summary>查看岗位备注</summary><p class="wf-text">${format(r.notes)}</p></details>`:''}
- <div class="he-actions">${act('记录一轮面试','wf-job-interview',r.id)}${act('归档','archive-record','',false).replace('data-value=""','data-id="'+esc(r.id)+'"')}</div>
- ${Array.isArray(r.interviewRounds)&&r.interviewRounds.length?`<details><summary>面试记录 · ${r.interviewRounds.length} 轮</summary>${[...r.interviewRounds].reverse().map(x=>`<div class="wf-card"><b>${format(x.date)} · ${format(x.round)}</b><p class="wf-text">${format(x.notes)}</p></div>`).join('')}</details>`:''}`:''}</article>`;
+ <div class="he-actions">${act('记录一轮面试','wf-job-interview',r.id)}${act('归档','archive-record','',false).replace('data-value=""','data-id="'+esc(r.id)+'"')}${softRemove(r)}</div>
+ ${Array.isArray(r.interviewRounds)&&r.interviewRounds.length?`<details><summary>面试记录 · ${r.interviewRounds.filter(x=>!x.deleted).length} 轮</summary>${r.interviewRounds.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<div class="wf-card"><b>${format(x.date)} · ${format(x.round)}</b>${x.deleted?`<p class="wf-context">已删除</p><button type="button" class="text-link" data-action="wf-round-restore" data-value="${esc(r.id)}" data-index="${i}">恢复</button>`:`<p class="wf-text">${format(x.notes)}</p><div class="wf-entry-actions"><button type="button" class="text-link" data-action="wf-round-edit" data-value="${esc(r.id)}" data-index="${i}">编辑面试</button><button type="button" class="text-link" data-action="wf-round-remove" data-value="${esc(r.id)}" data-index="${i}">删除面试</button></div>`}</div>`).join('')}</details>`:''}`:''}</article>`;
 }
 function jobsPage(overview){
  const j=jobEditor&&jobEditor!=='new'?jobs().find(r=>r.id===jobEditor):null;
  return pageHeader('求职','','▣',true,!overview?act('收藏岗位','wf-job-new','',true):'')+
- (jobEditor?`<section class="panel wf-panel" id="wf-editor"><h2>${jobEditor==='new'?'收藏岗位':jobMode==='interview'?'记一轮面试':'更新岗位进展'}</h2>${jobForm(j||{})}</section>`:'')+
+ (jobEditor?`<section class="panel wf-panel" id="wf-editor"><h2>${jobEditor==='new'?'收藏岗位':jobMode==='interview'?(interviewIndex===null?'记一轮面试':'编辑面试记录'):'更新岗位进展'}</h2>${jobForm(j||{})}</section>`:'')+
  (overview?`<section class="panel wf-panel"><div class="he-row"><h2>今天该跟进谁</h2>${act('查看全部岗位','wf-job-list')}</div>${dueJobs().map(r=>jobCard(r,true)).join('')||note('今天没有到期的跟进。')}`+
  `</section><section class="panel wf-panel"><h2>接下来的面试</h2>${jobs().filter(r=>unfinished(r)&&r.interviewDate>=heDay()).sort((a,b)=>a.interviewDate.localeCompare(b.interviewDate)).map(r=>jobCard(r,true)+`<p class="wf-context">面试日期：${format(r.interviewDate)}</p>`).join('')||note('没有计划中的面试。')}`+
  `</section>`:`<section class="panel wf-panel"><h2>我的岗位 · ${jobs().length}</h2>${jobs().map(r=>jobCard(r)).join('')||note('先收藏一条岗位，后面都在这一条上更新。')}</section>`);
@@ -57,14 +62,14 @@ function ideasPage(s,base){
  (creativeEditor?`<section class="panel wf-panel" id="wf-editor"><h2>${selected?'编辑这个选题':'记一个选题'}</h2>${form('wf-idea',field('title','选题名称','text',selected||{})+(selected?`<label class="he-field"><span>进度</span><select class="field" name="stage">${Object.entries(stages).map(([v,l])=>`<option value="${v}" ${phase(selected)===v?'selected':''}>${l}</option>`).join('')}</select></label>`+
  field('platform','账号 / 平台（选填）','text',selected)+field('publishDate','计划或实际发布日期（选填）','date',selected)+field('assets','素材链接（选填，一行一个）','textarea',selected)+field('script','脚本 / 正文（选填）','textarea',selected)+field('notes','备注','textarea',selected):''),'保存选题')}</section>`:'')+
  `<section class="panel wf-panel"><div class="he-row"><h2>${s==='ideas'?'选题总表':s==='production'?'正在制作':'待发布与已发布'}</h2>${s!=='ideas'?navigate('回选题总表','creator','ideas'):''}</div>
- ${list.map(r=>`<article class="wf-card"><div class="he-row"><div><h3>${format(r.title)}</h3><p>${stages[phase(r)]}${r.platform?' · '+format(r.platform):''}${r.publishDate?' · '+format(r.publishDate):''}</p></div>${act('继续编辑','wf-idea-edit',r.id)}</div>
+ ${list.map(r=>`<article class="wf-card"><div class="he-row"><div><h3>${format(r.title)}</h3><p>${stages[phase(r)]}${r.platform?' · '+format(r.platform):''}${r.publishDate?' · '+format(r.publishDate):''}</p></div><div class="wf-entry-actions">${act('编辑','wf-idea-edit',r.id)}${softRemove(r)}</div></div>
  ${r.script||r.assets||r.notes?`<details><summary>查看脚本、素材或备注</summary>${r.script?`<p class="wf-text">${format(r.script)}</p>`:''}${r.assets?String(r.assets).split(/\r?\n/).filter(safeLink).map((u,i)=>href(u,'素材 '+(i+1))).join(' '):''}${r.notes?`<p class="wf-text">${format(r.notes)}</p>`:''}</details>`:''}</article>`).join('')||note('这里显示同一条选题的进度，不用另外新建。')}</section>`+
  (legacy.includes('<section')?`<details class="panel wf-panel"><summary>查看原有${s==='production'?'制作':'发布'}记录</summary>${legacy}</details>`:'');
 }
 const destinations={tasks:['hub','tasks','task','转为待办'],ideas:['creator','ideas','idea','转为选题'],library:['knowledge','library','knowledge','存入资料库']};
 function inboxPage(){
  return pageHeader('收集箱','','⌂',true)+`<section class="panel wf-panel"><h2>先收下，再整理</h2>${quickCapture()}
- ${inbox().map(r=>`<div class="wf-card"><div class="he-row"><div><h3>${format(r.title)}</h3>${href(r.url,'打开原链接')}</div>${act('整理去向','wf-inbox-edit',r.id)}<button type="button" class="btn btn-soft btn-small" data-action="edit-record" data-id="${esc(r.id)}">编辑</button></div>
+ ${inbox().map(r=>`<div class="wf-card"><div class="he-row"><div><h3>${format(r.title)}</h3>${href(r.url,'打开原链接')}</div><div class="wf-entry-actions">${act('整理去向','wf-inbox-edit',r.id)}<button type="button" class="text-link" data-action="edit-record" data-id="${esc(r.id)}">编辑</button>${softRemove(r)}</div></div>
  ${inboxEditor===r.id?`<div class="he-actions">${Object.entries(destinations).map(([k,d])=>act(d[3],'wf-inbox-move',k)).join('')}${act('取消','wf-cancel')}</div>`:''}</div>`).join('')||note('暂时没有待整理内容。')}</section>`;
 }
 function quickCapture(){
@@ -108,7 +113,7 @@ function agenda(){
  <dialog class="lg-sheet" id="lg-range-sheet" aria-labelledby="lg-range-title"><div class="lg-sheet-inner"><header class="lg-sheet-head"><div><span class="lg-eyebrow">日程筛选</span><h2 id="lg-range-title">查看范围</h2></div><button type="button" class="lg-sheet-close" data-action="wf-cal-close" aria-label="关闭查看范围">×</button></header><div class="lg-options" role="group" aria-label="选择日程查看范围">${Object.entries(calFilters).map(([k,v],i)=>`<button class="lg-option" type="button" data-action="wf-cal-filter" data-value="${k}" aria-pressed="${calendarFilter===k}"><span class="lg-option-index" aria-hidden="true">${['日','月','全'][i]}</span><span><b>${v}</b><small>${['只看月历上选的这一天','看当前月历里的所有安排','跨月查找所有日程'][i]}</small></span><span class="lg-option-check" aria-hidden="true">${calendarFilter===k?'✓':''}</span></button>`).join('')}</div></div></dialog>
  ${!scheduleEditor?`<button type="button" class="lg-add" data-action="wf-schedule"><span aria-hidden="true">＋</span> 添加日程</button>`:''}</div></div>
  ${editor}
- ${visible.map(r=>`<article class="wf-card lg-event"><span class="lg-event-time">${format(r.appointmentTime)||(r.date?'全天':'无日期')}</span><div><h3>${format(r.title)}</h3>${calendarFilter!=='day'?'<p>'+format(r.date)+'</p>':''}${r.notes?`<p class="wf-text">${format(r.notes)}</p>`:''}</div>${act('编辑日程','wf-schedule',r.id)}</article>`).join('')||note(calendarFilter==='day'?'这一天还没有日程。':'这个范围内没有日程。')}</section>`;
+ ${visible.map(r=>`<article class="wf-card lg-event"><span class="lg-event-time">${format(r.appointmentTime)||(r.date?'全天':'无日期')}</span><div><h3>${format(r.title)}</h3>${calendarFilter!=='day'?'<p>'+format(r.date)+'</p>':''}${r.notes?`<p class="wf-text">${format(r.notes)}</p>`:''}</div><div class="wf-entry-actions">${act('编辑','wf-schedule',r.id)}${softRemove(r)}</div></article>`).join('')||note(calendarFilter==='day'?'这一天还没有日程。':'这个范围内没有日程。')}</section>`;
 }
 const fitnessTemplates=[
  {name:'肩部',hint:'哑铃 · 推举、侧平举、后束',moves:[
@@ -166,9 +171,25 @@ function inclinePanel(){
  return `<div class="fit-row47" id="wf-daily-incline" data-day="${day}"><div><strong>爬坡</strong><small>每日运动 · ${done?'已打卡':'待打卡'}</small></div>
  ${today?`<button type="button" class="btn btn-soft btn-small" data-action="wf-incline" data-day="${day}" aria-label="爬坡打卡" aria-pressed="${done}">${done?'撤销':'打卡'}</button>`: ''}</div>`;
 }
+const fitWorkouts=()=>recordsFor('health','fitness').filter(r=>r.kind==='workout');
 function fitRow(r,mode){
- const metrics=[mode==='past'?'已完成':r.category||'训练',r.sets?`${r.sets} 组`:'',r.reps?`${r.reps} 次/组`:'',r.minutes?`${r.minutes} 分钟`:''].filter(Boolean).join(' · ');
- return `<div class="fit-row47"><div><strong>${esc(r.title)}</strong><small>${mode==='today'?'':esc(r.date||'')+' · '}${esc(metrics)}</small></div>${mode==='past'||mode==='future'?heBtn('编辑','edit-record','',undefined,`data-id="${esc(r.id)}"`):act('记录','wf-fit-start',r.id)}</div>`;
+ const metrics=[r.done?'已完成':r.category||'训练',r.sets?`${r.sets} 组`:'',r.reps?`${r.reps} 次/组`:'',r.load!=null&&r.load!==''?`${r.load} kg`:'',r.minutes?`${r.minutes} 分钟`:''].filter(Boolean).join(' · ');
+ return `<div class="fit-row47 fit-record52"><div class="fit-record-content52"><strong>${esc(r.title)}</strong><small>${esc(metrics)}</small></div><div class="fit-record-actions52" role="group" aria-label="${esc(r.title)}的操作">
+  ${mode==='today'?act('记录','wf-fit-start',r.id):''}<button class="text-link" type="button" data-action="wf-fit-edit" data-value="${esc(r.id)}" aria-label="编辑：${esc(r.title)}">编辑</button>
+  <button class="text-link fit-delete-link52" type="button" data-action="wf-fit-remove" data-value="${esc(r.id)}" aria-label="删除：${esc(r.title)}">删除</button>
+ </div></div>`;
+}
+function confirmFitRemoval(r){
+ const previous=document.getElementById('fit-delete52');
+ previous?.remove();
+ const dialog=document.createElement('dialog');
+ dialog.id='fit-delete52';dialog.className='fit-picker47 fit-delete-dialog52';dialog.setAttribute('aria-labelledby','fit-delete-title52');
+ dialog.innerHTML=`<div class="fit-picker-head47"><strong id="fit-delete-title52">删除这条训练？</strong></div>
+ <p><b>${esc(r.title)}</b>会移入回收站，可恢复。</p>
+ <div class="fit-delete-actions52"><button type="button" data-action="wf-fit-remove-cancel" autofocus>取消</button>
+ <button type="button" class="fit-confirm52" data-action="wf-fit-remove-confirm" data-value="${esc(r.id)}">删除</button></div>`;
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ document.body.append(dialog);dialog.showModal();
 }
 function quickCore51(dated){
  const choices=fitnessTemplates.find(g=>g.name==='核心')?.moves.filter(m=>!fitHidden(m[0]))||[];
@@ -287,10 +308,19 @@ actionHandler=function(a,el){
  const v=el.dataset.value;
  if(a==='wf-cancel'){jobEditor=creativeEditor=inboxEditor=fitEditor=scheduleEditor=null;return renderApp();}
  if(a==='wf-job-list'){viewState09['career:jobs']='positions';return openPage('career','jobs');}
- if(['wf-job-edit','wf-job-interview'].includes(a)){
-  if(!jobs().some(r=>r.id===v))return;
+ if(['wf-round-remove','wf-round-restore'].includes(a)){
+  const job=jobs().find(r=>r.id===v),i=Number(el.dataset.index);
+  const old=job?.interviewRounds?.[i],removing=a==='wf-round-remove';
+  if(!old||!Number.isInteger(i)||Boolean(old.deleted)===removing)return;
+  const rounds=job.interviewRounds.map((x,k)=>k===i?{...x,deleted:removing}:x);
+  if(!heCommit({...job,interviewRounds:rounds,updatedAt:ago()},job))return showToast('未保存，面试记录未改变');
+  renderApp();showToast(removing?'已删除，可在面试记录里恢复':'面试记录已恢复');return;
+ }
+ if(['wf-job-edit','wf-job-interview','wf-round-edit'].includes(a)){
+  const job=jobs().find(r=>r.id===v),i=Number(el.dataset.index);
+  if(!job||a==='wf-round-edit'&&(!Number.isInteger(i)||!job.interviewRounds?.[i]||job.interviewRounds[i].deleted))return;
   if(!sub('career','jobs')||routeToken10()!=='jobs@positions'){viewState09['career:jobs']='positions';openPage('career','jobs');}
-  jobEditor=v;jobMode=a==='wf-job-interview'?'interview':'summary';renderApp();return focusEditor();
+  jobEditor=v;jobMode=a==='wf-job-edit'?'summary':'interview';interviewIndex=a==='wf-round-edit'?i:null;renderApp();return focusEditor();
  }
  if(a==='wf-job-new'){jobEditor='new';jobMode='summary';renderApp();return focusEditor();}
  if(a==='wf-idea-new'||a==='wf-idea-edit'){creativeEditor=a==='wf-idea-new'?'new':v;renderApp();return focusEditor();}
@@ -359,7 +389,23 @@ actionHandler=function(a,el){
   startSpecial12('fitness',{title,category:group.name,sets,reps,notes:tip.startsWith('每侧')?'次数按每侧记录。':'',status:'计划中',date:selectedFitDate()});
   return;
  }
- if(a==='wf-fit-start'){fitEditor=v;renderApp();return focusEditor();}
+ if(a==='wf-fit-remove-cancel'){document.getElementById('fit-delete52')?.close();return;}
+ if(['wf-fit-start','wf-fit-edit','wf-fit-remove','wf-fit-remove-confirm'].includes(a)){
+  if(!sub('health','fitness'))return;
+  const r=fitWorkouts().find(x=>x.id===v);
+  if(!r)return;
+  if(a==='wf-fit-start'){fitEditor=v;renderApp();return focusEditor();}
+  if(a==='wf-fit-edit'){fitEditor=null;return startSpecial12('fitness',r);}
+  if(a==='wf-fit-remove'){confirmFitRemoval(r);return;}
+  const dialog=document.getElementById('fit-delete52');
+  if(!dialog?.open||!dialog.contains(el))return;
+  if(!heCommit({...r,deleted:true,archived:true,updatedAt:ago()},r)){dialog.close();return showToast('没能删除，原训练已保留');}
+  if(fitEditor===r.id)fitEditor=null;
+  if(specialEditor12?.record?.id===r.id)specialEditor12=null;
+  dialog.close();renderApp();
+  document.querySelector('[data-action="wf-fit-plan"]')?.focus({preventScroll:true});
+  showToast('训练已移到回收站');return;
+ }
  if(a==='wf-fit-plan'||a==='wf-fit-log'){const plan=a==='wf-fit-plan';startSpecial12('fitness',{status:plan?'计划中':'已完成',date:selectedFitDate()});return;}
  if(a==='wf-expense'){
   const cat=v===''?'':state.budgets?.[Number(v)]?.name||'';
@@ -377,6 +423,17 @@ actionHandler=function(a,el){
   renderApp();
   document.querySelector(a==='wf-cal-day'?'.lg-day[aria-pressed=true]':a==='wf-cal-filter'?'.lg-range':'[data-action="'+a+'"]')?.focus({preventScroll:true});
   return;
+ }
+};
+const priorSpecialSave=saveSpecial12;
+saveSpecial12=function(form){
+ const id=specialEditor12?.type==='fitness'&&specialEditor12.record?.id;
+ if(!id)return priorSpecialSave(form);
+ const previous=fitWorkouts().find(r=>r.id===id)?.date;
+ priorSpecialSave(form);
+ if(!specialEditor12&&sub('health','fitness')){
+  const edited=fitWorkouts().find(r=>r.id===id);
+  if(edited?.date&&edited.date!==previous){fitDate=edited.date;renderApp();}
  }
 };
 document.addEventListener('submit',e=>{
@@ -399,7 +456,9 @@ document.addEventListener('submit',e=>{
    const date=heDate(d.get('interviewDate')),round=data(d,'round',12);
    if(!date||date>heDay()||!round)return heError(f,'请选择今天或更早的面试日期和轮次。');
    const rounds=Array.isArray(old.interviewRounds)?old.interviewRounds:[];
-   r={...old,interviewRounds:[...rounds,{date,round,notes:data(d,'questions',5000)}],status:'已面试',interviewDate:old.interviewDate===date?'':old.interviewDate,nextFollowUp:heDate(d.get('nextFollowUp')),updatedAt:now};
+   if(interviewIndex!==null&&(!rounds[interviewIndex]||rounds[interviewIndex].deleted))return heError(f,'该面试记录已不存在。');
+   const entry={date,round,notes:data(d,'questions',5000)};
+   r={...old,interviewRounds:interviewIndex===null?[...rounds,entry]:rounds.map((x,i)=>i===interviewIndex?{...x,...entry}:x),status:interviewIndex===null?'已面试':old.status,interviewDate:interviewIndex===null&&old.interviewDate===date?'':old.interviewDate,nextFollowUp:heDate(d.get('nextFollowUp')),updatedAt:now};
   }else{
    const company=data(d,'company',120),url=data(d,'url',1000),status=data(d,'status',12);
    if(!title||!company)return heError(f,'请填写公司和岗位名称。');

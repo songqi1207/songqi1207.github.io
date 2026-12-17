@@ -56,12 +56,14 @@ function today(){
  <section class="es-review-link"><span class="es-symbol">${ico('refresh')}</span><div><h2>今天要复习</h2><p>${due()} 项待复习</p></div>${link('打开复习','review')}</section>`;
 }
 function planner(){
- const p=plan(),all=tasks(),isCurrent=p&&p.end>=heDay(),selected=p?p.offsets:[0,2,4];
- const form=`<form id="es-plan-form" class="es-paper"><h2>${p?'新建一轮计划':'设置第一周'}</h2><div class="es-form-row"><label>学习目标<select name="goal" class="es-field">${Object.entries(goalNames).map(([k,v])=>`<option value="${k}" ${p?.goal===k?'selected':''}>${v}</option>`).join('')}</select></label><label>每次预留<select name="minutes" class="es-field">${[5,8,15,20].map(n=>`<option ${n===(p?.minutes||8)?'selected':''}>${n}</option>`).join('')}</select><small>单位：分钟。可用多出来的时间复述。</small></label></div>
- <fieldset><legend>从今天起，哪几天有空？</legend><div class="es-week es-picks">${Array.from({length:7},(_,i)=>{const d=sh(heDay(),i);return `<label class="es-day"><input type="checkbox" name="day" value="${i}" ${selected.includes(i)?'checked':''}><span>周${dow(d)}</span><b>${d.slice(8)}</b></label>`;}).join('')}</div></fieldset>
- ${isCurrent?'<p class="es-muted">新计划会替换当前排程，已完成的学习记录和复习项保留。</p>':''}<p role="alert" class="es-error"></p><div class="es-actions"><button class="btn btn-primary es-button" type="submit">生成七天计划</button>${p?btn('取消','es-plan-cancel'):''}</div></form>`;
+ const p=plan(),all=tasks(),isCurrent=p&&p.end>=heDay(),modifying=p&&editing==='modify',base=modifying?p.start:heDay();
+ const selected=Array.isArray(p?.offsets)?p.offsets:[0,2,4],deleted=state.englishStudio?.deletedPlan;
+ const form=`<form id="es-plan-form" class="es-paper"><h2>${modifying?'编辑学习计划':p?'新建一轮计划':'设置第一周'}</h2><div class="es-form-row"><label>学习目标<select name="goal" class="es-field">${Object.entries(goalNames).map(([k,v])=>`<option value="${k}" ${p?.goal===k?'selected':''}>${v}</option>`).join('')}</select></label><label>每次预留<select name="minutes" class="es-field">${[5,8,15,20].map(n=>`<option ${n===(p?.minutes||8)?'selected':''}>${n}</option>`).join('')}</select><small>单位：分钟。可用多出来的时间复述。</small></label></div>
+ <fieldset><legend>${modifying?'调整这一轮的学习日期':'从今天起，哪几天有空？'}</legend><div class="es-week es-picks">${Array.from({length:7},(_,i)=>{const d=sh(base,i);return `<label class="es-day"><input type="checkbox" name="day" value="${i}" ${selected.includes(i)?'checked':''}><span>周${dow(d)}</span><b>${d.slice(8)}</b></label>`;}).join('')}</div></fieldset>
+ ${modifying?'<p class="es-muted">已完成的课程与记录会保留，只重排尚未完成的课程。</p>':isCurrent?'<p class="es-muted">新计划会替换当前排程，已完成的学习记录和复习项保留。</p>':''}<p role="alert" class="es-error"></p><div class="es-actions"><button class="btn btn-primary es-button" type="submit">${modifying?'保存计划':'生成七天计划'}</button>${p?btn('取消','es-plan-cancel'):''}</div></form>`;
  return header('七天安排','英语学习计划','先选目标和时间，再按安排练习。')+((!p||editing)?form:'')+
- (p?`<section class="es-paper"><div class="es-row"><div><span class="es-kicker">${shortDate(p.start)} 至 ${shortDate(p.end)}</span><h2>${goalNames[p.goal]} · ${p.minutes} 分钟 / 次</h2></div>${!editing?btn('新建一轮','es-plan-edit'):''}</div>${week(p)}<div class="es-lessons">${[...all].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>{const done=!!byTask(t.id),late=t.date<heDay();return `<article class="es-line"><div><small>周${dow(t.date)} ${shortDate(t.date)} · ${done?'已完成':late?'待补做':items[t.lesson][1]}</small><b>${titleOf(t)}</b></div>${done?'':late?btn('移到今天','es-move',t.id):t.date===heDay()?taskStart(t):''}</article>`;}).join('')}</div></section>`:'');
+ (!p&&deleted?`<section class="es-paper es-line"><b>已删除的学习计划</b>${btn('恢复计划','es-plan-restore')}</section>`:'')+
+ (p?`<section class="es-paper"><div class="es-row"><div><span class="es-kicker">${shortDate(p.start)} 至 ${shortDate(p.end)}</span><h2>${goalNames[p.goal]} · ${p.minutes} 分钟 / 次</h2></div>${!editing?`<div class="es-actions">${btn('编辑计划','es-plan-modify')}${btn('删除计划','es-plan-delete')}${btn('新建一轮','es-plan-edit')}</div>`:''}</div>${week(p)}<div class="es-lessons">${[...all].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>{const done=!!byTask(t.id),late=t.date<heDay();return `<article class="es-line"><div><small>周${dow(t.date)} ${shortDate(t.date)} · ${done?'已完成':late?'待补做':items[t.lesson][1]}</small><b>${titleOf(t)}</b></div>${done?'':late?btn('移到今天','es-move',t.id):t.date===heDay()?taskStart(t):''}</article>`;}).join('')}</div></section>`:'');
 }
 function library(){
  const p=plan(),cur=paths[p?.goal||'daily'];
@@ -116,14 +118,24 @@ openPage=function(m,s){
  return beforeOpen(m,s);
 };
 window.addEventListener('hashchange',()=>{if(!location.hash&&current.module==='english')openPage('home');});
-function savePlan(p){
- const old=state.englishStudio;state.englishStudio={...old,plan:p};if(saveState())return true;state.englishStudio=old;return false;
+function savePlan(p,recycled=state.englishStudio?.deletedPlan){
+ const old=state.englishStudio;state.englishStudio={...old,plan:p,deletedPlan:recycled??null};if(saveState())return true;state.englishStudio=old;return false;
 }
 const beforeAction=actionHandler;
 actionHandler=function(a,el){
  if(!a.startsWith('es-'))return beforeAction(a,el);
  const key=el.dataset.value;
- if(a==='es-plan-edit'||a==='es-plan-cancel'){editing=a==='es-plan-edit';return renderApp();}
+ if(['es-plan-edit','es-plan-modify','es-plan-cancel'].includes(a)){
+  if(current.module!=='english'||current.sub!=='plan')return;
+  editing=a==='es-plan-edit'?'new':a==='es-plan-modify'?'modify':false;return renderApp();
+ }
+ if(a==='es-plan-delete'||a==='es-plan-restore'){
+  if(current.module!=='english'||current.sub!=='plan')return;
+  const p=plan(),old=state.englishStudio?.deletedPlan, removing=a==='es-plan-delete';
+  if(removing?!p:p||!old)return;
+  if(!savePlan(removing?null:old,removing?p:null)){showToast('没有修改计划，请检查本地存储');return;}
+  editing=false;renderApp();showToast(removing?'学习计划已删除，学习记录保留。可在本页恢复':'学习计划已恢复');return;
+ }
  if(a==='es-move'){
   const p=plan();if(!p||byTask(key)||!tasks().some(t=>t.id===key&&t.date<heDay()))return;
   if(!savePlan({...p,end:p.end<heDay()?heDay():p.end,tasks:p.tasks.map(t=>t.id===key?{...t,date:heDay()}:t)}))return showToast('移动失败，没有修改计划');
@@ -150,8 +162,14 @@ document.addEventListener('submit',e=>{
   const goal=data.get('goal'),minutes=Number(data.get('minutes')),offsets=[...new Set(data.getAll('day').map(Number))].filter(n=>Number.isInteger(n)&&n>=0&&n<7).sort((a,b)=>a-b);
   if(!offsets.length)return heError(f,'至少选一天，再生成计划。');
   if(!Object.hasOwn(paths,goal)||![5,8,15,20].includes(minutes))return heError(f,'请选择目标和时长。');
-  const start=heDay(),end=sh(start,6);
-  if(!savePlan({start,end,goal,minutes,offsets,tasks:offsets.map((n,i)=>({id:uid(),date:sh(start,n),lesson:paths[goal][i]}))}))return heError(f,'计划没有保存，请检查浏览器存储。');
+  const existing=editing==='modify'?plan():null,start=existing?.start||heDay();
+  const end=existing?.end||sh(start,6), completed=existing?tasks().filter(t=>byTask(t.id)):[];
+  const revised=offsets.flatMap((day,i)=>{
+   const date=sh(start,day),lesson=paths[goal][i];if(completed.some(t=>t.date===date))return [];
+   const same=existing?.tasks.find(t=>t.date===date&&t.lesson===lesson);
+   return [same||{id:uid(),date,lesson}];
+  });
+  if(!savePlan({start,end,goal,minutes,offsets,tasks:[...completed,...revised]}))return heError(f,'计划没有保存，请检查浏览器存储。');
   editing=false;renderApp();return showToast('七天计划已生成');
  }
  if(!d)return;

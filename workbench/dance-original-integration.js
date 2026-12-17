@@ -1,5 +1,6 @@
 'use strict';
-let labGenre='hiphop',labOpen=null,labFilter='全部',labTerm='',labLimit=12;
+let labGenre='hiphop',labOpen=null,labFilter='全部',labTerm='',labLimit=12,labHistoryLimit=7;
+const labExpandedHistory=new Set();
 function labMoves(k){return danceCurriculum[k].phases.flatMap(p=>p[2]);}
 function labData(){return state.danceFundamentals??={days:{}};}
 function labDay(){return isoDate(new Date());}
@@ -140,6 +141,7 @@ function labMoveRows(moves){return moves.map(([id,cn,en,how,unit])=>`<details cl
    <button type="button" class="btn btn-primary btn-small" data-action="lab-rep" data-id="${id}" data-value="1" aria-label="${cn} 加 1 次">+1 次</button>
    <button type="button" class="btn btn-soft btn-small" data-action="lab-rep" data-id="${id}" data-value="5" aria-label="${cn} 加 5 次">+5 次</button>
    <span class="lab-lifetime">累计 <b data-lab-total>${labTotal(labGenre,id)}</b> 次</span></div>
+   ${labReps(labGenre,id)?`<div class="lab-full lab-record-tools"><button type="button" class="text-link" data-action="lab-rep-edit" data-date="${labDay()}" data-genre="${labGenre}" data-id="${id}">编辑今日次数</button><button type="button" class="text-link" data-action="lab-rep-delete" data-date="${labDay()}" data-genre="${labGenre}" data-id="${id}">删除今日次数</button></div>`:''}
    <div class="lab-full"><button class="text-link" data-action="lab-practice" data-id="${id}">记到练习记录</button><button class="text-link" data-action="lab-add-skill" data-id="${id}">加到我的动作档案</button></div>
    </div></details>`).join('');}
 function labLibraryResults(){
@@ -158,9 +160,47 @@ function repSectionLab(){
   </div><div id="lab-library-results">${labLibraryResults()}</div>
   <details class="lab-sources"><summary>教学视频参考</summary><ul>${d.sources.map(([source,title,url])=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(title)} · ${esc(source)}</a></li>`).join('')}</ul><p>这是按资料整理的练习顺序，不是舞校统一考级标准。</p></details></section>`;
 }
+function labDayReps(day,g,id){
+ const n=Number(labData().days?.[day]?.[g]?.[id]);return Number.isInteger(n)&&n>0?n:0;
+}
+function labSetReps(day,g,id,n){
+ const root=labData(),prev=root.days;
+ const days={...(prev||{})},work={...(days[day]||{})},items={...(work[g]||{})};
+ if(n)items[id]=n;else delete items[id];
+ if(Object.keys(items).length)work[g]=items;else delete work[g];
+ if(Object.keys(work).length)days[day]=work;else delete days[day];
+ root.days=days;
+ if(saveState())return true;
+ root.days=prev;return false;
+}
 function labHistory(){
- const dates=Object.keys(labData().days??{}).sort().reverse().map(date=>[date,labDayTotal(date)]).filter(([_,x])=>x.hiphop+x.jazz>0).slice(0,7);
- return dates.length?`<section class="panel" style="margin-top:12px">${sectionHead('基本功次数','和练习时长分开统计。')}<div class="record-list">${dates.map(([date,x])=>`<div class="lab-history"><b>${esc(date===labDay()?'今天':fmtDate(date))}</b><span>Hip-hop ${x.hiphop} 次 · Jazz ${x.jazz} 次</span></div>`).join('')}</div></section>`:'';
+ const dates=Object.keys(labData().days??{}).sort().reverse().map(date=>[date,labDayTotal(date)]).filter(([_,x])=>x.hiphop+x.jazz>0);
+ if(!dates.length)return '';
+ return `<section class="panel" style="margin-top:12px">${sectionHead('基本功次数','和练习时长分开统计。')}<div class="record-list">${dates.slice(0,labHistoryLimit).map(([date,x])=>`<details class="lab-history-entry" data-lab-history="${esc(date)}" ${labExpandedHistory.has(date)?'open':''}><summary class="lab-history"><b>${esc(date===labDay()?'今天':fmtDate(date))}</b><span>Hip-hop ${x.hiphop} 次 · Jazz ${x.jazz} 次</span></summary>${Object.keys(danceCurriculum).flatMap(g=>labMoves(g).filter(m=>labDayReps(date,g,m[0])).map(([id,cn])=>`<div class="lab-history-line"><span><b>${esc(cn)}</b><small>${g==='hiphop'?'Hip-hop':'Jazz'} · ${labDayReps(date,g,id)} 次</small></span><button type="button" class="text-link" data-action="lab-rep-edit" data-date="${esc(date)}" data-genre="${g}" data-id="${id}">编辑</button><button type="button" class="text-link" data-action="lab-rep-delete" data-date="${esc(date)}" data-genre="${g}" data-id="${id}">删除</button></div>`)).join('')}</details>`).join('')}</div>${dates.length>labHistoryLimit?`<button type="button" class="text-link" data-action="lab-history-more">查看更早的次数</button>`:''}</section>`;
+}
+document.addEventListener('toggle',e=>{
+ const d=e.target.dataset?.labHistory;if(!d||!e.target.isConnected)return;
+ if(e.target.open)labExpandedHistory.add(d);else labExpandedHistory.delete(d);
+},true);
+const labRepDialog=document.createElement('dialog');
+labRepDialog.className='dpc-dialog lab-rep-dialog';
+labRepDialog.setAttribute('aria-labelledby','lab-rep-heading');
+document.body.append(labRepDialog);
+function labEditReps(day,g,id,remove){
+ if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day||'')||!Object.hasOwn(danceCurriculum,g))return;
+ const move=labMoves(g).find(m=>m[0]===id),count=labDayReps(day,g,id);
+ if(!move||!count||labRepDialog.open)return;
+ labRepDialog.innerHTML=`<div class="dpc-head"><h2 id="lab-rep-heading">${remove?'删除练习次数？':'编辑练习次数'}</h2><button type="button" class="dpc-quiet" data-lab-rep-cancel>取消</button></div><form class="lab-rep-form"><p>${esc(move[1])} · ${esc(day)}${remove?' · '+count+' 次':''}</p>${remove?'<p>只移除这一天的次数，不会删除动作或练习时长。</p>':`<label class="special-field12">次数<input type="number" class="field" min="1" max="9999" step="1" name="count" inputmode="numeric" required value="${count}"></label>`}<p role="alert"></p><button type="submit" class="btn btn-primary">${remove?'确认删除':'保存'}</button></form>`;
+ const form=labRepDialog.querySelector('form');
+ labRepDialog.querySelector('[data-lab-rep-cancel]').onclick=()=>labRepDialog.close();
+ form.onsubmit=e=>{
+  e.preventDefault();const n=remove?0:Number(form.elements.count.value);
+  if(!remove&&(!Number.isInteger(n)||n<1||n>9999))return;
+  if(!labSetReps(day,g,id,n)){form.querySelector('[role=alert]').textContent='没能保存，原记录未修改。';return;}
+  labRepDialog.close();
+  renderApp();showToast(remove?'这一天的次数已删除':'练习次数已更正');
+ };
+ labRepDialog.showModal();
 }
 const originalDanceSectionLab=renderDanceSection;
 renderDanceSection=function(){
@@ -185,6 +225,11 @@ actionHandler=function(action,el){
   labLimit=12;labOpen=null;
   renderApp();document.querySelector(`[data-action="${action}"][aria-pressed="true"]`)?.focus({preventScroll:true});return;
  }
+ if(action==='lab-rep-edit'||action==='lab-rep-delete'){
+  if(current.module==='health'&&current.sub==='dance')labEditReps(el.dataset.date,el.dataset.genre,id,action==='lab-rep-delete');
+  return;
+ }
+ if(action==='lab-history-more'){labHistoryLimit+=7;renderApp();return;}
  if(action==='lab-more'){
   const old=labLimit;labLimit+=12;
   const list=document.querySelector('#lab-library-results');list.innerHTML=labLibraryResults();
@@ -196,11 +241,16 @@ actionHandler=function(action,el){
   if(action==='lab-practice'){startSpecial12('dancePractice',{title:move[1]+' · '+move[2],style});return;}
   if(action==='lab-add-skill'){const title=move[1]+' · '+move[2];const existing=recordsFor('health','dance').find(r=>r.kind==='skill'&&r.title===title&&r.style===style);startSpecial12('danceSkill',existing||{title,style,category:'基本功'});return;}
   if(!['-1','1','5'].includes(val))return;
-  const d=labData(),day=labDay();d.days??={};d.days[day]??={};d.days[day][labGenre]??={};
+  const day=labDay();
   const old=labReps(labGenre,id),n=Math.max(0,Math.min(9999,old+Number(val)));
   if(n===old)return;
-  d.days[day][labGenre][id]=n;
-  if(!saveState()){d.days[day][labGenre][id]=old;showToast('次数没能写入本机，原记录未修改');return;}
+  if(!labSetReps(day,labGenre,id,n)){showToast('次数没能写入本机，原记录未修改');return;}
+  if(!old||!n){
+   renderApp();
+   const row=document.querySelector(`.lab-move[data-lab-id="${id}"]`);
+   row?.querySelector(`button[data-action="lab-rep"][data-value="${n?val:'1'}"]`)?.focus({preventScroll:true});
+   return;
+  }
   const row=el.closest('.lab-move');
   row.querySelector('[data-lab-count]').textContent=String(n);
   row.querySelector('[data-lab-total]').textContent=String(labTotal(labGenre,id));

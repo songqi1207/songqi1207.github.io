@@ -31,3 +31,5 @@
  html.mochi-editing .life25-dialog[open]{bottom:var(--mochi-keyboard-inset,0px);max-height:min(88dvh,calc(100dvh - var(--mochi-keyboard-inset,0px) - 12px))}
  .life25-form .field{scroll-margin-block:12px}
 }
+
+.life25-manage-row,.life25-manage-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.life25-manage-row{justify-content:flex-end;padding:5px 0}.life25-manage-row>span{margin-right:auto;font-size:12px;overflow-wrap:anywhere}.life25-manage-row button,.life25-manage-actions button{min-height:36px;padding:3px 7px}.life25-manage-actions{justify-content:flex-end}.life25-dialog .life25-form>p:not(.he-error){color:var(--muted);margin:0;font-size:13px}

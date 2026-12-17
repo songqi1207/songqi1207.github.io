@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#fbf8f4">
-<title>麻薯工作台 · V0.12</title>
+<title>麻薯清单 · 5.2</title>
 <style>
 :root{
  --bg:#f8f5f1;--paper:#fffdfa;--paper2:#fffaf7;--ink:#51484d;--muted:#958990;
@@ -412,16 +412,16 @@ html.mochi-native{--mochi-safe-top:0px;--mochi-safe-bottom:0px}
 }
 
 </style>
-<link rel="stylesheet" href="dance-original.css">
+<link rel="stylesheet" href="dance-original.css?v=53">
 <link rel="stylesheet" href="family-english.css">
 <link rel="stylesheet" href="english-studio.css">
 <link rel="stylesheet" href="ielts.css?v=32">
 <link rel="stylesheet" href="capture.css">
-<link rel="stylesheet" href="workflows.css">
+<link rel="stylesheet" href="workflows.css?v=53">
 <link rel="stylesheet" href="agenda-glass.css">
 <link rel="stylesheet" href="mobile-input.css?v=42">
 <link rel="stylesheet" href="dance-trial.css?v=24">
-<link rel="stylesheet" href="shared-module-polish.css?v=50">
+<link rel="stylesheet" href="shared-module-polish.css?v=52">
 <link rel="stylesheet" href="dance-theme.css?v=24">
 <link rel="stylesheet" href="health-tabs.css?v=4">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -606,7 +606,7 @@ function sectionHead(title,sub="",action=""){return `<div class="section-head"><
 function emptyState(title,desc,action=""){return `<div class="empty-state"><div class="empty-art">${bunnySvg()}</div><strong>${esc(title)}</strong><p>${esc(desc)}</p>${action}</div>`}
 function moduleTile(m){return `<button class="module-card" data-action="open-module" data-module="${m.id}"><span class="module-icon" style="background:${bgColor(m.color)}">${m.icon}</span><span style="min-width:0"><strong>${esc(m.name)}</strong><small>${esc(m.desc)}</small></span><span class="chev">›</span></button>`}
 function shortcut(title,sub,icon,color,action,extra=""){return `<button class="shortcut" data-action="${action}" ${extra}><span class="shortcut-ico" style="background:${bgColor(color)}">${icon}</span><span style="min-width:0"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span></button>`}
-function taskRow(r){return `<div class="task-row"><input class="check" type="checkbox" ${r.done?"checked":""} data-action="toggle-done" data-id="${r.id}" aria-label="完成任务"><span class="task-text ${r.done?"done":""}">${esc(r.title)}</span><button class="text-link" data-action="edit-record" data-id="${r.id}">编辑</button></div>`}
+function taskRow(r){return `<div class="task-row"><input class="check" type="checkbox" ${r.done?"checked":""} data-action="toggle-done" data-id="${r.id}" aria-label="完成任务"><span class="task-text ${r.done?"done":""}">${esc(r.title)}</span><button class="text-link" data-action="edit-record" data-id="${esc(r.id)}">编辑</button><button class="text-link" data-action="delete-record" data-id="${esc(r.id)}" aria-label="删除：${esc(r.title)}">删除</button></div>`}
 function recordCard(r,opts={}){
  const m=getModule(r.module),sub=getSub(r.module,r.sub);
  const badge=r.status||r.category||"记录";
@@ -787,7 +787,7 @@ function renderFinance(){
  return `${pageHeader("购物与财务","把预算、购物清单和日常支出放在一起。","◇",false,`<button class="btn btn-primary" data-action="quick-expense">＋ 记一笔</button>`)}
  <section class="panel soft-apricot">${sectionHead("本月预算","关注花费节奏，不需要过度记账。")}${(state.budgets||[]).map(b=>`<div class="budget-row"><div class="budget-meta"><strong>${esc(b.name)}</strong><span>¥${b.spent} / ¥${b.limit}</span></div><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,b.spent/b.limit*100)}%"></div></div></div>`).join("")}<button class="text-link" data-action="open-sub" data-module="finance" data-sub="budget">管理预算 →</button></section>
  <div class="grid two" style="margin-top:14px"><section class="panel">${sectionHead("购物清单","买完就勾选，不必填写完整商品资料。")}<div class="task-list">${shopping.map(taskRow).join("")||emptyState("清单还是空的","想到要买的东西就先记下来。",`<button class="btn btn-soft btn-small" data-action="quick-shopping">添加商品</button>`)}</div><button class="btn btn-soft btn-small" style="margin-top:9px" data-action="quick-shopping">＋ 添加商品</button></section>
- <section class="panel soft-pink">${sectionHead("本月消费","来自已记录的支出。")}<div class="metric"><strong>¥${allRecords().filter(r=>r.module==="finance"&&r.kind==="expense"&&r.date.slice(0,7)===TODAY.slice(0,7)).reduce((a,r)=>a+(Number(r.amount)||0),0).toFixed(2)}</strong></div><p class="inline-note">你可以只记录金额和用途，商家、类别等信息可以稍后补充。</p><button class="btn btn-soft btn-small" data-action="open-sub" data-module="finance" data-sub="ledger">查看账单</button></section></div>
+ <section class="panel soft-pink">${sectionHead("本月消费","来自已记录的支出。")}<div class="metric"><strong>¥${allRecords().filter(r=>!r.deleted&&r.module==="finance"&&r.kind==="expense"&&String(r.date||"").slice(0,7)===TODAY.slice(0,7)).reduce((a,r)=>a+(Number(r.amount)||0),0).toFixed(2)}</strong></div><p class="inline-note">你可以只记录金额和用途，商家、类别等信息可以稍后补充。</p><button class="btn btn-soft btn-small" data-action="open-sub" data-module="finance" data-sub="ledger">查看账单</button></section></div>
  <section class="panel" style="margin-top:14px">${sectionHead("财务空间","预算、订单、心愿清单和复盘。")}<div class="module-overview">${getModule("finance").subs.map(s=>`<button class="module-card" data-action="open-sub" data-module="finance" data-sub="${s[0]}"><span class="module-icon" style="background:#f7eee3">${s[2]}</span><span><strong>${s[1]}</strong><small>打开${s[1]}</small></span><span class="chev">›</span></button>`).join("")}</div></section>`;
 }
 function renderBudget(){
@@ -856,7 +856,7 @@ function renderSearchResults(){
  const box=document.getElementById("searchOverlay");if(!box)return;
  if(!searchQuery.trim()){box.classList.add("hidden");box.innerHTML="";return}
  const q=searchQuery.toLowerCase();
- const rs=allRecords().filter(r=>(r.title+" "+r.category+" "+(r.notes||"")+" "+(r.company||"")).toLowerCase().includes(q)).slice(0,8);
+ const rs=allRecords().filter(r=>!r.deleted&&(r.title+" "+r.category+" "+(r.notes||"")+" "+(r.company||"")).toLowerCase().includes(q)).slice(0,8);
  box.classList.remove("hidden");
  box.innerHTML=`<div class="section-head"><strong class="section-title">搜索结果</strong><button class="text-link" data-action="clear-search">关闭</button></div>${rs.length?`<div class="record-list">${rs.map(r=>`<div class="record-card"><div class="record-mark">${getModule(r.module).icon}</div><div class="record-content"><strong>${esc(r.title)}</strong><p>${esc(getModule(r.module).name)} · ${fmtDate(r.date)}</p><button class="text-link" data-action="edit-record" data-id="${r.id}">打开记录 →</button></div></div>`).join("")}</div>`:`<div class="inline-note">没有找到匹配记录。</div>`}`;
 }
@@ -929,7 +929,7 @@ async function saveDrawer(form){
   if(old?.kind==="expense"&&old.budgetName){const prior=(state.budgets||[]).find(b=>b.name===old.budgetName);if(prior)prior.spent=Math.max(0,prior.spent-(Number(old.amount)||0));}
   if(rec.kind==="expense"&&Number(rec.amount)>0){const budgets=state.budgets||[];const matched=budgets.find(b=>rec.category.includes(b.name)||b.name.includes(rec.category))||budgets[0];if(matched){rec.budgetName=matched.name;matched.spent=(Number(matched.spent)||0)+Number(rec.amount);}}
   if(old)state.records=state.records.map(r=>r.id===id?rec:r);else state.records.unshift(rec);
-  if(rec.kind==="measurement"&&rec.weight>0){state.weights=state.weights||[];state.weights.push({date:rec.date,value:rec.weight});state.weights.sort((a,b)=>a.date.localeCompare(b.date));}
+  if(rec.kind==="measurement"&&rec.weight>0||old?.kind==="measurement"){const points=state.weights||[],index=old?weightPointIndex(points,old):-1;const kept=points.filter((_,i)=>i!==index);if(rec.kind==="measurement"&&rec.weight>0)kept.push({date:rec.date,value:rec.weight});state.weights=kept.sort((a,b)=>String(a.date).localeCompare(String(b.date)));}
   if(rec.kind==="word"&&!old)state.words.unshift({word:title,meaning:rec.notes||"待补充释义",example:"",known:false});
   const persisted=saveState();
   closeDrawer();
@@ -952,13 +952,33 @@ function toggleCheckin(sub,title,minutes){
  if(r){r.done=!r.done;r.status=r.done?"已打卡":"待打卡"}else{state.records.unshift({id:uid(),module:"health",sub,title,category:"运动打卡",date:TODAY,status:"已打卡",done:true,minutes,kind:"checkin"})}
  state.petXp=Math.max(0,(state.petXp||0)+(r?(r.done?5:-5):5));state.petMood="开心";saveState();renderApp();showToast(r?.done===false?"已取消打卡":"打卡成功！");
 }
+function weightPointIndex(rows,r){
+ return r.module==="health"&&r.kind==="measurement"&&Number(r.weight)>0 ? rows.findIndex(w=>w.date===r.date&&Number(w.value)===Number(r.weight)) : -1;
+}
 function deleteRecord(id){
- const r=state.records.find(x=>x.id===id);if(!r)return;if(r.deleted)return;if(r.kind==="expense"&&r.budgetName){const b=state.budgets.find(x=>x.name===r.budgetName);if(b)b.spent=Math.max(0,b.spent-(Number(r.amount)||0))}r.deleted=true;r.archived=true;saveState();renderApp();showToast("记录已移入回收站，可随时恢复")
+ const r=state.records.find(x=>x.id===id);if(!r||r.deleted)return false;
+ const before={records:state.records,budgets:state.budgets,weights:state.weights};
+ const rows=state.weights||[],index=weightPointIndex(rows,r);
+ const next={...r,deleted:true,archived:true};
+ if(index!==-1){next.deletedWeightPoint={...rows[index]};state.weights=rows.filter((_,j)=>j!==index);}
+ if(r.kind==="expense"&&r.budgetName)state.budgets=(state.budgets||[]).map(b=>b.name===r.budgetName?{...b,spent:Math.max(0,(Number(b.spent)||0)-(Number(r.amount)||0))}:b);
+ state.records=state.records.map(x=>x.id===id?next:x);
+ if(!saveState()){Object.assign(state,before);showToast("没能删除，原记录已保留");return false;}
+ if(drawerOpen&&drawerEditing===id)closeDrawer();
+ renderApp();showToast("记录已移入回收站，可随时恢复");return true;
 }
-function permanentDeleteRecord(id){const idx=state.records.findIndex(r=>r.id===id);if(idx<0)return;state.records.splice(idx,1);saveState();renderApp();showToast("记录已永久删除")
-}
+function permanentDeleteRecord(id){const idx=state.records.findIndex(r=>r.id===id&&r.deleted);if(idx<0)return;const previous=state.records;state.records=previous.filter((_,i)=>i!==idx);if(!saveState()){state.records=previous;return showToast("未能永久删除");}renderApp();showToast("记录已永久删除")}
 function archiveRecord(id){const r=allRecords().find(x=>x.id===id);if(!r)return;r.archived=true;saveState();renderApp();showToast("已移入历史归档")}
-function restoreRecord(id){const r=allRecords().find(x=>x.id===id);if(!r)return;if(r.deleted&&r.kind==="expense"&&r.budgetName){const b=state.budgets.find(x=>x.name===r.budgetName);if(b)b.spent=(Number(b.spent)||0)+(Number(r.amount)||0)}r.archived=false;r.deleted=false;saveState();renderApp();showToast("记录已恢复")}
+function restoreRecord(id){
+ const r=allRecords().find(x=>x.id===id);if(!r||!r.deleted&&!r.archived)return false;
+ const before={records:state.records,budgets:state.budgets,weights:state.weights};
+ if(r.deleted&&r.kind==="expense"&&r.budgetName)state.budgets=(state.budgets||[]).map(b=>b.name===r.budgetName?{...b,spent:(Number(b.spent)||0)+(Number(r.amount)||0)}:b);
+ if(r.deleted&&r.deletedWeightPoint)state.weights=[...(state.weights||[]),r.deletedWeightPoint].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const next={...r,archived:false,deleted:false};delete next.deletedWeightPoint;
+ state.records=state.records.map(x=>x.id===id?next:x);
+ if(!saveState()){Object.assign(state,before);showToast("未能恢复，原记录仍保留");return false;}
+ renderApp();showToast("记录已恢复");return true;
+}
 function exportData(){
  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`mochi-workbench-${TODAY}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast("JSON 备份已生成");
 }
@@ -1352,7 +1372,7 @@ function saveSpecial12(form){const ed=specialEditor12;if(!ed)return;const d=spec
 if(ed.type==='body')r.title='体重 '+r.weight+' kg';if(ed.type==='water')r.title='饮水 '+r.volume+' mL';if(!text12(r.title,120))return showError12(form,'请填写名称或内容。');if(!r.date)r.date=day12();if(['dancePractice','danceCondition','body','meal','water','expense'].includes(ed.type)&&r.date>day12())return showError12(form,'实际记录日期不能晚于今天。');if(ed.type==='fitness'&&r.status==='已完成'&&r.date>day12())return showError12(form,'已完成训练不能记录在未来。');if(ed.type==='danceCondition'&&!r.minutes&&!r.sets&&!r.reps)return showError12(form,'请填写时长、组数或次数中的至少一项。');if(ed.type==='fitness'&&!r.minutes&&!r.sets&&!r.reps)return showError12(form,'请填写训练时长、组数或次数。');if(ed.type==='danceChoreo'){r.status=r.progress===100?'已GET':r.progress>0?'学习中':'想学';r.done=r.progress===100;r.category='学舞清单'}else if(ed.type==='danceSkill'){r.status=r.mastery;r.done=r.mastery==='稳定'}else if(ed.type==='fitness'){r.done=r.status==='已完成'}else if(!['job','interview','word'].includes(ed.type)){r.done=true;r.status='已记录'}else if(ed.type==='word'){r.status='学习中';r.category='词汇';r.notes=r.notes||r.meaning||''}
 r.category=r.category||r.style||getSub(r.module,r.sub)?.[1]||'记录';
 if(ed.type==='expense'){if(old?.budgetName){const b=state.budgets.find(b=>b.name===old.budgetName);if(b)b.spent=Math.max(0,(Number(b.spent)||0)-(Number(old.amount)||0))}const b=(state.budgets||[]).find(b=>b.name===r.category);delete r.budgetName;if(b){r.budgetName=b.name;b.spent=(Number(b.spent)||0)+r.amount}}
-if(ed.type==='body'){state.weights=state.weights||[];if(old?.date&&old.weight!=null)state.weights=state.weights.filter(w=>!(w.date===old.date&&Number(w.value)===Number(old.weight)));state.weights.push({date:r.date,value:r.weight});state.weights.sort((a,b)=>a.date.localeCompare(b.date))}
+if(ed.type==='body'){const points=state.weights||[],index=old?weightPointIndex(points,old):-1;const kept=points.filter((_,i)=>i!==index);if(Number(r.weight)>0)kept.push({date:r.date,value:r.weight});state.weights=kept.sort((a,b)=>String(a.date).localeCompare(String(b.date)));}
 if(ed.type==='word'){state.words=state.words||[];const w=state.words.find(w=>w.word===(old?.title||r.title));if(w){w.word=r.title;w.meaning=r.meaning||'';w.example=r.example||''}else state.words.unshift({word:r.title,meaning:r.meaning||'',example:r.example||'',known:false})}
 if(old)state.records=allRecords().map(x=>x.id===r.id?r:x);else{r.createdAt=new Date().toISOString();state.records.unshift(r)}const ok=saveState();specialEditor12=null;renderApp();showToast(ok?'记录已保存':'仅暂存在内存，请导出备份')}
 const beforeDanceSection12=renderDanceSection;
@@ -1393,21 +1413,21 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!['suppPlanForm
 
 </script>
 <script src="dance-curriculum.js?v=45"></script>
-<script src="dance-original-integration.js?v=45"></script>
-<script src="family-english.js"></script>
-<script src="english-studio.js"></script>
+<script src="dance-original-integration.js?v=53"></script>
+<script src="family-english.js?v=53"></script>
+<script src="english-studio.js?v=53"></script>
 <script src="ielts-daily.js?v=22"></script>
-<script src="ielts.js?v=49"></script>
-<script src="capture.js?v=25"></script>
-<script src="workflows.js?v=50"></script>
+<script src="ielts.js?v=53"></script>
+<script src="capture.js?v=53"></script>
+<script src="workflows.js?v=53"></script>
 <script src="mobile-input.js?v=42"></script>
 <script src="dance-trial.js?v=38"></script>
 <script src="shared-module-polish.js?v=29"></script>
 <script src="dance-theme.js?v=25"></script>
-<link rel="stylesheet" href="life-routines.css?v=25">
-<script src="life-routines.js?v=25"></script>
+<link rel="stylesheet" href="life-routines.css?v=53">
+<script src="life-routines.js?v=53"></script>
 <script src="health-tabs.js?v=48"></script>
-<script src="module-growth.js?v=49"></script>
+<script src="module-growth.js?v=53"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), {once: true});

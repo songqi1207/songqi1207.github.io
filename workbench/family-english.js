@@ -31,6 +31,13 @@ const heFamilyCat=r=>Object.hasOwn(familyTypes,r.familyType)?r.familyType:Object
 function heBtn(text,action,val='',cls='btn btn-soft btn-small',extra=''){return `<button type="button" class="${cls}" data-action="${action}" data-value="${esc(val)}" ${extra}>${text}</button>`;}
 function heLink(text,sub,cls='btn btn-soft btn-small'){return `<button type="button" class="${cls}" data-action="open-sub" data-module="english" data-sub="${sub}">${text}</button>`;}
 function heCommit(r,old){const before=state.records;state.records=old?allRecords().map(x=>x.id===old.id?r:x):[r,...allRecords()];if(saveState())return true;state.records=before;return false;}
+function heDeleteBtn(r,act='he-delete',label='删除'){
+ return heBtn(label,act,r.id,'btn btn-soft btn-small',`aria-label="${esc(label+'：'+r.title)}"`);
+}
+function heTrashRecord(r){
+ if(!r||r.deleted||r.archived)return false;
+ return heCommit({...r,deleted:true,archived:true,deletedAt:new Date().toISOString()},r);
+}
 function heError(f,msg){const e=f.querySelector('[role=alert]');if(e)e.textContent=msg;}
 function heInput([k,label,t,lo,hi],r={}){const val=r[k]??(k==='date'?heDay():'');const attrs=k==='title'?' required maxlength="120"':t==='number'?` min="${lo??0}" max="${hi??1440}" step="1" inputmode="numeric"`:' maxlength="1000"';return `<label class="he-field ${t==='textarea'?'he-wide':''}"><span>${label}</span>${Array.isArray(t)?`<select class="field" name="${k}"><option value="">请选择</option>${t.map(s=>`<option ${s===val?'selected':''}>${esc(s)}</option>`).join('')}</select>`:t==='textarea'?`<textarea class="field" name="${k}" rows="3" maxlength="5000">${esc(val)}</textarea>`:`<input class="field" type="${t}" name="${k}" value="${esc(val)}"${attrs}>`}</label>`;}
 function heOld(m,s){return heEdit?.m===m&&heEdit.s===s?heEdit.id?allRecords().find(r=>r.id===heEdit.id)??{}:{}:null;}
@@ -44,7 +51,7 @@ function familyPage(){
  <section class="panel he-panel"><div class="he-filters" role="group" aria-label="家庭事务分类">${['全部',...Object.keys(familyTypes)].map(g=>heBtn(esc((familyTypes[g]?.[0]??'')+' '+g).trim(),'he-family-filter',g,'he-chip',`aria-pressed="${g===heFamilyType}"`)).join('')}</div></section>
  <section class="panel he-panel"><div class="he-row"><h2>${heFamilyType==='全部'?'事务清单':esc(heFamilyType)}</h2><div class="he-filters" role="group" aria-label="完成状态">${['待处理','已完成','全部'].map(n=>heBtn(n,'he-family-scope',n,'he-chip',`aria-pressed="${n===heFamilyScope}"`)).join('')}</div></div>
  ${r?familyForm(r):'<div class="capture-family-action">'+heBtn(heFamilyAddText[heFamilyType],'he-add','','btn btn-primary')+'</div>'}
- ${filtered.length?filtered.map(r=>`<article class="he-record"><div class="he-row"><div><h3>${esc(r.title)}</h3><p>${esc(heFamilyCat(r))}${r.dueDate?' · '+esc(r.dueDate)+(r.dueDate<heDay()&&!r.done?' · 已逾期':''):''}${r.familyDetail?' · '+(heFamilyCat(r)==='缴费续期'?'¥':'')+esc(r.familyDetail):''}</p></div><div class="he-actions">${heBtn(r.done?'撤销':'完成','he-family-done',r.id)}${heBtn('编辑','he-edit',r.id)}</div></div>${r.notes?`<p class="he-note">${esc(r.notes)}</p>`:''}</article>`).join(''):'<p class="he-empty">这个分类暂时没有符合条件的事务。</p>'}</section>`;
+ ${filtered.length?filtered.map(r=>`<article class="he-record"><div class="he-row"><div><h3>${esc(r.title)}</h3><p>${esc(heFamilyCat(r))}${r.dueDate?' · '+esc(r.dueDate)+(r.dueDate<heDay()&&!r.done?' · 已逾期':''):''}${r.familyDetail?' · '+(heFamilyCat(r)==='缴费续期'?'¥':'')+esc(r.familyDetail):''}</p></div><div class="he-actions">${heBtn(r.done?'撤销':'完成','he-family-done',r.id)}${heBtn('编辑','he-edit',r.id)}${heDeleteBtn(r)}</div></div>${r.notes?`<p class="he-note">${esc(r.notes)}</p>`:''}</article>`).join(''):'<p class="he-empty">这个分类暂时没有符合条件的事务。</p>'}</section>`;
 }
 function familyForm(r){
  const cat=r.id?heFamilyCat(r):heFamilyType==='全部'?'家庭待办':heFamilyType,[,aux,place,date]=familyTypes[cat], choose=!!r.id||heFamilyType==='全部';
@@ -76,7 +83,7 @@ function englishStudy(){
 }
 function heEnCard(r,overview=false){
  const d=enDefs[r.sub];return `<details class="he-record he-en-record"><summary><div><h3>${esc(r.title)}</h3><p>${esc([overview?(d?.title??getSub('english',r.sub)?.[1]):r.method,r.date,r.minutes?r.minutes+' 分钟':'',r.rounds?'听了 '+r.rounds+' 遍':'',r.reviewDate?'复习 '+r.reviewDate:''].filter(Boolean).join(' · '))}</p></div><span aria-hidden="true">＋</span></summary><div class="he-record-body">${d?.fields.filter(([k,,t])=>t==='textarea'&&r[k]).map(([k,l])=>`<div><strong>${l}</strong><p class="he-note">${esc(r[k])}</p></div>`).join('')||(!d&&r.notes?`<p class="he-note">${esc(r.notes)}</p>`:'')}
- ${r.url&&/^https?:\/\//i.test(r.url)?`<a class="text-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">打开学习材料</a>`:''}<div class="he-actions">${overview&&d?heLink('打开此模块',r.sub):d?heBtn('编辑练习','he-edit',r.id):''}</div></div></details>`;
+ ${r.url&&/^https?:\/\//i.test(r.url)?`<a class="text-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">打开学习材料</a>`:''}<div class="he-actions">${overview&&d?heLink('打开此模块',r.sub):d?(r.ieltsStudy?heBtn('编辑练习','yt-edit',r.id)+heDeleteBtn(r,'yt-delete'):heBtn('编辑练习','he-edit',r.id)+heDeleteBtn(r)):''}</div></div></details>`;
 }
 function englishPage(s){
  if(s==='study')return englishStudy();
@@ -102,18 +109,111 @@ function englishReviews(){
 function heOpenEditor(id=null){
  heEdit={m:current.module,s:current.sub,id};renderApp();const f=document.querySelector('#he-editor [name=title]');f?.focus();f?.closest('section')?.scrollIntoView({block:'nearest'});
 }
+// The word list and the study cards share one atomic edit/delete lifecycle.
+let heWordEdit=null;
+const heWordsArray=()=>Array.isArray(state.words)?state.words:[];
+const heWordName=s=>String(s||'').trim().toLocaleLowerCase();
+const heWordRecords=()=>allRecords().filter(r=>r.module==='english'&&r.kind==='word');
+const heWordRecord=w=>heWordRecords().find(r=>!r.deleted&&r.id===w?.recordId)||heWordRecords().find(r=>!r.deleted&&heWordName(r.title)===heWordName(w?.word));
+const heWordIndexFor=r=>{
+ const list=heWordsArray(),linked=list.findIndex(w=>w.recordId===r.id);
+ return linked>=0?linked:list.findIndex(w=>!w.recordId&&heWordName(w.word)===heWordName(r.title));
+};
+function heCommitWord(words,r,old){
+ const prior=state.words;
+ state.words=words;
+ if(heCommit(r,old))return true;
+ state.words=prior;return false;
+}
+function heWordRows(){
+ const rows=heWordsArray().map((w,i)=>({w,i,r:heWordRecord(w)}));
+ const names=new Set(rows.map(x=>heWordName(x.w.word)));
+ for(const r of heWordRecords())if(!r.deleted&&!r.archived&&!names.has(heWordName(r.title)))rows.push({i:-1,r,w:{word:r.title,meaning:r.meaning||r.notes,example:r.example}});
+ return rows;
+}
+function heWordManager(){
+ const rows=heWordRows(), editing=heWordEdit, w=editing?.w||{};
+ const edit=`<form id="he-word-form" class="he-form"><h3 class="he-wide">${editing?.existing?'编辑单词':'添加单词'}</h3>${heInput(['title','单词','text'],{title:w.word||''})}${heInput(['meaning','释义','text'],w)}${heInput(['example','例句','textarea'],w)}
+ <p class="he-error he-wide" role="alert"></p><div class="he-actions he-wide"><button class="btn btn-primary" type="submit">保存单词</button>${heBtn('取消','he-word-edit-cancel')}</div></form>`;
+ return `<section class="panel he-panel" id="he-word-manager"><div class="he-row"><h2>词汇本 · ${rows.length}</h2>${editing?'':heBtn('添加单词','he-word-create','','btn btn-primary btn-small')}</div>${editing?edit:''}
+ ${rows.length?rows.map(({w,i,r})=>{const key=i>=0?'card:'+i:'record:'+r.id;return `<article class="he-record"><div class="he-row"><div><h3>${esc(w.word)}</h3><p>${esc(w.meaning||'暂无释义')}</p></div><div class="he-actions">${heBtn('编辑','he-word-edit',key,'btn btn-soft btn-small',`aria-label="${esc('编辑：'+w.word)}"`)}${heBtn('删除','he-word-trash',key,'btn btn-soft btn-small',`aria-label="${esc('删除：'+w.word)}"`)}</div></div></article>`}).join(''):'<p class="he-empty">还没有单词。</p>'}</section>`;
+}
+function heWordEntry(v){
+ if(v.startsWith('record:'))return heWordRows().find(row=>row.i<0&&row.r?.id===v.slice(7));
+ if(/^card:\d+$/.test(v))return heWordRows().find(row=>row.i===Number(v.slice(5)));
+}
+function heOpenWordEditor(row=null){
+ if(current.module!=='english'||!['words','vocab'].includes(current.sub))openPage('english','vocab');
+ heWordEdit={i:row?.i??-1,id:row?.r?.id||'',w:row?.w||{},existing:!!row};
+ renderApp();
+ const f=document.getElementById('he-word-form');f?.scrollIntoView({block:'nearest'});f?.elements.title.focus({preventScroll:true});
+}
+function heWordTrash(row){
+ if(!row)return;
+ const old=row.r, w=row.w;
+ const tombstone={...old,id:old?.id||uid(),module:'english',sub:old?.sub||'vocab',kind:'word',category:old?.category||'词汇',date:old?.date||heDay(),title:w.word,meaning:w.meaning||'',example:w.example||'',deleted:true,archived:true,heWordSnapshot:w,updatedAt:new Date().toISOString()};
+ if(!heCommitWord(heWordsArray().filter((_,i)=>i!==row.i),tombstone,old)){showToast('没有删除，原单词仍保留');return;}
+ if(heWordEdit?.id&&heWordEdit.id===old?.id||heWordEdit?.i>=0&&heWordEdit.i===row.i)heWordEdit=null;
+ wordIndex=0;wordFlipped=false;renderApp();showToast('单词已移到回收站，可恢复');
+}
+const heWordPriorDelete=deleteRecord;
+deleteRecord=function(id){
+ const r=heWordRecords().find(x=>x.id===id);
+ if(!r)return heWordPriorDelete(id);
+ if(r.deleted)return;
+ const i=heWordIndexFor(r),w=heWordsArray()[i]||{word:r.title,meaning:r.meaning||r.notes,example:r.example,known:false};
+ return heWordTrash({i,r,w});
+};
+const heWordPriorRestore=restoreRecord;
+restoreRecord=function(id){
+ const r=heWordRecords().find(x=>x.id===id&&x.deleted);
+ if(!r)return heWordPriorRestore(id);
+ const words=heWordsArray(),exists=words.some(w=>heWordName(w.word)===heWordName(r.title));
+ const w={word:r.title,meaning:r.meaning||r.notes||'',example:r.example||'',known:false,...r.heWordSnapshot,recordId:r.id};
+ const {heWordSnapshot,...rest}=r;
+ if(!heCommitWord(exists?words:[w,...words],{...rest,deleted:false,archived:false},r)){showToast('未恢复，请检查本地存储');return;}
+ renderApp();showToast('单词已恢复');
+};
+const heWordPriorDrawer=openDrawer;
+openDrawer=function(record=null,defaults={}){
+ if(record?.module==='english'&&record.kind==='word'&&!record.deleted){
+  const i=heWordIndexFor(record),w=heWordsArray()[i]||{word:record.title,meaning:record.meaning||record.notes,example:record.example,known:false};
+  return heOpenWordEditor({w,i,r:record});
+ }
+ if(!record&&defaults.module==='english'&&defaults.kind==='word')return heOpenWordEditor();
+ return heWordPriorDrawer(record,defaults);
+};
+
 const heRenderBefore=renderPage;
-renderPage=function(){const {module:m,sub:s}=current;if(m==='life'&&s==='house')return familyPage();if(m==='english'&&(s==='study'||s==='review'||Object.hasOwn(enDefs,s)))return englishPage(s);return heRenderBefore();};
+renderPage=function(){const {module:m,sub:s}=current;if(m==='life'&&s==='house')return familyPage();if(m==='english'&&['words','vocab'].includes(s)){
+ if(s==='words')return heRenderBefore()+heWordManager();
+ const legacy=recordsFor('english','vocab').filter(r=>r.kind!=='word');
+ return pageHeader('词汇本','','A',true)+heWordManager()+heLink('打开复习','review')+(legacy.length?`<section class="panel he-panel"><h2>其他词汇笔记</h2>${legacy.map(recordCard).join('')}</section>`:'');
+ }if(m==='english'&&(s==='study'||s==='review'||Object.hasOwn(enDefs,s)))return englishPage(s);return heRenderBefore();};
 const heComposerBefore=composerDef;
-composerDef=function(){const {module:m,sub:s}=current;if((m==='life'&&s==='house')||(m==='english'&&(s==='study'||s==='review'||Object.hasOwn(enDefs,s))))return null;return heComposerBefore();};
+composerDef=function(){const {module:m,sub:s}=current;if((m==='life'&&s==='house')||(m==='english'&&(['study','review','words','vocab'].includes(s)||Object.hasOwn(enDefs,s))))return null;return heComposerBefore();};
 const heOpenBefore=openPage;
-openPage=function(m,s){heEdit=null;heWordFlip=false;heWordIndex=0;return heOpenBefore(m,s);};
+openPage=function(m,s){heEdit=null;heWordEdit=null;heWordFlip=false;heWordIndex=0;return heOpenBefore(m,s);};
 const heActionBefore=actionHandler;
 actionHandler=function(action,el){
  const v=el.dataset.value;
+ if(action==='he-word-create'||action==='quick-word')return heOpenWordEditor();
+ if(action==='he-word-edit-cancel'){heWordEdit=null;return renderApp();}
+ if(action==='he-word-edit'||action==='he-word-trash'){
+  if(current.module!=='english'||!['words','vocab'].includes(current.sub))return;
+  const row=heWordEntry(v);if(!row)return;
+  return action==='he-word-edit'?heOpenWordEditor(row):heWordTrash(row);
+ }
  if(action==='he-add')return heOpenEditor();
  if(action==='he-cancel'){heEdit=null;return renderApp();}
  if(action==='he-edit'){if(allRecords().some(r=>r.id===v&&r.module===current.module&&r.sub===current.sub&&!r.deleted&&!r.archived))heOpenEditor(v);return;}
+ if(action==='he-delete'){
+  const r=allRecords().find(r=>r.id===v&&r.module===current.module&&r.sub===current.sub);
+  if(!r||r.archived||r.deleted||!((r.module==='life'&&r.sub==='house')||(r.module==='english'&&Object.hasOwn(enDefs,r.sub)&&!r.ieltsStudy)))return;
+  if(!heTrashRecord(r)){showToast('没有删除，原记录仍保留');return;}
+  if(heEdit?.id===r.id)heEdit=null;
+  renderApp();showToast('已移到回收站，可恢复');return;
+ }
  if(action==='he-family-filter'){heFamilyType=v;heFamilyScope='待处理';heEdit=null;return renderApp();}
  if(action==='he-family-scope'){heFamilyScope=v;return renderApp();}
  if(action==='he-family-done'||action==='he-review-later'||action==='he-review-done'){
@@ -140,7 +240,22 @@ document.addEventListener('change',e=>{
  f.elements.familyDetail.placeholder=placeholder;
 });
 document.addEventListener('submit',e=>{
- const f=e.target;if(!['he-family-form','he-en-form'].includes(f.id))return;e.preventDefault();
+ const f=e.target;
+ if(f.id==='he-word-form'){
+  e.preventDefault();
+  if(!heWordEdit||current.module!=='english'||!['words','vocab'].includes(current.sub))return;
+  const fd=new FormData(f),title=heText(fd,'title',120),meaning=heText(fd,'meaning',1000),example=heText(fd,'example',5000), index=heWordEdit.i;
+  if(!title)return heError(f,'请填写单词。');
+  const old=heWordRecords().find(r=>r.id===heWordEdit.id&&!r.deleted);
+  const words=heWordsArray(),key=heWordName(title),priorKey=heWordName(heWordEdit.w.word);
+  if(key!==priorKey&&(words.some((w,i)=>i!==index&&heWordName(w.word)===key)||heWordRecords().some(r=>r.id!==old?.id&&!r.deleted&&heWordName(r.title)===key)))return heError(f,'这个单词已经在词汇本里了。');
+  const r={...old,id:old?.id||uid(),module:'english',sub:old?.sub||'vocab',kind:'word',category:old?.category||'词汇',title,meaning,example,notes:old?.notes&&old.notes!==old.meaning?old.notes:meaning,date:old?.date||heDay(),status:old?.status||'学习中',updatedAt:new Date().toISOString()};
+  const w={known:false,...heWordEdit.w,recordId:r.id,word:title,meaning,example};
+  const next=index<0?[w,...words]:words.map((x,i)=>i===index?w:x);
+  if(!heCommitWord(next,r,old))return heError(f,'未保存，原单词没有修改。');
+  heWordEdit=null;renderApp();showToast('已保存单词');return;
+ }
+ if(!['he-family-form','he-en-form'].includes(f.id))return;e.preventDefault();
  const fd=new FormData(f),title=heText(fd,'title',120),{module:m,sub:s}=current;
  if(!title)return heError(f,'请先填写名称。');
  const old=heEdit?.id?allRecords().find(r=>r.id===heEdit.id&&r.module===m&&r.sub===s):null;

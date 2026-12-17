@@ -142,3 +142,13 @@
 .fit-core51 summary small{font-weight:400;color:var(--muted,#766975)}
 .fit-core51 .fit-row47 a{color:var(--theme-accent,#936377);text-underline-offset:2px}
 .fit-core51 .fit-core-added51{white-space:nowrap;color:var(--muted,#766975)}
+
+/* Add / edit / remove actions stay with each calendar entry. */
+.fit-record52{flex-wrap:wrap;column-gap:10px;row-gap:3px}
+.fit-record-content52{flex:1 1 98px;min-width:0;overflow-wrap:anywhere}
+.fit-record-actions52{display:flex;align-items:center;gap:4px;margin-left:auto}
+.fit-record-actions52 .text-link{min-height:38px;min-width:40px;padding:2px 4px}
+.fit-record-actions52 .fit-delete-link52{color:var(--muted,#786367)}
+.fit-delete-dialog52 p{margin:12px 3px 16px;color:var(--muted,#786367);line-height:1.5;overflow-wrap:anywhere}
+.fit-delete-actions52{display:flex;justify-content:flex-end;gap:8px}
+.fit-delete-dialog52 .fit-confirm52{background:var(--pink,#f4e1e9);border:1px solid var(--border,#eadce0);color:var(--text,#49383e);padding-inline:14px}
