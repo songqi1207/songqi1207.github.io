@@ -59,6 +59,7 @@ for(let i=0;i<25;i++){let z=1.64-i*.13,x=.22+Math.sin(z*2.1)*.19;for(let j=0;j<7
 const glowTx=texCanvas(64,64,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'#fff3c9e0');g.addColorStop(.16,'#ffc56b71');g.addColorStop(.55,'#fbc27515');g.addColorStop(1,'#fbc27500');c.fillStyle=g;c.fillRect(0,0,w,h)});
 function glow(p,x,y,z,s=.28){const ob=new T.Sprite(new T.SpriteMaterial({map:glowTx,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.7}));ob.position.set(x,y,z);ob.scale.set(s,s,1);p.add(ob);return ob}
 function gable(p,m,w,h,d,y){const shape=new T.Shape();shape.moveTo(-w/2,0);shape.lineTo(w/2,0);shape.lineTo(0,h);shape.closePath();const geo=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false});geo.translate(0,y,-d/2);return mesh(p,geo,m,0,0,0)}
+const chimneys=[],trees=[];
 function house(x,z,w,h,d,turn=0){const g=new T.Group();g.position.set(x,Y,z);g.rotation.y=turn;village.add(g);
 box(g,stone,0,.055,0,w*1.055,.12,d*1.055);box(g,wood,0,h*.52,0,w,h,d);
 const rh=w*.58,rw=Math.hypot(w*.57,rh),ra=Math.atan2(rh,w*.57);
@@ -73,8 +74,8 @@ for(let side of [-1,1]){const xx=side*(w/2+.018);box(g,woodDark,xx,h*.65,0,.038,
 box(g,woodDark,0,h*.225,d/2+.027,w*.23,h*.43,.05);box(g,trim,0,h*.445,d/2+.045,w*.26,.04,.06);box(g,glassWarm,0,h*.3,d/2+.056,w*.10,h*.11,.025,false);ball(g,gold,w*.075,h*.17,d/2+.063,.02,.02,.02,false);box(g,stone,0,.055,d/2+.1,w*.36,.08,.17);box(g,snowM,0,.099,d/2+.13,w*.37,.021,.145,false);
 const chimneyX=w*.25,chimneyY=h+rh*.61;box(g,mat('brick',0x815b46,.9),chimneyX,chimneyY,.0,.16,.47,.18);
 for(let i=0;i<5;i++)box(g,stone,chimneyX,chimneyY-.21+i*.085,.095,.164,.015,.014,false);
-box(g,snowM,chimneyX,chimneyY+.25,0,.21,.055,.23);return g}
-house(-.95,-.32,.67,.59,.65,.08);house(.40,-.96,.79,.79,.68,-.14);house(1.04,.26,.67,.62,.63,-.18);house(-1.06,.88,.48,.45,.44,.22);
+box(g,snowM,chimneyX,chimneyY+.25,0,.21,.055,.23);chimneys.push({g,x:chimneyX,y:chimneyY+.3});return g}
+const memoryHouse=house(-.95,-.32,.67,.59,.65,.08);house(.40,-.96,.79,.79,.68,-.14);house(1.04,.26,.67,.62,.63,-.18);house(-1.06,.88,.48,.45,.44,.22);
 /* Spruces made of irregular radial boughs with lumpy snow and lit ornaments. */
 const foliageGeo=new T.ConeGeometry(1,1,7,1);const snowClumpGeo=new T.IcosahedronGeometry(1,1);const needle=new T.Object3D();const up=V(0,1,0);
 function tree(x,z,h,hero=false){const g=new T.Group();g.position.set(x,Y,z);village.add(g);cylinder(g,woodDark,0,h*.10,0,.034*h,h*.22);
@@ -84,7 +85,7 @@ needle.position.set(d.x*len*.54,yy+.022*h+d.y*len*.55,d.z*len*.54);needle.quater
 if(hero&&l<layers-1&&a%3===l%3){let bx=d.x*len*.92,by=yy+d.y*len*.91,bz=d.z*len*.92;ball(g,a%2?gold:berry,bx,by,bz,.025,.025,.025,false);glow(g,bx,by,bz,.13);}}}
 g.add(branches,snows);mesh(g,new T.ConeGeometry(h*.065,h*.23,8),pine2,0,h*.905,0);ball(g,snowM,0,h*.91,0,h*.038,h*.11,h*.038);
 if(hero){const star=new T.Shape();for(let i=0;i<10;i++){let a=PI/2+i*PI/5,r=i%2?.055:.137;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?star.lineTo(x,y):star.moveTo(x,y)}star.closePath();const sg=new T.ExtrudeGeometry(star,{depth:.035,bevelEnabled:true,bevelThickness:.009,bevelSize:.009,bevelSegments:1});const sm=mesh(g,sg,mat('star',0xffd788,.2,.66,{emissive:0xffb853,emissiveIntensity:1.3}),0,h+.065,0);glow(g,0,h+.065,0,.5);}
-return g}
+trees.push(g);return g}
 tree(0,.08,1.78,true);tree(-1.52,-.35,.98);tree(1.35,-.67,1.05);tree(-.30,-1.48,.95);tree(1.34,.91,.65);tree(-1.50,.62,.67);tree(.86,1.40,.53);
 function lamp(x,z){const g=new T.Group();g.position.set(x,Y,z);village.add(g);cylinder(g,lanternM,0,.045,0,.063,.09);cylinder(g,lanternM,0,.27,0,.021,.43);box(g,lanternM,0,.48,0,.12,.04,.12);box(g,glassWarm,0,.55,0,.095,.12,.095,false);for(let a of [-1,1])for(let b of [-1,1])box(g,lanternM,a*.052,.55,b*.052,.009,.14,.009,false);box(g,lanternM,0,.625,0,.14,.035,.14);mesh(g,new T.ConeGeometry(.10,.08,4),lanternM,0,.68,0);ball(g,gold,0,.73,0,.022,.022,.022,false);glow(g,0,.55,0,.40);const l=new T.PointLight(0xffb55d,.5,1.2,2);l.position.set(0,.53,0);g.add(l)}
 lamp(.49,1.39);lamp(-.41,1.14);lamp(.55,-.30);
@@ -94,8 +95,30 @@ const ribbon=mat('red ribbon',0x8e392e,.5,.25), goldPaper=mat('champagne paper',
 function giftBox(x,z,w,h,m,main=false){const g=new T.Group();g.position.set(x,Y+.015,z);village.add(g);box(g,m,0,h/2,0,w,h,w);box(g,ribbon,0,h/2,w*.505,w*.15,h,.009);box(g,ribbon,0,h/2,-w*.505,w*.15,h,.009);box(g,ribbon,w*.505,h/2,0,.009,h,w*.15);box(g,ribbon,-w*.505,h/2,0,.009,h,w*.15);const lid=new T.Group();lid.position.y=h;g.add(lid);box(lid,m,0,.032,0,w*1.065,.064,w*1.065);box(lid,ribbon,0,.068,0,w*.16,.013,w*1.07,false);box(lid,ribbon,0,.068,0,w*1.07,.013,w*.16,false);const bowGeo=new T.TorusGeometry(w*.16,w*.025,8,18);
 for(let s of [-1,1]){let b=mesh(lid,bowGeo,ribbon,s*w*.13,.105,0,1,.65,.7,false);b.rotation.z=s*.40;b.rotation.x=.15}ball(lid,gold,0,.105,0,w*.061,w*.045,w*.061,false);
 if(main){g.userData.lid=lid;g.userData.h=h;g.userData.gift=true;g.userData.glow=glow(g,0,h*.72,.05,w*1.6);return g}return g}
-giftBox(.64,1.15,.22,.19,emeraldPaper);giftBox(-.35,1.42,.23,.22,goldPaper);const mainGift=giftBox(.28,1.35,.34,.29,goldPaper,true);
+const treasureGifts=[giftBox(-.35,1.42,.23,.22,goldPaper),giftBox(.64,1.15,.22,.19,emeraldPaper),giftBox(-.63,.43,.20,.18,goldPaper)];const mainGift=giftBox(.28,1.35,.34,.29,goldPaper,true);
 const giftPos=mainGift.position.clone().add(V(0,.25,0));
+const track=new T.Group();village.add(track);track.visible=false;
+for(let i=0;i<13;i++){let z=1.58-i*.095,x=.1+Math.sin(i*.5)*.26;let b=ball(track,mat('footprints',0xe6c78f,.8,0,{emissive:0x9b6c26,emissiveIntensity:.7}),x+(i%2?.07:-.07),Y+.018,z,.037,.008,.073,false);b.rotation.y=(i%2?.2:-.2)}
+const mistTx=texCanvas(64,64,(c,w,h)=>{let g=c.createRadialGradient(32,32,0,32,32,31);g.addColorStop(0,'#e1dfd3a0');g.addColorStop(1,'#e1dfd300');c.fillStyle=g;c.fillRect(0,0,w,h)});
+const smoke=[];for(let a of chimneys){for(let i=0;i<4;i++){let p=new T.Sprite(new T.SpriteMaterial({map:mistTx,transparent:true,opacity:.2,depthWrite:false}));a.g.add(p);smoke.push({p,a,i})}}
+/* Separate miniature interior, staged behind a doorway transition. */
+const room=new T.Group();room.position.x=18;scene.add(room);room.visible=false;
+const roomWood=mat('room walnut',0x62432e,.81),roomWall=mat('room pine',0x9c6b44,.82),roomGreen=mat('room green',0x1a4536,.65);
+box(room,roomWood,0,-.10,0,6,.2,6);box(room,roomWall,0,2,-2.5,6,4,.15);box(room,roomWall,-3,2,0,.15,4,5);box(room,roomWall,3,2,0,.15,4,5);
+for(let i=0;i<15;i++){box(room,woodDark,0,.12+i*.245,-2.40,6,.014,.025,false)}
+for(let i=0;i<12;i++)box(room,woodDark,-2.7+i*.49,.012,0,.012,.012,5.4,false);
+box(room,woodDark,0,2.13,-2.32,2.2,2.1,.12);let windowPane=mat('frosted winter window',0x608e9e,.33,0,{emissive:0x375c75,emissiveIntensity:.9});box(room,windowPane,0,2.13,-2.23,2.0,1.9,.018,false);
+box(room,trim,0,2.13,-2.15,.07,1.97,.09,false);box(room,trim,0,2.13,-2.15,2.08,.07,.09,false);
+for(let i=0;i<4;i++){let x=-.77+i*.53,hh=.55+(i%2)*.45;mesh(room,new T.ConeGeometry(.23,hh,7),pine,x,1.25+hh*.5,-2.18,.8,1,.12,false)}
+box(room,roomGreen,0,.026,.1,2.7,.025,2.15,false);box(room,gold,0,.045,-.92,2.65,.014,.035,false);box(room,gold,0,.045,1.12,2.65,.014,.035,false);
+box(room,wood,1.65,.84,-1.1,1.5,.13,.78);for(let x of [1.03,2.27])for(let z of [-1.42,-.78])box(room,woodDark,x,.39,z,.09,.78,.09);
+box(room,stone,-1.78,.55,-2.05,1.26,1.1,.65);box(room,woodDark,-1.78,.42,-1.70,.78,.66,.025);
+box(room,wood,-1.78,1.14,-1.98,1.55,.13,.84);const emb=mat('fire embers',0xffb46c,.4,0,{emissive:0xff7221,emissiveIntensity:2});for(let i=0;i<6;i++)ball(room,emb,-2.04+i*.10,.22+rand()*.15,-1.66,.08,.18+rand()*.1,.04,false);
+const hearth=new T.PointLight(0xffa44b,4,8,2);hearth.position.set(-1.78,.55,-1.2);room.add(hearth);const warmRoom=new T.PointLight(0xffd49a,9,10,2);warmRoom.position.set(.3,2.8,.8);room.add(warmRoom);
+for(let i=0;i<3;i++){let x=1.12+i*.52;box(room,gold,x,1.36,-2.3,.39,.51,.08);box(room,roomGreen,x,1.36,-2.24,.31,.43,.018,false)}
+for(let i=0;i<3;i++){let x=1.21+i*.28; cylinder(room,trim,x,.99,-1.12,.045,.22,false);glow(room,x,1.14,-1.12,.25)}
+const roomLight=new T.PointLight(0xffbc70,3,6,2);roomLight.position.set(1.5,1.2,-1.1);room.add(roomLight);
+
 /* thick clear optical shell and Fresnel highlights; real PBR transmission. */
 const glassMat=new T.MeshPhysicalMaterial({color:0xe9fff6,metalness:0,roughness:.035,transmission:.96,thickness:.065,ior:1.43,envMapIntensity:1.45,clearcoat:1,clearcoatRoughness:.025,transparent:true,opacity:.94,depthWrite:false});
 const glass=mesh(globe,new T.SphereGeometry(RADIUS,64,48),glassMat,0,CENTER,0,1,1,1,false);glass.receiveShadow=false;glass.renderOrder=8;
@@ -137,6 +160,9 @@ function animate(tNow){if(!active)return;let dt=Math.min(.06,Math.max(.001,(tNow
 if(camTween){let a=Math.min(1,(time-camTween.start)/camTween.dur),e=ease(a);camera.position.lerpVectors(camTween.from,camTween.to,e);look.lerpVectors(camTween.look,camTween.target,e);camera.lookAt(look);if(state==='entering'){glassMat.opacity=Math.max(0,1-e*1.6);rimMat.uniforms.alpha.value=Math.max(0,1-e*1.6);if(e>.65){glass.visible=false;rim.visible=false}}if(a>=1){let fn=camTween.onDone;camTween=null;fn?.()}}
 else if(state==='globe'||state==='finale'){camera.position.copy(orbitPosition());camera.lookAt(look)}
 else if(state==='village'){camera.position.x+=(Math.sin(yaw)*.85+1.08-camera.position.x)*Math.min(1,dt*3);camera.lookAt(look)}
+for(const o of smoke){let u=(time*.28+o.i*.25)%1;o.p.position.set(o.a.x+u*.17,o.a.y+u*.48,Math.sin(u*3+o.i)*.07);o.p.scale.setScalar(.10+u*.24);o.p.material.opacity=(1-u)*.22}
+for(let i=0;i<trees.length;i++)trees[i].rotation.z=Math.sin(time*.9+i)*(.009+wind*.006);
+glassWarm.emissiveIntensity=1.95+Math.sin(time*.7)*.12+(state==='globe'?0:.4);hearth.intensity=3.8+Math.sin(time*6)*.42;
 if(giftTween){let a=Math.min(1,(time-giftTween.start)/giftTween.dur),e=ease(a);const lid=mainGift.userData.lid;lid.position.y=mainGift.userData.h+e*.45;lid.position.x=e*.12;lid.rotation.z=-e*.65;lid.rotation.y=e*.40;mainGift.userData.glow.material.opacity=.7+e*.2;if(a>=1){let fn=giftTween.done;giftTween=null;fn?.()}}
 if(photoGroup.visible){photoT+=dt;let target=camera.position.clone().lerp(look,.44);target.y+=.025;photoGroup.position.lerp(target,Math.min(1,dt*4));photoGroup.quaternion.copy(camera.quaternion);photoGroup.rotation.z=-.045+Math.sin(photoT*.8)*.013;let easeIn=photoTween?Math.min(1,(time-photoTween)/.85):1;let dist=target.distanceTo(camera.position),visH=2*dist*Math.tan(camera.fov*PI/360),visW=visH*camera.aspect;let sizeFactor=Math.min(visH*.57/1.58,visW*.72/1.38)*(.2+.8*ease(easeIn));photoGroup.scale.setScalar(sizeFactor);if(easeIn>=1)photoTween=null}
 const radius=RADIUS*.94;for(let i=0;i<countSnow;i++){let p=particles[i],ang=wind*dt*.85;let x=p.x,z=p.z;p.x=x*Math.cos(ang)-z*Math.sin(ang)+Math.sin(time*1.8+p.p)*dt*.065;p.z=x*Math.sin(ang)+z*Math.cos(ang)+Math.cos(time*1.4+p.p)*dt*.055;p.y-=dt*(p.v+wind*.10);let ry=p.y-CENTER;if((p.x*p.x+p.z*p.z+ry*ry)>radius*radius||p.y<Y+.03){let r=rand()*1.68,a=rand()*R;p.x=Math.cos(a)*r;p.z=Math.sin(a)*r;p.y=CENTER+Math.sqrt(Math.max(.1,radius*radius-r*r))*.94}positions.set([p.x,p.y,p.z],i*3)}snowGeo.attributes.position.needsUpdate=true;stars.material.uniforms.t.value=time;
@@ -147,11 +173,15 @@ requestAnimationFrame(animate);
 const ray=new T.Raycaster();function hit(x,y,object){ray.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);return ray.intersectObject(object,true).length>0}
 window.WinterWorld={
  get state(){return state}, get renderer(){return renderer}, setName:namePlate, rotate(dx){if(state==='globe'||state==='village')yawGoal+=dx*.007},
- shake(){wind=3.2;for(let p of particles)p.y=Math.min(CENTER+1.9,p.y+rand()*.75)},
+ illuminate(){glassWarm.emissiveIntensity=3.2;hemi.intensity=2.5}, shake(){wind=3.2;for(let p of particles)p.y=Math.min(CENTER+1.9,p.y+rand()*.75)},
  enter(done){if(state!=='globe')return;state='entering';this.shake();setTimeout(()=>{if(state!=='entering')return;let pos=V(1.12,2.18,3.06),target=V(.25,1.39,.68);moveCamera(pos,target,2.15,()=>{state='village';look.copy(target);done?.()})},opt.reduce?50:750)},
- giftScreen(){return projectPoint(giftPos)}, hitGift(x,y){return hit(x,y,mainGift)}, openGift(done){if(state!=='village')return;state='gift';moveCamera(V(.68,1.85,2.48),V(.28,1.43,1.31),1.15,()=>{giftTween={start:time,dur:opt.reduce?.05:1.15,done:()=>{state='memories';photoGroup.visible=true;photoGroup.position.copy(mainGift.position).add(V(0,.45,0));photoTween=time;photoT=0;done?.()}}})},
+ hunt(i,done){state='hunt';track.visible=true;const p=treasureGifts[i].position;const target=p.clone().add(V(0,.38,0));moveCamera(V(p.x*.45+1.65,2.35,p.z+2.34),target,1.5,done)},
+ treasureScreen(i){const g=treasureGifts[Math.min(i,2)];return projectPoint(g.position.clone().add(V(0,.27,0)))},collect(i){treasureGifts[i].visible=false;this.shake()},
+ memoryRoom(done){state='roomEntering';track.visible=false;moveCamera(V(-.85,1.57,.85),V(-.95,1.35,.05),1.6,()=>{const c=document.getElementById('curtain');c?.classList?.add('closed');setTimeout(()=>{if(state!=='roomEntering')return;room.visible=true;globe.visible=false;flakes.visible=false;camera.position.set(18,1.68,3.2);look.set(18,1.52,-.75);camera.lookAt(look);state='memories';c?.classList?.remove('closed');photoGroup.visible=true;photoGroup.position.copy(camera.position).lerp(look,.44);photoTween=time;photoT=0;renderer.shadowMap.needsUpdate=true;done?.()},opt.reduce?20:480)})},
+ leaveRoom(done){state='leavingRoom';photoGroup.visible=false;const c=document.getElementById('curtain');c?.classList?.add('closed');setTimeout(()=>{if(state!=='leavingRoom')return;room.visible=false;globe.visible=true;flakes.visible=true;camera.position.set(-.85,1.57,.85);look.set(-.95,1.35,.05);camera.lookAt(look);c?.classList?.remove('closed');moveCamera(V(.68,1.85,2.48),V(.28,1.43,1.31),1.75,()=>{state='giftReady';done?.()})},opt.reduce?20:480)},
+ giftScreen(){return projectPoint(giftPos)}, hitGift(x,y){return hit(x,y,mainGift)}, openGift(done){if(state!=='giftReady'&&state!=='village')return;state='gift';moveCamera(V(.68,1.85,2.48),V(.28,1.43,1.31),.65,()=>{giftTween={start:time,dur:opt.reduce?.05:1.4,done:()=>{state='giftOpen';done?.()}}})},
  photo(url,caption){makePhoto(url,caption);photoTween=time;}, letter(){state='letter';photoGroup.visible=false;moveCamera(V(.72,1.86,2.6),V(.22,1.45,1.15),.75)}, finalize(done){state='returning';photoGroup.visible=false;wind=2;look.copy(look);yawGoal=yaw=.18;moveCamera(orbitPosition(),V(0,2.47,0),2,()=>{glass.visible=rim.visible=true;glassMat.opacity=.94;rimMat.uniforms.alpha.value=1;state='finale';aurora.visible=true;fire.visible=true;fireStart=time;hemi.intensity=2.7;key.intensity=3.8;renderer.shadowMap.needsUpdate=true;done?.()})},
- reset(){state='globe';camTween=giftTween=null;photoGroup.visible=false;aurora.visible=fire.visible=false;hemi.intensity=2.1;key.intensity=3.2;glass.visible=rim.visible=true;glassMat.opacity=.94;rimMat.uniforms.alpha.value=1;mainGift.userData.lid.position.set(0,mainGift.userData.h,0);mainGift.userData.lid.rotation.set(0,0,0);yawGoal=yaw=.35;look.set(0,2.47,0);camera.position.copy(orbitPosition());camera.lookAt(look);wind=0;renderer.shadowMap.needsUpdate=true},
+ reset(){state='globe';document.getElementById('curtain')?.classList?.remove('closed');room.visible=false;globe.visible=true;flakes.visible=true;track.visible=false;treasureGifts.forEach(g=>g.visible=true);camTween=giftTween=null;photoGroup.visible=false;aurora.visible=fire.visible=false;hemi.intensity=2.1;key.intensity=3.2;glass.visible=rim.visible=true;glassMat.opacity=.94;rimMat.uniforms.alpha.value=1;mainGift.userData.lid.position.set(0,mainGift.userData.h,0);mainGift.userData.lid.rotation.set(0,0,0);yawGoal=yaw=.35;look.set(0,2.47,0);camera.position.copy(orbitPosition());camera.lookAt(look);wind=0;renderer.shadowMap.needsUpdate=true},
  pause(){active=false}, resume(){if(!active){active=true;last=performance.now();requestAnimationFrame(animate)}}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)WinterWorld.pause();else WinterWorld.resume()});
