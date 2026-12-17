@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#fbf8f4">
-<title>麻薯清单 · 5.2</title>
+<title>麻薯清单 · 5.3</title>
 <style>
 :root{
  --bg:#f8f5f1;--paper:#fffdfa;--paper2:#fffaf7;--ink:#51484d;--muted:#958990;
@@ -1186,7 +1186,7 @@ function subTiles09(m){return m.subs.map(s=>tile09(s[1],s[0]==='dance'?'dance':s
 function allTiles09(){return MODULES.map(m=>tile09(m.name,m.id,m.color,'open-module','data-module="'+m.id+'"')).join('')}
 function size09(key){const p=prefs08();p.widgetSizes09??={};return ['mini','standard','expanded'].includes(p.widgetSizes09[key])?p.widgetSizes09[key]:'standard'}
 function homeMetric09(label,value,module,sub){return '<button class="home-metric09" data-action="open-sub" data-module="'+module+'" data-sub="'+sub+'"><strong>'+esc(value)+'</strong><small>'+label+'</small></button>'}
-renderHome=function(){const p=prefs08(),tasks=recordsFor('hub','tasks').filter(r=>r.date===TODAY),done=tasks.filter(r=>r.done).length,all=allRecords().filter(r=>r.date===TODAY&&!r.archived&&!r.deleted),minutes=rs=>rs.reduce((n,r)=>n+(Number(r.minutes)||0),0),learning=minutes(all.filter(r=>r.done&&(r.module==='english'||(r.module==='career'&&r.sub==='tech')))),sport=minutes(all.filter(r=>r.done&&r.module==='health'&&['fitness','dance'].includes(r.sub))),cost=all.filter(r=>r.module==='finance'&&r.kind==='expense').reduce((a,r)=>a+(Number(r.amount)||0),0),shown=tasks.slice(0,size09('tasks')==='mini'?1:size09('tasks')==='expanded'?tasks.length:3);
+renderHome=function(){const p=prefs08(),tasks=window.mochiTodayRows54?.()||recordsFor('hub','tasks').filter(r=>r.date===TODAY),done=tasks.filter(r=>r.done).length,all=allRecords().filter(r=>r.date===TODAY&&!r.archived&&!r.deleted),minutes=rs=>rs.reduce((n,r)=>n+(Number(r.minutes)||0),0),learning=minutes(all.filter(r=>r.done&&(r.module==='english'||(r.module==='career'&&r.sub==='tech')))),sport=minutes(all.filter(r=>r.done&&r.module==='health'&&['fitness','dance'].includes(r.sub))),cost=all.filter(r=>r.module==='finance'&&r.kind==='expense').reduce((a,r)=>a+(Number(r.amount)||0),0),shown=tasks;
 const quick=[['职业','career','lav','open-module','data-module="career"'],['英语','english','apricot','open-module','data-module="english"'],['舞蹈','dance','lav','go-dance',''],['健身','fitness','sage','go-fitness',''],['生活','life','sage','open-module','data-module="life"'],['财务','finance','apricot','open-module','data-module="finance"'],['创作','creator','pink','open-module','data-module="creator"'],['知识','knowledge','lav','open-module','data-module="knowledge"']];
 return '<div class="compact-home"><section class="home-greeting09"><div style="flex:1;min-width:0"><div class="eyebrow">'+fmtDate(TODAY)+' · MY LITTLE WORLD</div><h1>今天也在慢慢进步 ♡</h1><p>今日任务 '+done+'/'+tasks.length+'</p><div class="progress-track"><div class="progress-fill" style="width:'+(tasks.length?done/tasks.length*100:0)+'%;background:var(--theme-accent)"></div></div></div><button class="home-pet09" data-home-widget="pet" data-action="open-sub" data-module="life" data-sub="pet">'+petArt08()+'<span>'+petName08()+' · Lv.'+(Math.floor((Number(state.petXp)||0)/20)+1)+'</span></button></section><section class="home-metrics09" data-home-widget="focus">'+homeMetric09('今日学习',learning+'m','english','words')+homeMetric09('今日运动',sport+'m','health','fitness')+homeMetric09('今日支出','¥'+cost.toFixed(2),'finance','ledger')+'</section><section class="panel" data-home-widget="shortcuts">'+sectionHead('常用空间','', '<button class="text-link" data-action="open-appearance">DIY</button>')+'<div class="space-icons09">'+quick.slice(0,size09('shortcuts')==='mini'?4:8).map(x=>tile09(...x)).join('')+'</div></section><section class="panel home-tasks09" data-home-widget="tasks">'+sectionHead('今日待办',done+'/'+tasks.length+' 项完成','<button class="text-link" data-action="open-sub" data-module="hub" data-sub="tasks">全部 ›</button>')+'<div class="task-list">'+(shown.length?shown.map(taskRow).join(''):'<p class="compact-info09">今天还没有待办。</p>')+'</div></section><section class="panel home-spaces09" data-home-widget="spaces">'+(size09('spaces')==='expanded'||p.homeWidgets.shortcuts===false?sectionHead('全部空间','','<button class="text-link" data-action="open-more">更多 ›</button>')+'<div class="space-icons09">'+allTiles09()+'</div>':'<button class="home-all09" data-action="open-more"><strong>全部空间</strong><span>9 个模块 ›</span></button>')+'</section></div>'};
 const prevDance09=renderDance;
@@ -1433,5 +1433,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), {once: true});
 }
 </script>
+<link rel="stylesheet" href="today-habits.css?v=54">
+<script src="today-habits.js?v=54"></script>
 </body>
 </html>
