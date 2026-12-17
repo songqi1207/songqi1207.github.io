@@ -1,0 +1,12 @@
+/* Reserve room for inline forms in browsers that overlay the soft keyboard. */
+@media(max-width:760px){
+ html.mochi-editing{scroll-behavior:auto}
+ html.mochi-editing #mobileNav{display:none!important}
+ html.mochi-editing .topbar{visibility:hidden}
+ html.mochi-editing{scroll-padding-top:18px}
+ html.mochi-editing .route-nav10,html.mochi-editing .compact-tabs09{position:static!important}
+ html.mochi-editing .main{padding-bottom:calc(24px + var(--mochi-keyboard-inset,0px) + var(--mochi-safe-bottom,0px))!important}
+ #page input:not([type=checkbox]):not([type=radio]):not([type=range]),#page textarea,#page select,
+ #drawer input:not([type=checkbox]):not([type=radio]):not([type=range]),#drawer textarea,#drawer select{font-size:16px}
+ .lg-editor input,.lg-editor textarea{scroll-margin-block:18px}
+}

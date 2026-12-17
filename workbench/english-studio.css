@@ -1,0 +1,39 @@
+/* English keeps the workbench shell, its navigation, and its live theme. */
+.es-app{display:grid;gap:12px;color:var(--ink);font-size:15px;line-height:1.55}
+.es-app h2,.es-app p{margin:0}
+.es-app h2{font-size:18px;line-height:1.28;letter-spacing:-.02em}
+.es-row,.es-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.es-kicker,.es-section-head>span{color:var(--theme-accent);font-size:13px;font-weight:750}
+.es-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(112deg,var(--theme-hero),var(--theme-soft));border:1px solid var(--theme-border);border-radius:var(--radius);padding:clamp(14px,3vw,24px);box-shadow:var(--shadow)}
+.es-hero-copy{min-width:0}
+.es-hero h2{font-size:clamp(22px,4vw,30px);margin:5px 0 6px}
+.es-hero p{margin-bottom:13px}
+.es-hero-art{width:clamp(60px,14vw,112px);flex:none}
+.es-hero-art svg{width:100%;height:auto}
+.es-paper,.es-review-link{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.es-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0 9px}
+.es-day{border:1px solid transparent;border-radius:11px;background:var(--paper2);padding:7px 2px;display:grid;place-items:center;gap:1px;text-align:center}
+.es-day span,.es-day small{font-size:12px}.es-day b{font-size:17px}.es-day.es-today{background:var(--theme-soft);border-color:var(--theme-border)}
+.es-review-link{display:flex;align-items:center;gap:11px}.es-review-link>div{flex:1;min-width:0}
+.es-muted,.es-review-link p,.es-section-head p{opacity:.8;font-size:14px}
+.es-symbol{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:var(--theme-soft);color:var(--theme-accent)}
+.es-symbol svg{width:20px;height:20px;display:block}
+.es-button{font-size:14px;min-height:42px;padding:8px 13px;white-space:normal}
+.es-section-head{padding:1px 2px 3px}.es-section-head h2{margin:4px 0;font-size:22px}
+.es-form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:13px 0}
+.es-form-row label,.es-output{display:grid;align-content:start;gap:5px;font-weight:650}
+.es-form-row small{font-size:12px;opacity:.8;font-weight:400}
+.es-field{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--paper2);color:var(--ink);font:inherit}
+.es-app fieldset{min-width:0;padding:0;border:0;margin:10px 0}.es-app legend{font-weight:750}
+.es-picks .es-day{cursor:pointer;min-height:64px;border-color:var(--line)}.es-picks .es-day:has(input:checked){background:var(--theme-soft);border-color:var(--theme-accent)}.es-app input[type=checkbox],.es-app input[type=radio]{accent-color:var(--theme-accent)}
+.es-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.es-error:not(:empty){color:#8a2341;margin:7px 0}
+.es-line{padding:9px 0;border-top:1px solid var(--line)}.es-lessons{margin-top:10px}.es-line b,.es-line small{display:block}.es-line small{opacity:.8;font-size:13px}
+.es-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.es-skill-grid button{display:grid;justify-items:start;text-align:left;gap:4px;padding:10px;border:1px solid var(--line);background:var(--paper2);border-radius:13px;font:inherit;color:var(--ink)}
+.es-skill-grid button:hover{background:var(--theme-soft)}.es-skill-grid small{font-size:13px;opacity:.8}
+.es-session p,.es-session .es-actions,.es-session h2,.es-session .es-output{margin-bottom:11px}
+.es-session blockquote{margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--theme-soft);font-size:17px}
+.es-option,.es-review-check{display:flex;align-items:center;gap:8px;padding:10px;cursor:pointer}.es-option{background:var(--paper2);border:1px solid var(--line);margin:6px 0;border-radius:10px;min-height:44px}.es-option:has(input:checked){background:var(--theme-soft)}
+.es-feedback{margin-bottom:15px}#es-audio-status:not(:empty){margin-top:8px}
+@media(max-width:560px){.es-paper,.es-review-link{padding:12px}.es-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.es-hero-art{width:61px}.es-form-row{gap:7px}}
+@media(max-width:350px){.es-hero-art{display:none}}

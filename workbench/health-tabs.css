@@ -1,0 +1,122 @@
+/* Match the workbench navigation, with one readable row for health destinations. */
+#page .health-tabs27 .route-secondary10{
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  gap:2px clamp(2px,1.1vw,8px);
+  padding-inline:4px;
+}
+#page .health-tabs27 .route-secondary10 button{
+  flex:0 0 auto;
+  white-space:nowrap;
+  min-width:42px;
+  min-height:42px;
+  font-size:14px;
+  padding-inline:4px;
+}
+#page .supp-content32 .supp-tabs12{
+  display:flex;
+  gap:10px;
+  margin:-3px 0 10px;
+  border-bottom:1px solid var(--line);
+}
+#page .supp-content32 .supp-tabs12 button{
+  position:relative;
+  min-width:42px;
+  min-height:39px;
+  padding:1px 3px;
+  background:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  font:inherit;
+  font-size:13px;
+  font-weight:550;
+  color:var(--muted);
+  cursor:pointer;
+}
+#page .supp-content32 .supp-tabs12 button[aria-pressed=true]{
+  color:var(--theme-accent);
+  font-weight:700;
+}
+#page .supp-content32 .supp-tabs12 button[aria-pressed=true]::after{
+  content:"";position:absolute;inset:auto 3px 0;height:2px;background:var(--theme-accent);border-radius:2px;
+}
+#page .supp-compact-progress32{font-size:13px;color:var(--muted);white-space:nowrap}
+#page .supp-plan-link32{min-height:40px;padding-inline:4px;font-size:13px}
+#page .supp-quick32>p{margin:2px 0 0;color:var(--muted);font-size:13px}
+#page .supp-week-fold32 summary{font-size:14px;font-weight:600;cursor:pointer}
+#page .supp-week-fold32 details[open] .supp-week12{margin-top:9px}
+#page.health-scope31 .health-records31{
+  padding:12px 15px;
+  background:var(--paper);
+}
+#page.health-scope31 .health-records-head31{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 10px;
+  margin-bottom:4px;
+}
+#page.health-scope31 .health-records-head31 h2{
+  margin:0;
+  font-size:16px;
+  line-height:1.3;
+}
+#page.health-scope31 .health-action31{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  width:auto;
+  min-width:44px;
+  min-height:44px;
+  margin:0;
+  padding:4px 11px;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:650;
+  line-height:1.3;
+  text-decoration:none;
+  box-shadow:none;
+  white-space:nowrap;
+}
+#page.health-scope31 .health-empty31{
+  min-height:0;
+  margin:0;
+  padding:9px 0 8px;
+  color:var(--ink);
+  font-size:13px;
+  opacity:.75;
+}
+#page.health-scope31 .health-filters31{
+  border-top:1px solid var(--line);
+  margin:4px 0 8px;
+}
+#page.health-scope31 .health-filters31 summary{
+  display:list-item;
+  width:max-content;
+  min-height:44px;
+  padding:11px 4px 8px;
+  cursor:pointer;
+  color:var(--ink);
+  font-size:13px;
+}
+#page.health-scope31 .health-filter-fields31{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+#page.health-scope31 .health-filter-fields31 label{
+  display:grid;
+  gap:3px;
+  flex:1 1 130px;
+  min-width:0;
+  color:var(--ink);
+  font-size:12px;
+}
+#page.health-scope31 .health-filter-fields31 .field{
+  min-height:44px;
+  font-size:16px;
+}
+#page.health-scope31 .health-count31{margin:5px 0;color:var(--ink);font-size:12px}

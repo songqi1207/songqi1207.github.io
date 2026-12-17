@@ -1,0 +1,4 @@
+.wf-panel{margin:0 0 12px}.wf-panel h2,.wf-card h3{margin:0;font-size:17px}.wf-panel h2{margin-bottom:5px}
+.wf-card{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.wf-card p{margin:3px 0;font-size:14px}.wf-card details,.wf-card .he-actions{margin-top:6px}.wf-card .text-link{display:inline-block;margin-right:7px}
+.wf-form{background:var(--paper2);padding:9px;border-radius:12px;margin-top:8px}.wf-text{white-space:pre-wrap}.wf-context{font-size:13px;color:var(--theme-accent)}
+.wf-action{margin:7px 0}.wf-button{min-height:38px;flex-shrink:0}.wf-collect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:7px 0}.wf-collect .he-error{grid-column:1/-1;margin:0}.wf-collect .he-error:empty{display:none}.wf-collect .field{font-size:16px}.wf-home{align-self:start}
