@@ -1,5 +1,23 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1d2220"><title>盒盖下的第一束光 · 贺卡实验室</title><style>
 :root{color-scheme:dark;--ink:#f7e9c9;--muted:#c9c6af;--gold:#eac78d;--line:#c9aa6e45}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 46% 0%,#3f4537,#242b25 46%,#181e1b 82%);color:var(--ink);min-height:100svh;font:16px/1.55 system-ui,sans-serif}main{width:min(100% - 30px,646px);margin:auto;padding:18px 0 36px}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}a{color:var(--muted);text-decoration:none;font-size:13px}small{font:11px/1.4 ui-monospace,monospace;letter-spacing:.16em;color:var(--gold)}header{margin:19px 0 14px}h1{font:700 clamp(33px,7.5vw,56px)/1.13 "Songti SC",SimSun,Georgia,serif;letter-spacing:.03em;margin:0 0 7px}header p,.state{font-size:14px;color:var(--muted);margin:0}.stage{background:radial-gradient(ellipse at 47% 66%,#5d5041,#282928 61%,#151b1b);overflow:hidden;border:1px solid var(--line);border-radius:16px;box-shadow:0 17px 50px #11130fb0;position:relative}.stage::before{content:"";position:absolute;inset:0;opacity:.19;pointer-events:none;background:repeating-linear-gradient(0deg,#ffdf9d2b 0 1px,transparent 1px 8px)}svg{display:block;width:100%;height:auto;max-height:61svh;touch-action:pan-x;user-select:none;cursor:grab}svg.drag{cursor:grabbing}svg:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #f4cf86;outline-offset:3px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0}.state{flex:1;min-width:163px}.tools button{font:650 14px/1.25 system-ui;min-height:44px;padding:10px 15px;border-radius:99px;border:1px solid #cbaa6a70;background:#303a30;color:var(--ink);cursor:pointer}.tools button.primary{background:#eed19d;color:#302614}.note{display:grid;justify-items:center;text-align:center;background:linear-gradient(135deg,#fff0d1,#e5c794);color:#57372b;padding:20px 15px;border-radius:7px;box-shadow:0 14px 24px #101511a0}.note h2{font:700 27px/1.2 "Songti SC",SimSun,Georgia,serif;margin:6px 0}.note p{margin:3px 0;color:#694c38;font-size:15px}.note small{color:#8f502e}[hidden]{display:none!important}#giftGlow{mix-blend-mode:screen}#cue{animation:pulse 2.3s ease-in-out infinite}#rays{mix-blend-mode:screen}@keyframes pulse{50%{opacity:.34}}@media(prefers-reduced-motion:reduce){#cue{animation:none}}@media(max-width:430px){main{width:calc(100% - 24px)}.state{flex:1 0 100%}}
+
+#starGroup[data-ready]{cursor:pointer;pointer-events:auto}
+#starGroup[data-ready]:focus-visible{outline:none}
+#starGroup[data-ready]:focus-visible path:first-child{stroke:#fff;stroke-width:2.6}
+.stage.lit{box-shadow:0 18px 61px #11130fa0,inset 0 0 38px #e2a9562b}
+.gift-tray{position:absolute;z-index:2;inset:14% 10% 17%;display:grid;place-items:center;perspective:850px;pointer-events:none}
+.keepsake{--pull:0;position:relative;width:min(78%,292px);aspect-ratio:1.58;transform-style:preserve-3d;pointer-events:auto;transform:translateY(calc((1 - var(--pull)) * 34%)) rotate(-5deg) scale(calc(.84 + var(--pull) * .16));transition:transform .44s cubic-bezier(.24,.79,.29,1)}
+.keepsake.dragging{transition:none}.keepsake.flipped{transform:translateY(0) rotate(0deg) rotateY(-180deg)}
+.card-side{position:absolute;inset:0;display:grid;place-items:center;border-radius:5px;backface-visibility:hidden;border:1px solid #e1bb86;background:#edd8aa;overflow:hidden;box-shadow:0 10px 16px #21100d78}
+.card-side svg{width:100%;height:100%;max-height:none;aspect-ratio:auto;cursor:inherit;touch-action:auto}
+.card-back{transform:rotateY(180deg);padding:11px 10px;text-align:center;color:#59372a;background:radial-gradient(ellipse at 12% 10%,#fff6db,#ead5ad 88%);box-shadow:inset 0 0 0 5px #af80593a;font-family:"Songti SC",SimSun,Georgia,serif;font-size:clamp(10px,2.4vw,15px)}
+.card-back strong{font-size:clamp(13px,3.2vw,19px)}
+.card-back p{margin:1px 0;font-size:inherit;line-height:1.34}
+.pull-tab{position:absolute;left:50%;bottom:-22px;translate:-50% 0;min-height:44px;min-width:82px;padding:4px 10px;font:650 13px system-ui;border:1px solid #ebc98d;background:linear-gradient(120deg,#b07745,#efd49b 54%,#b07745);color:#472b1e;box-shadow:0 3px 7px #120e0a88;border-radius:6px;z-index:3;touch-action:none;cursor:grab}
+.flip-area{position:absolute;inset:0;border:0;background:transparent;border-radius:6px;width:100%;cursor:pointer;z-index:3}
+.tools .quiet{background:transparent;color:var(--muted)}
+#rays,#giftGlow{transition:opacity .24s}
+@media(prefers-reduced-motion:reduce){.keepsake,#rays,#giftGlow{transition:none}}
 </style></head><body><main><nav><a href="../">‹ 贺卡效果实验室</a><small>Nº 10 / THE FOLD</small></nav><header><h1>盒盖下的第一束光</h1><p>按住盒盖向上抬，先留一道缝看看。按方向键也可以抬起或放下盒盖。</p></header>
 <div class="stage"><svg id="stage" viewBox="0 0 500 378" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-label="可拖动盒盖的立体礼物盒">
 <defs>
@@ -37,13 +55,22 @@
  <polygon id="lidBand" fill="url(#silk)" opacity=".89"/>
  <polygon id="lidBandH" fill="url(#silk)" opacity=".76"/>
 </g>
-<g id="starGroup" opacity="0" pointer-events="none"><path d="M0-42 8-12 34-24 16-5 43 2 15 10 29 34 6 20 0 46-7 19-31 34-16 10-43 2-16-5-34-25-8-12z" fill="#ffe6a4" stroke="#ffefcc" stroke-width="1" stroke-linejoin="round" filter="url(#starLight)"/><path d="M0-42 0 2 34-24 8-12ZM43 2H0l29 32-14-24ZM0 46 0 2-31 34-7 19ZM-43 2H0l-34-27 18 20Z" fill="#d48c48" opacity=".78"/><circle r="3" fill="#fff6d5"/></g>
+<g id="starGroup" opacity="0" pointer-events="none" role="button" aria-label="点亮纸星" aria-hidden="true" tabindex="-1"><path d="M0-42 8-12 34-24 16-5 43 2 15 10 29 34 6 20 0 46-7 19-31 34-16 10-43 2-16-5-34-25-8-12z" fill="#ffe6a4" stroke="#ffefcc" stroke-width="1" stroke-linejoin="round" filter="url(#starLight)"/><path d="M0-42 0 2 34-24 8-12ZM43 2H0l29 32-14-24ZM0 46 0 2-31 34-7 19ZM-43 2H0l-34-27 18 20Z" fill="#d48c48" opacity=".78"/><circle r="3" fill="#fff6d5"/></g>
 <g id="cue" aria-hidden="true" pointer-events="none"><path d="M0 5v-21m-8 8 8-8 8 8" stroke="#fff2b6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle r="21" cy="-4" fill="none" stroke="#f6d693" stroke-opacity=".34"/></g>
-</svg></div><div class="tools"><p class="state" id="status" role="status">盒盖还合着。</p><button type="button" id="toggle" class="primary">打开盒盖</button><button type="button" id="read" class="primary" hidden>读贺卡</button></div>
-<section class="note" id="note" hidden aria-labelledby="note-title"><small>FOR YOU · 25 DEC</small><h2 id="note-title" tabindex="-1">送你一颗不熄灭的星</h2><p>冬天走得再慢一点也没关系。</p><p>这盏光留给你，想起它的时候就可以点亮。</p></section></main><script>
+</svg><div class="gift-tray" id="tray" hidden><div class="keepsake" id="keepsake">
+<div class="card-side" id="card-front"><svg viewBox="0 0 250 158" role="img" aria-label="一扇挂着纸星的冬夜窗户"><defs><linearGradient id="cbsky" x2="0%" y2="100%"><stop stop-color="#25413d"/><stop offset="1" stop-color="#607061"/></linearGradient><radialGradient id="cbglow"><stop stop-color="#fff0ab"/><stop offset="1" stop-color="#e3a15a"/></radialGradient></defs>
+<rect width="250" height="158" fill="#eed8af"/><rect x="9" y="9" width="232" height="140" rx="1" fill="#dbc197"/><rect x="13" y="13" width="224" height="132" fill="url(#cbsky)"/>
+<path d="M13 128q55-25 102-12 48 16 122-6v35H13Z" fill="#ddd6b7"/><path d="M67 119V49l58-28 60 28v80m-118-10q45 3 118 10" fill="#783d33" stroke="#e7c38c" stroke-width="2"/><path d="M67 51l58-31 60 31" fill="none" stroke="#f6e8bd" stroke-width="4"/>
+<rect x="97" y="57" width="54" height="55" rx="17" fill="url(#cbglow)" stroke="#502f29" stroke-width="4"/><path d="M124 57v54m-27-24h54" stroke="#734c31" stroke-width="2"/><path d="M124 64v9m0-2 3 6 6 1-5 5 1 6-5-3-5 3 1-6-5-5 6-1Z" fill="#a76239" stroke="#925834" stroke-width=".6"/>
+<path d="M176 127v-52m0 4-7 8m7-8 8 8m-8 0-14 14m14-14 12 14m-12-4-16 15m16-15 18 15" fill="none" stroke="#29483a" stroke-width="2"/>
+<g fill="#f5ebc6"><circle cx="36" cy="45" r="1.2"/><circle cx="48" cy="91" r="1.3"/><circle cx="208" cy="38" r="1.6"/><circle cx="195" cy="60" r=".9"/><circle cx="223" cy="91" r="1.1"/><circle cx="24" cy="77" r="1.2"/></g>
+<text x="124" y="138" font-family="Georgia,serif" font-size="7.5" letter-spacing="2.4" fill="#65463a" text-anchor="middle">A LIGHT LEFT ON</text></svg></div>
+<div class="card-side card-back" id="card-back" aria-hidden="true"><div><small>FOR YOU · 25 DEC</small><br><strong>送你一颗不熄灭的星</strong><p>盒里这颗星，可以挂到窗前。</p><p>你回来得晚，它就替我亮一会儿。</p></div></div>
+<button id="pull" type="button" class="pull-tab" aria-label="向上抽出明信片">↑ 抽卡</button><button id="flip" type="button" class="flip-area" aria-label="翻过明信片" hidden></button>
+</div></div></div><div class="tools"><p class="state" id="status" role="status">盒盖还合着。</p><button type="button" id="toggle" class="primary">打开盒盖</button><button type="button" id="lightStar" class="primary" hidden>点亮纸星</button><button type="button" id="pullAlt" class="primary" hidden>抽出明信片</button><button type="button" id="flipAlt" class="primary" hidden>翻过明信片</button></div></main><script>
 (()=>{
- const $=x=>document.getElementById(x), svg=$('stage'),toggle=$('toggle'),read=$('read'),note=$('note'),status=$('status');
- const r=136,d=80,h=89;let value=0,drag=null,frame=0,shown='';
+ const $=x=>document.getElementById(x), svg=$('stage'),toggle=$('toggle'),status=$('status'),tray=$('tray'),stage=svg.parentElement,star=$('starGroup'),keep=$('keepsake'),pull=$('pull'),flip=$('flip');
+ const r=136,d=80,h=89;let value=0,drag=null,frame=0,shown='',step=0,cardDrag=null,skipClick=false;
  const clamp=n=>Math.min(1,Math.max(0,n)),vec=(x,y,z)=>[250+x*.83-z*.60,286+x*.28+z*.40-y*.73];
  const polygon=(id,points)=>$(id).setAttribute('points',points.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' '));
  const assign=(id,o)=>{for(const[k,v] of Object.entries(o))$(id).setAttribute(k,v)};
@@ -73,18 +100,63 @@
   polygon('lidBand',corners(-19,13,-d,d+ext));polygon('lidBandH',corners(-r-ext,r+ext,-13,9));
   assign('lidBand',{opacity:a>1.10?.17:.92});assign('lidBandH',{opacity:a>1.10?.12:.74});
   const lit=clamp(value*1.36), rise=clamp((value-.43)/.54),[cx,cy]=pv(-4,d+7);
-  assign('giftGlow',{opacity:(.84*lit).toFixed(3),cy:240-35*lit,rx:112+38*lit,ry:51+29*lit});
+  assign('giftGlow',{opacity:((step ? .99 : .84)*lit).toFixed(3),cy:240-35*lit,rx:112+38*lit,ry:51+29*lit});
   assign('rays',{d:'M120 243 Q176 '+(164-50*lit)+' 186 '+(124-74*lit)+' L343 '+(124-74*lit)+' Q320 '+(166-48*lit)+' 363 242 Z',opacity:(.64*lit).toFixed(3)});
-  assign('starGroup',{opacity:rise.toFixed(3),transform:'translate(249 '+(206-107*rise)+') scale('+(.28+.72*rise)+') rotate('+(-16+16*rise)+')'});
+  assign('starGroup',{opacity:(rise*(step ? .29 : 1)).toFixed(3),transform:'translate(249 '+(206-107*rise)+') scale('+(.28+.72*rise)+') rotate('+(-16+16*rise)+')'});
   assign('cue',{transform:'translate('+cx+' '+(cy-10)+')',visibility:value>.06?'hidden':'visible'});
   const next=value>.87?'open':value>.035?'ajar':'closed';
   if(next!==shown){
-   shown=next;read.hidden=next!=='open'||!note.hidden;
-   toggle.textContent=next==='open'?'重新合上':'打开盒盖';
-   if(next!=='open'){note.hidden=true;read.hidden=true}
-   status.textContent=next==='open'?'盒盖开了，光里有一张贺卡。':next==='ajar'?'光从缝里漏出来了。':'盒盖还合着。';
+   shown=next;toggle.textContent=next==='open'?'重新合上':'打开盒盖';
+   toggle.classList.toggle('quiet',next==='open');
+   if(next!=='open'){step=0;cardDrag=null;setPull(0);keep.classList.remove('dragging');}
+   syncCard();
   }
  }
+ function setPull(n){keep.style.setProperty('--pull',clamp(n));}
+ function syncCard(){
+  const isOpen=shown==='open';
+  tray.hidden=!isOpen||step===0;
+  $('lightStar').hidden=!isOpen||step!==0;
+  $('pullAlt').hidden=!isOpen||step!==1;
+  $('flipAlt').hidden=!isOpen||step<2;
+  $('flipAlt').textContent=step===3?'翻回正面':'翻过明信片';
+  pull.hidden=step!==1;flip.hidden=step<2;
+  flip.setAttribute('aria-label',step===3?'翻回正面':'翻过明信片');
+  $('card-front').setAttribute('aria-hidden',String(step===3));
+  $('card-back').setAttribute('aria-hidden',String(step!==3));
+  keep.classList.toggle('flipped',step===3);
+  stage.classList.toggle('lit',step>0&&isOpen);
+  if(isOpen&&step===0)star.setAttribute('data-ready','');else star.removeAttribute('data-ready');
+  star.setAttribute('aria-hidden',String(!isOpen||step!==0));
+  star.setAttribute('tabindex',isOpen&&step===0?'0':'-1');
+  status.textContent=!isOpen?(shown==='ajar'?'光从缝里漏出来了。':'盒盖还合着。'):
+   ['一颗纸星浮起来了。','纸星照见了一张卡，抓住金色拉片往上抽。','窗前挂着同一颗纸星。','明信片背面有一封给你的信。'][step];
+ }
+ function light(){if(shown!=='open'||step!==0)return;step=1;setPull(0);syncCard();render(value);}
+ function take(){if(shown!=='open'||step!==1)return;step=2;setPull(1);syncCard();}
+ function turn(){if(shown!=='open'||step<2)return;step=step===2?3:2;syncCard();}
+ function isStar(e){return shown==='open'&&step===0&&star.contains(e.target);}
+ star.addEventListener('click',light);
+ star.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();light();$('pullAlt').focus();}});
+ $('lightStar').addEventListener('click',()=>{light();$('pullAlt').focus();});
+ $('pullAlt').addEventListener('click',()=>{take();$('flipAlt').focus();});
+ $('flipAlt').addEventListener('click',turn);flip.addEventListener('click',turn);
+ pull.addEventListener('pointerdown',e=>{
+  if(step!==1||e.button!==0)return;skipClick=false;cardDrag={id:e.pointerId,y:e.clientY,dy:0};
+  keep.classList.add('dragging');pull.setPointerCapture(e.pointerId);
+ });
+ pull.addEventListener('pointermove',e=>{
+  if(cardDrag?.id!==e.pointerId)return;
+  cardDrag.dy=Math.max(0,cardDrag.y-e.clientY);
+  setPull(cardDrag.dy/78);
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])pull.addEventListener(event,e=>{
+  if(cardDrag?.id!==e.pointerId)return;
+  const far=cardDrag.dy>41;skipClick=cardDrag.dy>5;
+  cardDrag=null;keep.classList.remove('dragging');
+  if(far&&event==='pointerup')take();else setPull(0);
+ });
+ pull.addEventListener('click',()=>{if(skipClick){skipClick=false;return}take();});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function go(dest){
   cancelAnimationFrame(frame);
@@ -98,7 +170,7 @@
   const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(m.inverse()).y;
  }
  svg.addEventListener('pointerdown',e=>{
-  if(drag||e.button!==0)return;
+  if(drag||e.button!==0||isStar(e))return;
   cancelAnimationFrame(frame);drag={id:e.pointerId,y:localY(e),origin:value};svg.setPointerCapture(drag.id);svg.classList.add('drag');
  });
  svg.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)render(drag.origin+(drag.y-localY(e))/145)});
@@ -111,7 +183,6 @@
   e.preventDefault();cancelAnimationFrame(frame);render(e.key==='Home'?0:e.key==='End'?1:value+(e.key==='ArrowUp'?.1:-.1));
  });
  toggle.addEventListener('click',()=>go(value>.87?0:1));
- read.addEventListener('click',()=>{if(value<=.87)return;note.hidden=false;read.hidden=true;$('note-title').focus();});
  init();render(0);
 })();
 </script></body></html>
