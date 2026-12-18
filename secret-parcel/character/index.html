@@ -49,7 +49,9 @@ dialog::backdrop{background:#0a1715b8}dialog .eyebrow{color:#826234}dialog h2{fo
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}.s1,.s2,.s3{opacity:.6}}
 @media(max-height:660px) and (min-width:650px){main{padding-top:12px}.stage{aspect-ratio:440/255}h1{font-size:31px}}
-html,body{background:transparent!important;min-height:100%;margin:0}main{max-width:none!important;width:100%!important;padding:0!important;min-height:0}button{font-family:inherit}button:focus-visible{outline:2px solid #a02840;outline-offset:2px}body{color:#5b412f}body{display:grid;place-items:center}.eyebrow,h1,.intro,footer,.scene-data,.letter-tag{display:none!important}.stage{aspect-ratio:420/324!important;border-radius:9px;box-shadow:0 8px 16px #6d553650;border:4px solid #faedce}.dialogue{padding:8px 7px;min-height:54px}.dialogue #response{color:#704b39;font-size:13px}.avatar{background:#a52d3d;color:#fff4dc}.actions{justify-content:center}.action{background:#275844;color:#fff5da;border:0;min-height:40px;border-radius:20px}.action.primary{background:#a32f40;color:#fff7dd}html{height:100%;color-scheme:light!important;background:#f4e5ca!important}body{height:100%;min-height:100svh;background:#f4e5ca!important}main{align-self:center} </style>
+html,body{background:transparent!important;min-height:100%;margin:0}main{max-width:none!important;width:100%!important;padding:0!important;min-height:0}button{font-family:inherit}button:focus-visible{outline:2px solid #a02840;outline-offset:2px}body{color:#5b412f}body{display:grid;place-items:center}.eyebrow,h1,.intro,footer,.scene-data,.letter-tag{display:none!important}.stage{aspect-ratio:420/324!important;border-radius:9px;box-shadow:0 8px 16px #6d553650;border:4px solid #faedce}.dialogue{padding:8px 7px;min-height:54px}.dialogue #response{color:#704b39;font-size:13px}.avatar{background:#a52d3d;color:#fff4dc}.actions{justify-content:center}.action{background:#275844;color:#fff5da;border:0;min-height:40px;border-radius:20px}.action.primary{background:#a32f40;color:#fff7dd}html{height:100%;color-scheme:light!important;background:#f4e5ca!important}body{height:100%;min-height:100svh;background:#f4e5ca!important}main{align-self:center} html,body{color-scheme:light!important;background:transparent!important;width:100%;height:100%;min-height:100%;overflow:hidden;margin:0}body{display:grid;place-items:center}main{align-self:center;width:100%;max-width:none!important}
+#lab{position:relative;width:min(100%,500px)!important;display:grid;place-items:center;min-height:0;padding:0}.stage{position:relative;width:min(100%,460px)!important;aspect-ratio:420/390!important;background:transparent!important;overflow:visible;border:0!important;box-shadow:none!important;border-radius:0!important;isolation:isolate}.stage:before{content:"";position:absolute;inset:26% 13% -17%;background:url('../open-box.webp') center/contain no-repeat;z-index:-1;filter:drop-shadow(0 12px 18px #30190955)}.stage svg{overflow:visible;width:115%!important;height:94%!important;margin-left:-7.5%;transform:translateY(-12%);filter:drop-shadow(0 7px 5px #4325164d);animation:popOut .9s cubic-bezier(.16,.86,.27,1.25) both}.stage:after{content:"";position:absolute;left:50%;top:43%;width:30px;height:30px;border:1px solid #fff1bd;box-shadow:0 0 13px #ffe4a0;border-radius:50%;animation:pulse 2s infinite;pointer-events:none}.stage:active:after{opacity:0}.dialogue{position:absolute;top:-12%;left:12%;right:12%;z-index:3;display:block;background:#fff4d9f0;border:1px solid #c9ac7a;border-radius:24px;padding:9px 14px!important;box-shadow:0 3px 16px #6b422434;text-align:center;min-height:0}.dialogue #response{font:14px/1.5 "Songti SC",serif;color:#624535}.avatar{display:none!important}.actions{position:absolute;inset:0;pointer-events:none}.action#poke,.action#warm{display:block!important;position:absolute;left:-9999px;opacity:0}.action#note{position:absolute;right:8%;bottom:4%;width:23%;height:29%;padding:4px 4px 10px;border-radius:2px;background:#fff6e2;box-shadow:0 8px 20px #33201775;pointer-events:auto;transform:rotate(10deg);animation:photoCome 1s both,photoglow 2.2s 1s infinite}.action#note img{width:100%;height:100%;object-fit:cover}.action#note[hidden]{display:none!important}@keyframes popOut{from{opacity:0;transform:translateY(25%) scale(.5)}to{opacity:1;transform:translateY(-12%) scale(1)}}@keyframes pulse{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:.8;transform:scale(1.6)}}@keyframes photoCome{from{transform:translate(-100px,40px) scale(.3);opacity:0}to{transform:rotate(10deg);opacity:1}}@keyframes photoglow{50%{box-shadow:0 0 22px #ffdf9d,0 8px 20px #33201775}}
+</style>
 </head>
 <body>
 <main id="lab" data-mood="idle">
@@ -74,21 +76,6 @@ html,body{background:transparent!important;min-height:100%;margin:0}main{max-wid
  <filter id="texture"><feTurbulence type="fractalNoise" numOctaves="3" baseFrequency=".7" seed="12" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 .87 0 0 0 0 .72 0 0 0 0 .4 0 0 0 .24 0" result="sepia"/><feComposite in="sepia" in2="SourceGraphic" operator="in" result="clip"/><feBlend in="SourceGraphic" in2="clip" mode="soft-light"/></filter>
  <clipPath id="arch"><path d="M34 67a36 36 0 0172 0v83H34z"/></clipPath>
 </defs>
-<path fill="url(#bg)" d="M0 0h420v324H0z"/>
-<path d="M13 324V30a18 18 0 0118-18h358a18 18 0 0118 18v294" fill="none" stroke="#dacf93" stroke-opacity=".20"/>
-<circle cx="281" cy="137" r="157" fill="url(#sun)" opacity=".83"/>
-<g opacity=".64">
- <path d="M26 67a44 44 0 0188 0v92H26z" fill="#465642" stroke="#b5a775" stroke-width="1.5"/>
- <g clip-path="url(#arch)"><path d="M34 27h72v124H34z" fill="url(#window)"/><path d="M25 135q26-14 57 0t34 8v20H25z" fill="#e0dabb"/><path d="M106 136L90 86l-14 50zm-44-8-13-35-15 43z" fill="#4c6c57"/><g fill="#f3ead0"><circle cx="52" cy="66" r="1.8"/><circle cx="81" cy="72" r="1.6"/><circle cx="98" cy="96" r="1.7"/><circle cx="66" cy="105" r="1.2"/></g></g>
- <path d="M34 67a36 36 0 0172 0v83H34zM70 30v120M34 79h71m-72 39h73" fill="none" stroke="#283f32" stroke-width="2.8"/>
- <path d="M22 151h99v7H22z" fill="#9c9464"/>
-</g>
-<g fill="none" stroke="#eee6b9" stroke-width="1.2" stroke-linecap="round"><path class="s1" d="M342 74v14m-7-7h14m-4.7-4.7 9.4 9.4m0-9.4-9.4 9.4" opacity=".7"/><path class="s2" d="M318 42v8m-4-4h8" opacity=".54"/><path class="s3" d="M374 107v10m-5-5h10" opacity=".54"/><path class="s1" d="M125 89v8m-4-4h8" opacity=".46"/></g>
-<path d="M0 255q122-14 242-9 126 2 178 12v66H0z" fill="url(#desk)"/>
-<path d="M0 255q202-22 420 3" stroke="#b9ae75" stroke-opacity=".44" fill="none"/>
-<path d="M26 288c75-9 158-9 243-6m-235 15c77-6 128-7 223-5m23-18c48-4 78-4 118 1" fill="none" stroke="#b4b086" stroke-opacity=".13"/>
-<g transform="translate(66 247) rotate(-9)"><path d="M0 0h65v35H0z" fill="#e3d3a5" stroke="#877552"/><path d="M0 .8l32 19L65 .8M0 35l23-18m42 18L44 16" fill="none" stroke="#a39770"/><circle cx="32" cy="18" r="5.5" fill="#a75845"/><path d="M30 18q2-6 4 0-2 2-4 0Z" fill="#cf8263"/></g>
-<g transform="translate(333 220)" opacity=".79"><path d="M16 43c-7 1-11-5-13-16 5 2 7 5 11 10-5-12-3-21 1-29 4 8 4 16 4 25 4-8 11-14 16-13-1 8-6 14-14 21" fill="#879662" stroke="#495d40" stroke-width="1.3"/><path d="M5 39h27l-5 24H11z" fill="#b18455"/><path d="M4 38h29v5H4z" fill="#c9a06b"/><path d="M12 48h14m-13 5h11" stroke="#d3a875" opacity=".56"/></g>
 <ellipse cx="212" cy="271" rx="100" ry="16" fill="#0f2219" opacity=".35"/>
 <ellipse cx="212" cy="275" rx="75" ry="9" fill="#15241a" opacity=".48"/>
 <circle id="warmth" cx="207" cy="154" r="100" fill="url(#sun)"/>
@@ -130,7 +117,7 @@ html,body{background:transparent!important;min-height:100%;margin:0}main{max-wid
 <div class="actions">
  <button class="action" id="poke" type="button">戳戳它</button>
  <button class="action" id="warm" type="button">给个拥抱</button>
- <button class="action primary" id="note" type="button" hidden>收下邮差的礼物</button>
+ <button class="action primary" id="note" type="button" aria-label="收下栗子的照片" hidden><img src="../depth/photo.webp" alt=""></button>
 </div>
 <footer><b>技术说明：</b>原生 SVG 和角色状态机原型，非 Rive 运行时。不请求摄像头或传感器。</footer>
 </main>
@@ -196,7 +183,7 @@ html,body{background:transparent!important;min-height:100%;margin:0}main{max-wid
  stage.addEventListener('click',e=>{if(e.detail===0)delight()});
  document.getElementById('poke').addEventListener('click',delight);
  document.getElementById('warm').addEventListener('click',cozy);
- note.addEventListener('click',()=>{if(count>=3&&!letter.open)letter.showModal()});
+ note.addEventListener('click',()=>{if(count>=3){signal('chime');signal('complete')}});
  letter.addEventListener('click',e=>{if(e.target===letter)letter.close()});
 })();
 </script>
@@ -204,6 +191,6 @@ html,body{background:transparent!important;min-height:100%;margin:0}main{max-wid
 
 <script>
 document.getElementById('letter').addEventListener('close',()=>{signal('chime');signal('complete')});
-document.getElementById('stage').addEventListener('pointerup',()=>signal('tap'));
-new MutationObserver(()=>{if(!document.getElementById('note').hidden)signal('status','邮差把回忆交给你了，收下礼物吧！')}).observe(document.getElementById('note'),{attributes:true,attributeFilter:['hidden']});
+document.getElementById('stage').addEventListener('pointerup',()=>{signal('tap');signal('interact')});onCommand('assist',()=>{let note=document.getElementById('note');if(!note.hidden)note.click();else document.getElementById('poke').click()});
+const customPhoto=getParcel().photo?.flat;if(customPhoto){const noteImg=document.querySelector('#note img');noteImg.onerror=()=>{noteImg.onerror=null;noteImg.src='../depth/photo.webp'};noteImg.src=customPhoto}new MutationObserver(()=>{if(!document.getElementById('note').hidden)signal('status','邮差把回忆交给你了，收下礼物吧！')}).observe(document.getElementById('note'),{attributes:true,attributeFilter:['hidden']});
 </script>
