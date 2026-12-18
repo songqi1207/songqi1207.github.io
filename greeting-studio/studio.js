@@ -21,16 +21,53 @@ $('#paste-key').onclick=async()=>{try{if(!navigator.clipboard?.readText)throw Er
 keyToggle.onclick=()=>{const hide=f.key.type==='text';f.key.type=hide?'password':'text';keyToggle.textContent=hide?'显示':'隐藏';keyToggle.setAttribute('aria-pressed',String(hide))};
 f.key.addEventListener('paste',()=>{keyHint.textContent='已收到粘贴内容。'});
 function lines(v){return v.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)}
-// Android file pickers may supply an empty or non-standard MIME type. Normalize supported files before multipart upload.
+// Inspect actual content before sending multipart data. Match Worker-supported signatures.
 const MIME_EXT={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',webm:'audio/webm'};
-const MIME_ALIAS={'image/jpg':'image/jpeg','audio/mp3':'audio/mpeg','audio/x-mp3':'audio/mpeg','audio/x-mpeg':'audio/mpeg','audio/mpeg3':'audio/mpeg','audio/x-mpeg-3':'audio/mpeg','audio/x-wav':'audio/wav','audio/wave':'audio/wav','audio/x-m4a':'audio/mp4','audio/m4a':'audio/mp4','application/ogg':'audio/ogg'};
-function uploadType(file,slot){const ext=file.name.toLowerCase().split('.').pop(),raw=(file.type||'').toLowerCase().split(';')[0].trim(),known=new Set(Object.values(MIME_EXT)),kind=slot==='photo'?'image/':'audio/';const type=[MIME_EXT[ext],MIME_ALIAS[raw]||raw].find(x=>known.has(x)&&x.startsWith(kind));if(!type)throw Error((slot==='photo'?'照片':slot==='voice'?'语音祝福':'背景音乐')+'「'+file.name+'」格式不支持。'+(slot==='photo'?'请使用 JPG、PNG 或 WebP。':'请使用 MP3、WAV、M4A、AAC、OGG 或 WebM。'));if(!file.size)throw Error('文件「'+file.name+'」为空，请重新选择。');return type}
-function appendUpload(data,slot,file){const type=uploadType(file,slot);data.append(slot,file.type===type?file:new Blob([file],{type}),file.name)}
-function formData(){const isParcel=template==='secret-parcel',isWinter=template==='winter-snowglobe',isStar=template==='starry-christmas';const photo=lines(f.photoUrl.value),config={to:f.to.value.trim(),from:f.from.value.trim(),letter:isStar?'':f.letter.value.trim(),wish:isParcel?'':f.wish.value.trim()};if(!isStar){Object.assign(config,{photo:isParcel?photo[0]||'':'',photos:isWinter?photo:[],voice:f.voiceUrl.value.trim(),music:f.musicUrl.value.trim(),background:isParcel?f.background.value.trim():'',foreground:isParcel?f.foreground.value.trim():'',handwriting:isParcel&&strokes.length?strokes:null});if(isWinter)Object.assign(config,{date:f.date.value.trim(),clues:lines(f.clues.value),captions:lines(f.captions.value),code:f.code.value.trim(),secret:f.secret.value.trim()})}const data=new FormData();data.append('data',JSON.stringify({template,config}));let total=0;if(!isStar){for(const name of ['photo','voice','music'])for(const file of f[name].files){if(file.size>(name==='photo'?4:8)*1024*1024)throw Error(name==='photo'?'单张照片不能超过 4MB':'音频不能超过 8MB');total+=file.size;appendUpload(data,name,file)}}if(total>24*1024*1024)throw Error('素材总量不能超过 24MB');return data}
+const FORMAT={'image/jpeg':'JPG','image/png':'PNG','image/webp':'WebP','audio/mpeg':'MP3','audio/wav':'WAV','audio/ogg':'OGG','audio/mp4':'M4A/MP4','audio/aac':'AAC','audio/webm':'WebM','image/heic':'HEIC/HEIF','image/avif':'AVIF','image/gif':'GIF','audio/flac':'FLAC','audio/amr':'AMR','audio/3gpp':'3GP','application/pdf':'PDF','application/zip':'ZIP'};
+const SLOT={photo:'照片',voice:'语音祝福',music:'背景音乐'};
+const SUPPORTED=new Set(Object.values(MIME_EXT));
+function detectFormat(a){
+  const sig=(i,s)=>Array.from(s).every((v,j)=>a[i+j]===v.charCodeAt(0));
+  if(a[0]===255&&a[1]===216&&a[2]===255)return 'image/jpeg';
+  if(a[0]===137&&sig(1,'PNG')&&a[4]===13&&a[5]===10)return 'image/png';
+  if(sig(0,'RIFF')&&sig(8,'WEBP'))return 'image/webp';
+  if(sig(0,'RIFF')&&sig(8,'WAVE'))return 'audio/wav';
+  if(sig(0,'GIF87a')||sig(0,'GIF89a'))return 'image/gif';
+  if(sig(4,'ftyp')){const brands=String.fromCharCode(...a.subarray(8,Math.min(a.length,64)));if(/avif|avis/.test(brands))return 'image/avif';if(/heic|heix|hevc|hevx|mif1|msf1|heim|heis/.test(brands))return 'image/heic';if(/3gp[0-9a-z]/i.test(brands))return 'audio/3gpp';return 'audio/mp4'}
+  if(sig(0,'OggS'))return 'audio/ogg';
+  if(sig(0,'fLaC'))return 'audio/flac';
+  if(sig(0,'#!AMR'))return 'audio/amr';
+  if(sig(0,'ID3'))return 'audio/mpeg';
+  if(a[0]===255&&(a[1]&246)===240)return 'audio/aac';
+  if(a[0]===255&&(a[1]&224)===224)return 'audio/mpeg';
+  if(a[0]===26&&a[1]===69&&a[2]===223&&a[3]===163)return 'audio/webm';
+  if(sig(0,'%PDF'))return 'application/pdf';
+  if(a[0]===80&&a[1]===75)return 'application/zip';
+  return '';
+}
+async function inspectUpload(file,slot){
+  const label=SLOT[slot],declared=file.type||'未提供',ext=file.name.toLowerCase().split('.').pop(),expected=MIME_EXT[ext],limit=slot==='photo'?4:8;
+  const size=(file.size/1024/1024).toFixed(2)+' MB';
+  let detected='',error='',hex='';
+  if(!file.size)error='文件为空，请重新选择。';
+  else {try{const bytes=new Uint8Array(await file.slice(0,128).arrayBuffer());detected=detectFormat(bytes);hex=Array.from(bytes.slice(0,12),b=>b.toString(16).padStart(2,'0')).join(' ')}catch{error='无法读取文件，请重新选择。'}}
+  if(!error&&file.size>limit*1024*1024)error='超过 '+limit+' MB 限制。';
+  if(!error&&!detected)error='无法识别文件实际格式（文件头 '+(hex||'空')+'），请重新导出为'+(slot==='photo'?' JPG/PNG/WebP。':' MP3 或 WAV。');
+  if(!error&&(!SUPPORTED.has(detected)||!detected.startsWith(slot==='photo'?'image/':'audio/')))error='实际格式为 '+(FORMAT[detected]||detected)+'，此处不支持；请转换为'+(slot==='photo'?' JPG/PNG/WebP。':' MP3/WAV/M4A/AAC/OGG/WebM。');
+  const detail='实际：'+(FORMAT[detected]||'未知')+' · '+size+' · 手机标识：'+declared;
+  return {file,slot,label,type:detected,error,detail,corrected:!!expected&&expected!==detected&&!error};
+}
+function renderChecks(slot,items){const box=$('#check-'+slot);box.replaceChildren();for(const item of items){const row=document.createElement('span');row.className='check-item '+(item.error?'bad':'good');const title=document.createElement('strong');title.textContent=(item.error?'不通过：':'通过：')+item.file.name;const detail=document.createElement('span');detail.textContent=item.detail+(item.error?'；'+item.error:item.corrected?'；扩展名与内容不同，已按实际格式上传。':'');row.append(title,detail);box.append(row)}}
+const checkVersions={};
+async function inspectSlot(slot){const version=(checkVersions[slot]||0)+1;checkVersions[slot]=version;const selected=Array.from(f[slot].files);const items=await Promise.all(selected.map(file=>inspectUpload(file,slot)));if(checkVersions[slot]===version)renderChecks(slot,items);return items}
+for(const slot of Object.keys(SLOT))f[slot].addEventListener('change',()=>inspectSlot(slot));
+async function validateUploads(){const all=(await Promise.all(Object.keys(SLOT).map(inspectSlot))).flat();const errors=all.filter(x=>x.error);if(errors.length)throw Error('以下素材未通过检测：\n'+errors.map(x=>x.label+'「'+x.file.name+'」：'+x.error).join('\n'));return all}
+function appendUpload(data,item){data.append(item.slot,item.file.type===item.type?item.file:new Blob([item.file],{type:item.type}),item.file.name)}
+async function formData(){const isParcel=template==='secret-parcel',isWinter=template==='winter-snowglobe',isStar=template==='starry-christmas';const photo=lines(f.photoUrl.value),config={to:f.to.value.trim(),from:f.from.value.trim(),letter:isStar?'':f.letter.value.trim(),wish:isParcel?'':f.wish.value.trim()};if(!isStar){Object.assign(config,{photo:isParcel?photo[0]||'':'',photos:isWinter?photo:[],voice:f.voiceUrl.value.trim(),music:f.musicUrl.value.trim(),background:isParcel?f.background.value.trim():'',foreground:isParcel?f.foreground.value.trim():'',handwriting:isParcel&&strokes.length?strokes:null});if(isWinter)Object.assign(config,{date:f.date.value.trim(),clues:lines(f.clues.value),captions:lines(f.captions.value),code:f.code.value.trim(),secret:f.secret.value.trim()})}const data=new FormData();data.append('data',JSON.stringify({template,config}));let total=0;if(!isStar){for(const item of await validateUploads()){total+=item.file.size;appendUpload(data,item)}}if(total>24*1024*1024)throw Error('素材总量不能超过 24MB');return data}
 function fill(card){previous=card;template=card.template;for(const radio of f.template)radio.checked=radio.value===template;setTemplate(false);$('#template-group').disabled=true;const c=card.config;for(const k of ['to','from','letter','wish','background','foreground','date','code','secret'])f[k].value=c[k]||'';f.photoUrl.value=template==='winter-snowglobe'?(c.photos||[]).join('\n'):c.photo||'';f.voiceUrl.value=c.voice||'';f.musicUrl.value=c.music||'';f.clues.value=(c.clues||[]).join('\n');f.captions.value=(c.captions||[]).join('\n');strokes=c.handwriting||[];draw();f.key.required=false;$('#key-field').hidden=true;$('#submit').textContent='保存修改'}
 function show(card,editToken){const link=G.share(card.template,card.id);$('#link').value=link;$('#preview').href=link;let management=new URL(location.href);management.search='';management.hash='edit='+card.id+'.'+editToken;$('#editLink').value=management.href;$('#result').hidden=false;window.drawGreetingQR($('#qr'),link);$('#result').scrollIntoView({behavior:'smooth',block:'start'})}
 async function copy(input,button){try{await navigator.clipboard.writeText(input.value);button.textContent='已复制'}catch{input.focus();input.select();button.textContent='请选择文字复制'}}
 $('#copy').onclick=()=>copy($('#link'),$('#copy'));$('#copyEdit').onclick=()=>copy($('#editLink'),$('#copyEdit'));$('#saveQR').onclick=()=>{const a=document.createElement('a');a.href=$('#qr').toDataURL('image/png');a.download='圣诞贺卡二维码.png';a.click()};
-form.onsubmit=async e=>{e.preventDefault();if(!ready)return;const btn=$('#submit');btn.disabled=true;message('正在保存贺卡与素材…');try{const body=formData(),card=await G.request(edit?'/cards/'+edit.id:'/cards',{method:edit?'PUT':'POST',headers:{Authorization:'Bearer '+(edit?edit.token:(testKey||f.key.value.trim()))},body});const token=edit?.token||card.editToken;edit={id:card.id,token};testKey='';f.key.value='';fill(card);for(const name of ['photo','voice','music'])f[name].value='';photos();show(card,token);message('保存成功，分享链接保持不变。')}catch(e){if(testKey&&e.message==='制卡码不正确'){testKey='';f.key.required=true;$('#key-field').hidden=false;$('#test-banner').hidden=true;message('测试入口已失效，请输入新的制卡码。')}else message(e.message)}finally{btn.disabled=!ready}};
+form.onsubmit=async e=>{e.preventDefault();if(!ready)return;const btn=$('#submit');btn.disabled=true;message('正在保存贺卡与素材…');try{const body=await formData(),card=await G.request(edit?'/cards/'+edit.id:'/cards',{method:edit?'PUT':'POST',headers:{Authorization:'Bearer '+(edit?edit.token:(testKey||f.key.value.trim()))},body});const token=edit?.token||card.editToken;edit={id:card.id,token};testKey='';f.key.value='';fill(card);for(const name of ['photo','voice','music']){f[name].value='';renderChecks(name,[])}photos();show(card,token);message('保存成功，分享链接保持不变。')}catch(e){if(testKey&&e.message==='制卡码不正确'){testKey='';f.key.required=true;$('#key-field').hidden=false;$('#test-banner').hidden=true;message('测试入口已失效，请输入新的制卡码。')}else message(e.message)}finally{btn.disabled=!ready}};
 (async()=>{try{const h=await G.request('/health');if(!h.ok)throw Error('制卡服务尚未完成配置');ready=true;$('#service').textContent='服务已连接';$('#service').classList.add('ready');const m=location.hash.match(/^#edit=([A-Za-z0-9_-]{16})\.([A-Za-z0-9_-]{32})$/);if(m){edit={id:m[1],token:m[2]};let card=await G.request('/cards/'+edit.id);fill(card)}$('#submit').disabled=false}catch(e){ready=false;$('#service').textContent='服务未连接';message(e.message);$('#submit').disabled=true}})();
 })();

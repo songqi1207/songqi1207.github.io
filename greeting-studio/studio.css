@@ -3,3 +3,5 @@
 #key-field>label{margin-bottom:5px}.key-row{display:flex;align-items:stretch;gap:6px}.key-row input{flex:1;min-width:0;margin-top:0!important;user-select:text;-webkit-user-select:text}.key-row button{flex:none;padding:8px 10px;min-width:50px}.key-row+.fine{margin:6px 0 12px}
 
 .test-banner{padding:10px 12px;border:1px solid #b9bc9d;border-radius:8px;background:#eef1e3;color:#315b43;font-size:14px;font-weight:600;margin-bottom:10px}
+
+.file-check{display:block;margin-top:5px}.file-check:empty{display:none}.check-item{display:block;padding:8px 9px;margin:5px 0;border-radius:7px;font:12px/1.55 system-ui;overflow-wrap:anywhere}.check-item strong,.check-item>span{display:block}.check-item.good{background:#e9efe3;color:#315b43}.check-item.bad{background:#f8e6e0;color:#9b3544}#message{white-space:pre-line}
