@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161325"><title>雪夜回望 · 圣诞贺卡实验室</title><style>
-*{box-sizing:border-box}html{color-scheme:dark;background:#151225;color:#fff2db;font:14px/1.5 system-ui,sans-serif}body{margin:0;background:radial-gradient(ellipse at 45% 35%,#362239,#121322 75%);min-height:100svh}main{width:min(100%,560px);margin:auto;padding:16px max(14px,env(safe-area-inset-left)) 23px max(14px,env(safe-area-inset-right))}header{display:flex;justify-content:space-between;align-items:center;color:#d4c3cb;font-size:11px;letter-spacing:.05em}a{color:inherit;text-decoration:none}small{letter-spacing:.23em;color:#f5ceb0;font:10px Georgia,serif}h1{font:normal clamp(29px,7vw,40px)/1.2 "Songti SC",SimSun,serif;letter-spacing:.15em;margin:18px 0 6px}header+p{margin:0}.intro{font-size:12px;color:#dbc5c6;margin:0 0 12px}.stage{width:100%;aspect-ratio:10/13;max-height:68svh;position:relative;border:1px solid #ccaa906c;border-radius:16px;overflow:hidden;isolation:isolate;box-shadow:0 18px 55px #09071091;touch-action:pan-y;background:#231d35}.stage[data-phase=street]{cursor:ew-resize}.stage canvas{width:100%;height:100%;display:block}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 48px #0b0a1e78}.split{position:absolute;z-index:2;inset:0 auto 0 var(--p,0%);width:1px;background:#ffe3b3;box-shadow:0 0 13px 1px #ffcf7ea0;pointer-events:none}.knob{position:absolute;z-index:3;top:55%;left:clamp(22px,var(--p,0%),calc(100% - 22px));translate:-50% -50%;width:40px;height:40px;border:1px solid #ffe6b8;border-radius:50%;display:grid;place-items:center;background:#392d45dd;color:#ffe2a6;font-size:19px;box-shadow:0 0 13px #ffc47b5c;pointer-events:none}.stage[data-phase=street]:focus-within .knob{outline:2px solid white;outline-offset:3px}.stage:not([data-phase=street]) :is(.split,.knob){display:none}.scrub,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.end{position:absolute;z-index:4;inset:9% 6% auto;text-align:center;pointer-events:none;color:#fff0ca;text-shadow:0 0 13px #dc9675;text-wrap:balance}.end:not([hidden]){animation:arrival .75s both}.end p{margin:0;font:normal clamp(9px,2.8vw,12px) Georgia,serif;letter-spacing:.32em}.end h2{font:normal clamp(25px,7.2vw,46px) "Songti SC",SimSun,serif;letter-spacing:.17em;margin:.19em 0 0}.end .signature{position:absolute;top:0;left:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}@keyframes arrival{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.control{display:flex;justify-content:space-between;align-items:center;min-height:45px;gap:8px;margin:8px 0 3px;color:#e4cbd0;font-size:12px}.button{background:#f5b9800c;border:1px solid #ebbc9c4d;color:#ffe8d0;border-radius:999px;padding:9px 13px;font:inherit;cursor:pointer;white-space:nowrap}.button:focus-visible{outline:2px solid #ffe1ac;outline-offset:2px}.quiet{display:flex;align-items:center;gap:9px;color:#e2c8c9;font-size:12px}.quiet input{background:transparent;border:0;border-radius:0;border-bottom:1px solid #edbf977a;min-width:0;width:120px;padding:7px 3px;color:#ffe9d0;font:inherit}.quiet input:focus-visible{outline:1px solid #f6cb9d}.quiet button{margin-left:auto}button[hidden],.end[hidden]{display:none}@media(prefers-reduced-motion:reduce){.end{animation:none!important}}
+*{box-sizing:border-box}html{color-scheme:dark;background:#151225;color:#fff2db;font:14px/1.5 system-ui,sans-serif}body{margin:0;background:radial-gradient(ellipse at 45% 35%,#362239,#121322 75%);min-height:100svh}main{width:min(100%,560px);margin:auto;padding:16px max(14px,env(safe-area-inset-left)) 23px max(14px,env(safe-area-inset-right))}header{display:flex;justify-content:space-between;align-items:center;color:#d4c3cb;font-size:11px;letter-spacing:.05em}a{color:inherit;text-decoration:none}small{letter-spacing:.23em;color:#f5ceb0;font:10px Georgia,serif}h1{font:normal clamp(29px,7vw,40px)/1.2 "Songti SC",SimSun,serif;letter-spacing:.15em;margin:18px 0 6px}header+p{margin:0}.intro{font-size:12px;color:#dbc5c6;margin:0 0 12px}.stage{width:100%;aspect-ratio:10/13;max-height:68svh;position:relative;border:1px solid #ccaa906c;border-radius:16px;overflow:hidden;isolation:isolate;box-shadow:0 18px 55px #09071091;touch-action:pan-y;background:#231d35}.stage[data-phase=street]{cursor:ew-resize}.stage canvas{width:100%;height:100%;display:block}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 48px #0b0a1e78}.stage[data-phase=street]{touch-action:none;cursor:crosshair}.stage[data-phase=street]:focus-within{outline:2px solid #ffdfb2;outline-offset:2px}.scrub,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.end{position:absolute;z-index:4;inset:9% 6% auto;text-align:center;pointer-events:none;color:#fff0ca;text-shadow:0 0 13px #dc9675;text-wrap:balance}.end:not([hidden]){animation:arrival .75s both}.end p{margin:0;font:normal clamp(9px,2.8vw,12px) Georgia,serif;letter-spacing:.32em}.end h2{font:normal clamp(25px,7.2vw,46px) "Songti SC",SimSun,serif;letter-spacing:.17em;margin:.19em 0 0}.end .signature{position:absolute;top:0;left:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}@keyframes arrival{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.control{display:flex;justify-content:space-between;align-items:center;min-height:45px;gap:8px;margin:8px 0 3px;color:#e4cbd0;font-size:12px}.button{background:#f5b9800c;border:1px solid #ebbc9c4d;color:#ffe8d0;border-radius:999px;padding:9px 13px;font:inherit;cursor:pointer;white-space:nowrap}.button:focus-visible{outline:2px solid #ffe1ac;outline-offset:2px}.quiet{display:flex;align-items:center;gap:9px;color:#e2c8c9;font-size:12px}.quiet input{background:transparent;border:0;border-radius:0;border-bottom:1px solid #edbf977a;min-width:0;width:120px;padding:7px 3px;color:#ffe9d0;font:inherit}.quiet input:focus-visible{outline:1px solid #f6cb9d}.quiet button{margin-left:auto}button[hidden],.end[hidden]{display:none}@media(prefers-reduced-motion:reduce){.end{animation:none!important}}
 </style><main>
 <header><a href="../">‹ 交互实验室</a><small>NO. 16 / THE LIGHTS BELOW</small></header>
-<h1>雪夜回望</h1><p class="intro">把雪街点亮，等灯光带你飞一圈。</p>
+<h1>雪夜回望</h1><p class="intro">用指尖送一点暖光进雪夜。</p>
 <div class="stage" id="stage" data-phase="street">
 <canvas id="scene" aria-label="雪街、圣诞树和飞到空中的窗灯"></canvas>
-<div class="split"></div><div class="knob" aria-hidden="true">‹›</div>
+
 <input id="scrub" class="scrub" type="range" value="0" min="0" max="100" aria-label="拖亮雪街">
 <div id="end" class="end" hidden><p>MERRY CHRISTMAS</p><h2>圣诞快乐</h2><span class="signature" id="signature"></span></div></div>
-<div class="control"><span id="hint" role="status">向右拖，拖到底再松手。</span><button type="button" id="go" class="button">点亮雪街</button></div>
+<div class="control"><span id="hint" role="status">手指划过雪街，把窗灯点亮。</span><button type="button" id="go" class="button">点亮雪街</button></div>
 <div class="quiet"><label for="someone">收件人</label><input id="someone" placeholder="填名字试试" maxlength="12" autocomplete="off"><button class="button" id="music" type="button" aria-pressed="true">声音开</button></div>
 </main><script>
 'use strict';
@@ -153,23 +153,99 @@ function flightLight(v,t,ms){
  const loc=t<.40?[Math.sin(t*28)*.64,2.8+t*5,mix(2,treeZ-2,cl(t/.40))]:[Math.cos(mix(-Math.PI/2,Math.PI*.68,cl((t-.4)/.39)))*5.7,7.6+Math.sin(t*17)*1.4,treeZ+Math.sin(mix(-Math.PI/2,Math.PI*.68,cl((t-.4)/.39)))*6.24];
  const at=peek(loc,v);if(!at)return;const [x,y,d]=at,r=cl(v.len*.18/d,1.8,8);ctx.save();ctx.globalCompositeOperation='screen';glow(x,y,r*7,'#ffdf9894','#e99a4a00');ball(x,y,r*.65,'#fff0c6');for(let i=0;i<21;i++){const f=i/20,a=i*1.7+t*5,dx=Math.cos(a)*r*f*4,dy=Math.sin(a)*r*f*3+r*f*2;ball(x+dx,y+dy,r*(1-f)*.55,'rgba(255,211,159,'+(.78*(1-f))+')')}ctx.restore();
 }
-function frame(ms,progress){const t=progress===undefined?0:cl(progress);if(phase==='street'){if(amount<100)renderWorld(0,false,ms);if(amount>0){ctx.save();ctx.beginPath();ctx.rect(0,0,W*amount/100,H);ctx.clip();renderWorld(0,true,ms);ctx.restore();}}else{const v=renderWorld(t,true,ms);flightLight(v,t,ms);nameLights(v,t,ms)}flakes(ms,t);}
-function resize(){const r=canvas.getBoundingClientRect();W=Math.max(150,r.width);H=Math.max(150,r.height);dpr=Math.min(1.7,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);frame(performance.now(),phase==='final'?1:phase==='flight'?cl((performance.now()-start)/7950):0);}
-function set(v){amount=Math.round(cl(v,0,100));stage.style.setProperty('--p',amount+'%');range.value=amount;range.setAttribute('aria-valuetext',amount+'% 已点亮');frame(performance.now());}
-function reveal(t){phase=t?'final':'street';stage.dataset.phase=phase;end.hidden=!t;range.disabled=t;go.hidden=false;go.textContent=t?'再飞一次':'点亮雪街';hint.textContent=t?'灯光把祝福送到了。':'向右拖，拖到底再松手。';}
+const brushCache={};let wake=[],hot=null,hotId=0,litCells=new Set(),travel=0,brushRaf=0,exposure=0,finishedStroke=false,flightFade=0;
+const brushCanvas=()=>document.createElement('canvas');
+function allocate(){
+ for(const id of ['cold','warm','mask','mix']){
+  const layer=brushCache[id]||(brushCache[id]=brushCanvas());layer.width=canvas.width;layer.height=canvas.height;
+ }
+ const m=brushCache.mask.getContext('2d');m.setTransform(dpr,0,0,dpr,0,0);
+ renderWorld(0,false,0);brushCache.cold.getContext('2d').drawImage(canvas,0,0);
+ renderWorld(0,true,0);brushCache.warm.getContext('2d').drawImage(canvas,0,0);
+ for(const p of wake)paint(p);
+}
+function paint(p){
+ const m=brushCache.mask.getContext('2d'),x=p[0]*W,y=p[1]*H,R=Math.min(W,H)*.28;
+ m.save();m.translate(x,y);m.scale(1,1.21);
+ const g=m.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.34,'rgba(255,255,255,.40)');g.addColorStop(.68,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');
+ m.fillStyle=g;m.fillRect(-R,-R,R*2,R*2);m.restore();
+}
+function spot(p){
+ if(wake.length>=360)return;
+ wake.push(p);paint(p);
+}
+function seedTouch(p){hot=p;spot(p);markCell(p);}
+function markCell(p){const ix=Math.min(4,Math.floor(p[0]*5)),iy=Math.min(5,Math.floor(p[1]*6));litCells.add(ix+':'+iy);}
+function brush(e){
+ const r=stage.getBoundingClientRect(),p=[cl((e.clientX-r.left)/r.width),cl((e.clientY-r.top)/r.height)],before=hot;
+ if(!before){seedTouch(p);return}
+ const d=Math.hypot((p[0]-before[0])*W,(p[1]-before[1])*H);
+ if(d>.4){
+  travel+=d/Math.min(W,H);
+  const n=Math.min(48,Math.ceil(d/Math.max(4,Math.min(W,H)*.024)));
+  for(let i=1;i<=n;i++){const q=lerp(before,p,i/n);spot(q);markCell(q);}
+ }
+ hot=p;finishedStroke=travel>=.61&&litCells.size>=3;
+ const value=Math.min(100,Math.round(Math.min(travel/.61,litCells.size/3)*100));
+ range.value=value;range.setAttribute('aria-valuetext',value+'% 已点亮');
+ const marker=finishedStroke?'ready':'brushing';
+ if(stage.dataset.brush!==marker){
+   stage.dataset.brush=marker;
+   hint.textContent=finishedStroke?'松手，跟着光飞。':'暖光跟着手走。';
+ }
+}
+function dirGlow(ms,fade){
+ if(!hot||fade>=1)return;
+ const [px,py]=hot,x=px*W,y=py*H,R=W*.265,a=fade===0?1:1-fade;
+ ctx.save();ctx.globalCompositeOperation='screen';
+ const g=ctx.createRadialGradient(x,y,0,x,y,R);
+ g.addColorStop(0,'rgba(255,201,128,'+a*.39+')');g.addColorStop(.42,'rgba(255,171,109,'+a*.13+')');g.addColorStop(1,'rgba(255,121,94,0)');
+ ctx.fillStyle=g;ctx.fillRect(x-R,y-R,R*2,R*2);
+ for(let j=0;j<12;j++){
+  const q=j*2.399, d=(.14+(j%7)*.064)*R, wave=rm.matches?0:Math.sin(ms*.0027+j)*3.5;
+  ball(x+Math.cos(q)*d+wave,y+Math.sin(q)*d-wave,(j%4===0?1.45:.65),'rgba(255,223,159,'+a*(j%3===0?.84:.48)+')');
+ }
+ ctx.restore();
+}
+function cachedStreet(ms,full=0){
+ const v=brushCache.mix.getContext('2d');
+ v.clearRect(0,0,canvas.width,canvas.height);
+ v.drawImage(brushCache.warm,0,0);
+ v.globalCompositeOperation='destination-in';
+ v.drawImage(brushCache.mask,0,0);
+ v.globalCompositeOperation='source-over';
+ ctx.drawImage(brushCache.cold,0,0,W,H);
+ if(full>0){ctx.globalAlpha=full;ctx.drawImage(brushCache.warm,0,0,W,H);ctx.globalAlpha=1}
+ ctx.drawImage(brushCache.mix,0,0,W,H);
+ if(phase==='street'&&hot===null&&!wake.length){
+  const pulse=rm.matches?.6:.65+.24*Math.sin(ms*.003),x=.507*W,y=.729*H;
+  glow(x,y,W*.137,'rgba(255,181,98,'+pulse*.42+')','#fe9d4900');
+  ball(x,y,2.4,'rgba(255,213,138,'+pulse*.9+')');
+ }
+ dirGlow(ms,full);
+}
+function requestBrush(){
+ if(brushRaf)return;
+ brushRaf=requestAnimationFrame(ms=>{brushRaf=0;if(phase==='street')frame(ms);});
+}
+
+function frame(ms,progress){const t=progress===undefined?0:cl(progress);if(phase==='street'||(phase==='flight'&&ms-start<flightFade)){
+ const fade=phase==='street'?exposure:smooth((ms-start)/flightFade);cachedStreet(ms,fade);
+ }else{const v=renderWorld(t,true,ms);flightLight(v,t,ms);nameLights(v,t,ms)}flakes(ms,t);}
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(150,r.width);H=Math.max(150,r.height);dpr=Math.min(1.7,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);allocate();frame(performance.now(),phase==='final'?1:phase==='flight'?cl((performance.now()-start-flightFade)/7950):0);}
+function reveal(t){phase=t?'final':'street';stage.dataset.phase=phase;end.hidden=!t;range.disabled=t;go.hidden=false;go.textContent=t?'再飞一次':'点亮雪街';hint.textContent=t?'灯光把祝福送到了。':'手指划过雪街，把窗灯点亮。';}
 function finish(keyboard){reveal(true);frame(performance.now(),1);if(keyboard)go.focus({preventScroll:true})}
-function flight(keyboard=false){if(phase!=='street')return;initSound();notes.clear();amount=100;range.value=100;range.disabled=true;go.hidden=false;go.textContent='直接看祝福';phase='flight';stage.dataset.phase=phase;hint.textContent='窗灯带路。';const n=someone.value.trim();lightName=n||'给此刻的你';$('signature').textContent='送给 '+lightName;dots=textSeed(lightName);if(rm.matches){finish(keyboard);return}start=performance.now();
+function flight(keyboard=false){if(phase!=='street')return;initSound();notes.clear();amount=100;range.value=100;range.disabled=true;go.hidden=false;go.textContent='直接看祝福';phase='flight';stage.dataset.phase=phase;hint.textContent='窗灯带路。';const n=someone.value.trim();lightName=n||'给此刻的你';$('signature').textContent='送给 '+lightName;dots=textSeed(lightName);if(rm.matches){finish(keyboard);return}flightFade=wake.length?620:0;start=performance.now();
  const queue=[[.015,523.25],[.15,659.25],[.29,783.99],[.44,1046.5],[.59,783.99],[.76,1046.5],[.84,1318.51],[.92,1567.98]];
- function tick(ms){if(phase!=='flight')return;const t=cl((ms-start)/7950);for(let i=0;i<queue.length;i++)if(t>=queue[i][0]&&!notes.has(i)){notes.add(i);tone(queue[i][1],i>4?.067:.049);}frame(ms,t);if(t<1)anim=requestAnimationFrame(tick);else finish(keyboard);}
+ function tick(ms){if(phase!=='flight')return;const t=cl((ms-start-flightFade)/7950);for(let i=0;i<queue.length;i++)if(t>=queue[i][0]&&!notes.has(i)){notes.add(i);tone(queue[i][1],i>4?.067:.049);}frame(ms,t);if(t<1)anim=requestAnimationFrame(tick);else finish(keyboard);}
  anim=requestAnimationFrame(tick);
 }
-function reset(){cancelAnimationFrame(anim);pointer=null;reveal(false);notes.clear();set(0);}
-const at=e=>{const r=stage.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
-stage.addEventListener('pointerdown',e=>{if(phase==='street'&&pointer===null&&e.button<=0&&e.target!==range){pointer=e.pointerId;stage.setPointerCapture(pointer);set(at(e));}});
-stage.addEventListener('pointermove',e=>{if(pointer===e.pointerId)set(at(e));});
-stage.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;pointer=null;set(at(e));if(amount>=93)flight(false);});
-stage.addEventListener('pointercancel',e=>{if(pointer===e.pointerId)pointer=null;});
-range.addEventListener('input',()=>{if(phase!=='street')return;set(+range.value);if(amount===100)flight(true);});
+function reset(){cancelAnimationFrame(anim);cancelAnimationFrame(brushRaf);brushRaf=0;pointer=null;hot=null;wake=[];travel=0;finishedStroke=false;litCells.clear();exposure=0;stage.removeAttribute('data-brush');const m=brushCache.mask.getContext('2d');m.clearRect(0,0,W,H);range.value=0;range.setAttribute('aria-valuetext','0% 已点亮');reveal(false);notes.clear();frame(performance.now(),0);}
+stage.addEventListener('pointerdown',e=>{if(phase==='street'&&pointer===null&&e.button<=0&&e.target!==range){pointer=e.pointerId;stage.setPointerCapture(pointer);hot=null;brush(e);stage.dataset.brush=finishedStroke?'ready':'brushing';requestBrush();}});
+stage.addEventListener('pointermove',e=>{if(pointer===e.pointerId){brush(e);requestBrush();}});
+stage.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;brush(e);pointer=null;if(finishedStroke)flight(false);else{hot=null;requestBrush();stage.dataset.brush='paused';hint.textContent='窗灯还亮着。再往前划一点。';}});
+stage.addEventListener('pointercancel',e=>{if(pointer===e.pointerId){pointer=null;hot=null;requestBrush();}});
+range.addEventListener('input',()=>{if(phase!=='street')return;const n=+range.value;exposure=n/100;range.setAttribute('aria-valuetext',n+'% 已点亮');if(n===100)flight(true);else requestBrush();});
 go.addEventListener('click',e=>{if(phase==='street')flight(e.detail===0);else if(phase==='flight'){cancelAnimationFrame(anim);finish(e.detail===0);}else reset();});
 music.addEventListener('click',()=>{muted=!muted;music.setAttribute('aria-pressed',String(!muted));music.textContent=muted?'声音关':'声音开';if(master&&ac)master.gain.setTargetAtTime(muted?0:1,ac.currentTime,.04);if(!muted)initSound();});
 new ResizeObserver(resize).observe(stage);resize();
