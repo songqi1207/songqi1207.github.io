@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1728">
+<title>连出一颗专属星座 · 贺卡实验室</title>
+<style>
+:root{color-scheme:dark;--ink:#f8ecdb;--mute:#a9b8c5;--gold:#f1c487;--border:#8da4bc44;--panel:#101e31;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);min-height:100svh;background:radial-gradient(ellipse at 16% 15%,#23384a 0,transparent 48%),radial-gradient(ellipse at 94% 44%,#232839 0,transparent 40%),#0d1728}
+main{max-width:560px;margin:auto;padding:clamp(14px,4vw,29px) clamp(13px,4vw,22px) max(24px,env(safe-area-inset-bottom));}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;letter-spacing:.08em;color:#c6d0da}
+.top a{color:inherit;text-decoration:none;padding:8px 0}.top a:hover{text-decoration:underline}.plate{border:1px solid var(--border);border-radius:30px;background:#162235;padding:5px 11px;font:10px Georgia,serif;letter-spacing:.14em}
+.heading{padding:19px 2px 17px}.kicker{margin:0 0 7px;color:var(--gold);font:11px Georgia,serif;letter-spacing:.28em}
+h1{margin:0 0 8px;font:500 clamp(27px,7vw,44px)/1.2 "Songti SC","Noto Serif CJK SC",SimSun,Georgia,serif;letter-spacing:.09em}
+.heading p:last-child{margin:0;color:#c3ccd6;font-size:13px;letter-spacing:.045em}
+.stage{position:relative;isolation:isolate;aspect-ratio:480/500;overflow:hidden;border-radius:18px;border:1px solid #b0c4df59;background:#15263b;box-shadow:0 17px 48px #04091062;touch-action:pan-y;user-select:none}
+.stage::after{content:"";position:absolute;z-index:1;inset:7px;border-radius:12px;border:1px solid #d9ddea26;pointer-events:none}
+.art,.edges{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.edges{z-index:2}.stars{position:absolute;inset:0;z-index:3;pointer-events:none}
+.star{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;appearance:none;border:0;border-radius:50%;background:none;padding:0;pointer-events:none;touch-action:none;outline-offset:-2px;color:#dbe4ee52}
+.star::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.star[aria-current="step"]{color:#fff4ce;z-index:2;pointer-events:auto;cursor:pointer}
+.star[aria-current="step"]::before{width:8px;height:8px;box-shadow:0 0 12px 4px #f6c26cbd,0 0 28px 8px #f6c26c62}
+.star[aria-current="step"]::after{content:"";position:absolute;inset:6px;border:1px solid #fad6a3b8;border-radius:50%;animation:beacon 2.4s ease-out infinite}
+.star.done{color:#ffebae}.star.done::before{width:6px;height:6px;box-shadow:0 0 11px 2px #ffcb7d99}.star:focus-visible{outline:2px solid #fff8de}
+@keyframes beacon{0%{opacity:.93;transform:scale(.58)}80%,100%{opacity:.24;transform:scale(1.12)}}
+.frame-tag{position:absolute;z-index:2;bottom:20px;left:21px;margin:0;color:#b6c8e0;font:10px Georgia,serif;letter-spacing:.20em;pointer-events:none}.frame-tag::before{content:"✧";color:var(--gold);font-size:15px;margin-right:7px}.frame-tag strong{font-weight:normal}
+#veiled{opacity:0;transition:opacity 1.1s}.finished #veiled{opacity:1}.finished .frame-tag{color:#ffdea4}.finished #distant{opacity:.35}
+#potential{opacity:0}.dragging #potential{opacity:.92}
+.trail{fill:none;stroke:#e8bd7a;stroke-width:1.25;path-length:1;stroke-dasharray:1;stroke-dashoffset:var(--dash,0);animation:draw .42s cubic-bezier(.22,.61,.36,1) both;filter:url(#lineGlow)}
+.trail.extra{stroke:#afd6dfb3;stroke-width:.8}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.status{display:grid;grid-template-columns:1fr auto;align-items:center;padding:15px 2px 0;gap:8px 10px}.status p{margin:0;font-size:13px;color:#c5d2df;line-height:1.65}.status output{font:14px Georgia,serif;color:var(--gold);white-space:nowrap}.steps{display:flex;gap:4px;grid-column:1/-1}.steps i{height:2px;border-radius:9px;background:#405166;flex:1}.steps .done{background:#dfa359;box-shadow:0 0 4px #f1c48750}.steps .next-line{background:#f6dd9e80}
+.reveal{position:relative;margin:14px 0 0;padding:18px 18px 19px;border-radius:14px;border:1px solid #e0b47e49;background:radial-gradient(at 8% 0,#b38a4a30,transparent 78%),#152239;animation:arrive .62s both}.reveal .kicker{margin:0 0 7px}.reveal h2{margin:0 0 7px;font:500 24px/1.4 "Songti SC","Noto Serif CJK SC",SimSun,Georgia,serif;overflow-wrap:anywhere}.reveal p:last-child{margin:0;color:#cfd8e2;font-size:13px;line-height:1.7}
+@keyframes arrive{from{transform:translateY(7px);opacity:0}to{transform:none;opacity:1}}
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:15px}.small{appearance:none;background:#a3bad610;border:1px solid var(--border);color:#d5e0ea;font:12px system-ui;padding:7px 12px;min-height:36px;border-radius:8px;cursor:pointer}.small:hover,.small:focus-visible{background:#abbfd033;color:#fff}.small:disabled{opacity:.4;cursor:default}
+form{display:flex;margin-top:9px;gap:8px}input{font:16px system-ui;min-width:0;max-width:220px;color:var(--ink);background:#121d2d;border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="../">← 贺卡实验室</a><span class="plate">WINTER ATLAS · NO. 01</span></div>
+<header class="heading"><p class="kicker">THE LONGEST NIGHT</p><h1>连出一颗专属星座</h1><p>每点亮一颗星，就离冬夜的祝福近一点。</p></header>
+<div class="stage" id="stage" aria-label="可点选的冬夜星空">
+<svg class="art" viewBox="0 0 480 500" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2=".06" y2="1"><stop stop-color="#121a32"/><stop offset=".54" stop-color="#253d5b"/><stop offset="1" stop-color="#678994"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fae5bc" stop-opacity=".35"/><stop offset=".29" stop-color="#c8d0d2" stop-opacity=".22"/><stop offset="1" stop-color="#a2b4c7" stop-opacity="0"/></radialGradient>
+<linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#839fb7"/><stop offset="1" stop-color="#374e68"/></linearGradient>
+<linearGradient id="forest" x2="0" y2="1"><stop stop-color="#344e60"/><stop offset="1" stop-color="#0a1527"/></linearGradient>
+<linearGradient id="snow" x2="0" y2="1"><stop stop-color="#617c91"/><stop offset="1" stop-color="#1b304b"/></linearGradient>
+<linearGradient id="aurora" x1="0" y1="0" x2="1" y2=".33"><stop stop-color="#6c86c9" stop-opacity="0"/><stop offset=".27" stop-color="#8aaddd" stop-opacity=".22"/><stop offset=".61" stop-color="#86dcca" stop-opacity=".26"/><stop offset="1" stop-color="#93aea2" stop-opacity="0"/></linearGradient>
+<linearGradient id="deer" x2="0" y2="1"><stop stop-color="#fbe0a1" stop-opacity=".21"/><stop offset="1" stop-color="#ffe0b2" stop-opacity=".025"/></linearGradient>
+<filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="grit"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="dots" width="24" height="33" patternUnits="userSpaceOnUse"><circle cx="11" cy="22" r=".6" fill="#e4d9cc" opacity=".43"/><circle cx="19" cy="11" r=".55" fill="#e4eeee" opacity=".29"/></pattern>
+<path id="pine" d="M0 0 L-4 16-1 15-9 28-4 26-12 40-5 37-15 48-3 46-2 55 2 55 3 46 14 48 7 40 10 41 4 29 8 31 3 19 5 20Z"/>
+<path id="stag" d="M119 247q18 3 31 8c20 4 32-3 58-3 19 0 47 9 69 3 13-13 24-31 33-49l14-20-7-19c10 0 22 7 25 15 11 1 18 10 21 17l15 14-2 8-14 2-25-7-9 19-15 34-15 20-2 39 8 52-11 1-12-49-4-36-26 5-60-9-18 28-11 40 13 18-10 4-19-19 9-55 4-24q-24-9-27-22z"/>
+</defs>
+<rect width="480" height="500" fill="url(#sky)"/>
+<circle cx="111" cy="114" r="91" fill="url(#halo)"/>
+<circle cx="111" cy="114" r="22" fill="#f1dbc1" opacity=".82"/><circle cx="119.5" cy="109" r="20" fill="#37475f"/><circle cx="119.5" cy="109" r="20" fill="#ddddeb" opacity=".075"/>
+<path d="M-40 200Q92 84 201 155T525 123" stroke="url(#aurora)" fill="none" stroke-width="25" filter="url(#haze)"/>
+<path d="M-40 207Q92 91 201 159T525 130" stroke="url(#aurora)" fill="none" stroke-width="3" opacity=".53"/>
+<g id="distant"></g>
+<path d="M0 355 52 310l35 17 45-37 28 17 39-58 35 33 30 63 46-39 35 26 58-65 22 13 55 56v95H0Z" fill="url(#mountain)" opacity=".56"/>
+<path d="M151 313l48-64 35 33-19-5-15-17-11 25-9-2-12 18zM370 306l33-39 22 13 29 32-29-13-7-13-17-10-9 16zM21 337l31-27 17 9-16-3-15 17Z" fill="#b1bfd0" opacity=".39"/>
+<path d="M0 381 36 363l40 10 58-44 53 35 40-6 27 19 51-30 38 21 62-25 75 28v129H0Z" fill="#293f56"/>
+<path d="M0 414q60-30 135-4t133-10q71-34 212 11v89H0Z" fill="url(#forest)"/>
+<g id="treeline"></g>
+<path d="M0 457q83-28 153-11 95 22 183 0 66-18 144-7v61H0Z" fill="url(#snow)"/>
+<path d="M179 500c61-25 160-25 202-55-30 38-90 32-126 55H179Z" fill="#9badbf" opacity=".15"/>
+<g id="pinefront"></g>
+<rect width="480" height="500" fill="url(#dots)" opacity=".4"/>
+<rect width="480" height="500" filter="url(#grit)" opacity=".13" style="mix-blend-mode:soft-light"/>
+<g id="veiled">
+<ellipse cx="263" cy="245" rx="151" ry="153" fill="url(#halo)"/>
+<use href="#stag" fill="url(#deer)" stroke="#f3dfae" stroke-width=".75" opacity=".8"/>
+<path d="M340 191q-10-18-15-37t6-37l12-22m-15 47-26-19-16-27m37 66-25-13-10-13m56 57 17-12" stroke="#f3dfae" fill="none" opacity=".8" stroke-width="1"/>
+<circle cx="354" cy="199" r="1.8" fill="#fff1c2"/>
+<path d="M121 183h11m-5.5-6v12m274 88h12m-6-6v12m-213-80h8m-4-4v8m196-49h6m-3-3v6" stroke="#fbe2b6" opacity=".75" stroke-width="1"/>
+</g>
+</svg>
+<svg class="edges" viewBox="0 0 480 500" aria-hidden="true"><defs><filter id="lineGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="lines"></g><line id="potential" stroke="#f5dba5" stroke-opacity=".7" stroke-dasharray="2 5"/></svg>
+<div class="stars" id="stars"></div>
+<p class="frame-tag"><strong id="frameTag">冬至鹿野 · 星图未完成</strong></p>
+</div>
+<div class="status"><p id="hint" role="status" aria-live="polite">点一下发光的星，也可以沿着星星拖动。</p><output id="counter" aria-label="已点亮的星数">0 / 12</output><div id="steps" class="steps" aria-hidden="true"></div></div>
+<section id="reveal" class="reveal" hidden><p class="kicker">A CONSTELLATION FOR YOU</p><h2 id="greeting">这颗星座，送给你。</h2><p>今晚让小鹿替我跑一趟，把没来得及说的祝福，都送到你窗前。</p></section>
+<div class="controls"><button type="button" class="small" id="rename">写入收件人</button><button type="button" class="small" id="reset" disabled>从头连一次</button></div>
+<form id="nameForm" hidden><label for="recipient" hidden>收件人的名字</label><input id="recipient" type="text" maxlength="18" placeholder="收件人的名字" autocomplete="off"><button type="submit" class="small">写进祝福</button></form>
+</main>
+<script>
+(()=>{ 'use strict';
+const $=id=>document.getElementById(id),svg='http://www.w3.org/2000/svg';
+function art(tag,attrs,where){const node=document.createElementNS(svg,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);where.append(node);return node}
+let seed=19406;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+for(let i=0;i<158;i++){const x=7+rand()*466,y=20+rand()*347,r=.36+rand()*1.32,a=.25+rand()*.63;art('circle',{cx:x,cy:y,r,fill:i%9?'#e1edf9':'#f6d3a1',opacity:a},$('distant'))}
+for(let i=0;i<48;i++){const x=i*10+(rand()-.5)*14,y=350+rand()*49-3*Math.sin(i/4),s=.25+rand()*.67;art('use',{href:'#pine',x:0,y:0,transform:'translate('+x+' '+y+') scale('+s+')',fill:i%3?'#263e51':'#496171',opacity:.64+rand()*.28},$('treeline'))}
+for(const [x,y,s,c] of [[16,332,2.88,'#101d2b'],[40,393,1.56,'#192c3e'],[69,407,1.02,'#293e52'],[0,403,2.5,'#101b2a'],[450,348,2.76,'#132234'],[479,321,3.50,'#0e1c2a'],[423,398,1.22,'#23384c'],[397,420,.9,'#314a5c']]){const t='translate('+x+' '+y+') scale('+s+')';art('use',{href:'#pine',transform:t,fill:c},$('pinefront'));art('path',{d:'M0 5l-2 9 .8 1 -6 12 2-1 -6 11 5-3 -7 10',transform:t,fill:'none',stroke:'#9ab1bf','stroke-width':'.6',opacity:'.44'},$('pinefront'))}
+const points=[[123,249,-1],[157,269,0],[220,256,1],[280,258,2],[315,209,3],[375,219,4],[338,186,4],[319,142,6],[343,94,7],[286,96,7],[297,375,3],[163,373,1]];
+const captions=['尾尖','后背','背脊','肩膀','颈线','鼻尖','耳旁','鹿角','鹿角顶端','另一侧鹿角','前腿','后腿'];
+const starList=[],bars=[],stage=$('stage'),potential=$('potential'),hint=$('hint');
+const quote='点一下发光的星，也可以沿着星星拖动。';
+let step=0,pid=null,previous=null;
+let name=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,18);
+const getText=()=>step===0?quote:step===12?'冬至鹿座，已点亮。':step===10?'鹿角亮了，再点亮小鹿的两条腿。':'继续点发光的星，小鹿快出现了。';
+for(let i=0;i<points.length;i++){const [x,y]=points[i],b=document.createElement('button');b.type='button';b.className='star';b.style.setProperty('--x',(x/480*100)+'%');b.style.setProperty('--y',(y/500*100)+'%');b.setAttribute('aria-label','点亮第 '+(i+1)+' 颗星：'+captions[i]);b.addEventListener('click',e=>{if(i===step)light(e.detail===0)});starList.push(b);$('stars').append(b);let bar=document.createElement('i');bars.push(bar);$('steps').append(bar)}
+function text(){if(hint.textContent!==getText())hint.textContent=getText();$('counter').textContent=step+' / '+points.length;$('reset').disabled=step===0;$('greeting').textContent=name?'这颗星座，送给'+name+'。':'这颗星座，送给你。';$('frameTag').textContent=step===12?'冬至鹿座 · 已点亮':'冬至鹿野 · 星图未完成';$('reveal').hidden=step!==12;stage.classList.toggle('finished',step===12)}
+function update(){for(let i=0;i<points.length;i++){const b=starList[i],current=i===step;b.classList.toggle('done',i<step);b.tabIndex=current?0:-1;if(current){b.removeAttribute('aria-hidden');b.setAttribute('aria-current','step')}else{b.removeAttribute('aria-current');b.setAttribute('aria-hidden','true')}bars[i].classList.toggle('done',i<step);bars[i].classList.toggle('next-line',current)}text()}
+function connect(from,to,extra=false){art('line',{x1:from[0],y1:from[1],x2:to[0],y2:to[1],pathLength:1,class:extra?'trail extra':'trail'},$('lines'))}
+function light(viaKeys=false){if(step>=points.length)return;const p=points[step];if(p[2]>=0)connect(points[p[2]],p);step++;if(step===points.length)for(const [a,b] of [[2,4],[1,3],[6,5],[6,8]])connect(points[a],points[b],true);if(viaKeys){if(step<points.length){starList[step].removeAttribute('aria-hidden');starList[step].focus({preventScroll:true})}else{$('reset').disabled=false;$('reset').focus({preventScroll:true})}}update()}
+function xy(e){const r=stage.getBoundingClientRect();return [(e.clientX-r.left-1)/(r.width-2)*480,(e.clientY-r.top-1)/(r.height-2)*500]}
+function segmentDist(a,b,c){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((c[0]-a[0])*dx+(c[1]-a[1])*dy)/l)):0;return Math.hypot(c[0]-a[0]-dx*t,c[1]-a[1]-dy*t)}
+function preview(p){if(step>=points.length||step===0)return stage.classList.remove('dragging');const a=points[points[step][2]];for(const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:p[0],y2:p[1]}))potential.setAttribute(k,v);stage.classList.add('dragging')}
+stage.addEventListener('pointerdown',e=>{if(pid!==null||step>=points.length||e.button!==0||e.target!==starList[step])return;pid=e.pointerId;previous=xy(e);if(stage.setPointerCapture)stage.setPointerCapture(pid);light();preview(previous)});
+stage.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const p=xy(e),t=Math.min(27,19*480/stage.getBoundingClientRect().width);if(step<points.length&&segmentDist(previous,p,points[step])<t)light();preview(p);previous=p});
+for(const k of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(k,e=>{if(e.pointerId!==pid)return;pid=null;previous=null;stage.classList.remove('dragging')});
+$('reset').addEventListener('click',()=>{step=0;pid=null;previous=null;stage.classList.remove('dragging');$('lines').replaceChildren();update();starList[0].focus({preventScroll:true})});
+$('rename').addEventListener('click',()=>{$('nameForm').hidden=!$('nameForm').hidden;if(!$('nameForm').hidden){$('recipient').value=name;$('recipient').focus()}});
+$('nameForm').addEventListener('submit',e=>{e.preventDefault();name=$('recipient').value.trim().slice(0,18);text();$('nameForm').hidden=true;$('rename').textContent=name?'修改收件人':'写入收件人';$('rename').focus()});
+update();
+})();
+</script>
+</body></html>
