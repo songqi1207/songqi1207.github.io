@@ -29,7 +29,7 @@ function seed(){
  for(const a of [r,b,g,u,v,nr,nb,ng,nu,nv])a.fill(0);
  marks.clear();dropIndex=0;maxReveal=0;done=false;msg.setAttribute('aria-hidden','true');
  for(const [x,y,p,m] of firstFrames)bloom(W*x,H*y,2*(x-.5),6*(.47-y),Math.round(p),m,false);
- for(let i=0;i<12;i++)step();paint();
+ for(let j=0;j<20;j++){let t=j/19,a=t*Math.PI*2.4;let x=W*(.5+.36*Math.cos(a)*(.4+.5*t)),y=H*(.5+.37*Math.sin(a));bloom(x,y,-Math.sin(a)*5,Math.cos(a)*4,j%5===0?1:j%3===0?0:2,.75,false)}for(let i=0;i<15;i++)step();paint();
 }
 function advect(a,x,y,k,t,fade){
  const ix=Math.floor(x),iy=Math.floor(y),s=x-ix,o=y-iy,off=iy*W+ix;
@@ -51,10 +51,10 @@ function paint(){
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
  const k=y*W+x,C=k*4,c=r[k]+b[k]+g[k],vignette=Math.hypot((x-W/2)/W,(y-H/2)/H)*21+hint[k]*2;
  const R=255-vignette,G=242-vignette*1.4,B=216-vignette*1.7;
- const a=(1-Math.exp(-2.2*c))*Math.min(1,.92+(y/H)*.14), rim=Math.sqrt(Math.max(c,0))*hint[k]*4; const d=Math.max(.001,c);
- pixels[C]=R*(1-a)+a*(177*r[k]+115*b[k]+223*g[k])/d+rim;
- pixels[C+1]=G*(1-a)+a*(70*r[k]+60*b[k]+153*g[k])/d+rim;
- pixels[C+2]=B*(1-a)+a*(64*r[k]+75*b[k]+48*g[k])/d+rim;
+ const a=(1-Math.exp(-2.2*c))*Math.min(1,.92+(y/H)*.14), rim=Math.sqrt(Math.max(c,0))*hint[k]*10+Math.sin(x*1.7+y*2.4)*1.4; const d=Math.max(.001,c);
+ pixels[C]=R*(1-a)+a*(156*r[k]+106*b[k]+235*g[k])/d+rim;
+ pixels[C+1]=G*(1-a)+a*(103*r[k]+124*b[k]+181*g[k])/d+rim;
+ pixels[C+2]=B*(1-a)+a*(51*r[k]+112*b[k]+72*g[k])/d+rim;
  pixels[C+3]=255;
  }
  context.putImageData(show,0,0);

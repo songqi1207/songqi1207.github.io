@@ -13,26 +13,28 @@ const deer=[ell(-.25,-.1,.64,.36),ell(.41,.27,.23,.45),ell(.59,.59,.26,.16),ell(
 const village=[...house(-.65,-.72,.65,.69),...house(.11,-.72,.69,.87),...house(.78,-.72,.48,.55),poly([-.95,-.76],[.99,-.76],[1.03,-.91],[-1.05,-.91]),poly([-.13,.13],[-.13,.71],[.02,.71],[.02,.25]),star(.43,1,.13),ell(-.64,.75,.16,.16)];
 const themes=[tree,deer,village],gold=['#9a582c','#d5a469','#b77639','#edbe7b','#7b431e','#dda45d','#b97e47'];
 function partsFor(shapes){return shapes.map((p,i)=>{const z=Math.sin(i*5.37+.7)*1.3,w=.11+(i%3)*.015,k=(z-LZ)/(WZ-LZ),a=p.map(([x,y])=>[x*k,y*k,z+w]),b=p.map(([x,y])=>[x*k,y*k,z-w]);return{idx:i,faces:[a,b.slice().reverse(),...a.map((_,j)=>[a[j],b[j],b[(j+1)%a.length],a[(j+1)%a.length]])]}})}
-function make(canvas,onWin,onActivity){let ctx=canvas.getContext('2d'),parts=[],yaw=0,pitch=0,won=false,drag=null,settle=0,raf=0,tween=0,active=false,theme=0;
-function shape(pts){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
-function spin(v){let c=Math.cos(yaw),s=Math.sin(yaw),t=Math.cos(pitch),u=Math.sin(pitch),x=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c;return[x,v[1]*t-z*u,v[1]*u+z*t]}
-function paint(){raf=0;if(!active)return;let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.7),W=r.width,H=r.height;if(!W||!H)return;if(canvas.width!==Math.round(W*d)||canvas.height!==Math.round(H*d)){canvas.width=Math.round(W*d);canvas.height=Math.round(H*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
-let scale=Math.min(W*.255,H*.14),wx=W*.55,wy=H*.43,ox=W*.57,oy=H*.73,os=scale*.53;
-const faces=parts.flatMap(({faces,idx})=>faces.map((vertices,k)=>{const xyz=vertices.map(spin);return{xyz,k,idx,z:xyz.reduce((a,v)=>a+v[2],0)/xyz.length}}));
-let path=new Path2D;for(let f of faces){let p=f.xyz.map(v=>{let q=(WZ-LZ)/(v[2]-LZ);return[wx+v[0]*q*scale,wy-v[1]*q*scale]});let area=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];area+=a[0]*b[1]-b[0]*a[1]}if(area<0)p.reverse();p.forEach((v,i)=>i?path.lineTo(...v):path.moveTo(...v));path.closePath()}
-ctx.save();ctx.globalCompositeOperation='multiply';ctx.filter='blur(4px)';ctx.fillStyle='#512b38a8';ctx.fill(path);ctx.filter='blur(.65px)';ctx.fillStyle='#442b359e';ctx.fill(path);ctx.restore();
-let g=ctx.createRadialGradient(ox,oy+scale*.80,0,ox,oy+scale*.8,scale*.85);g.addColorStop(0,'#1e0c07a4');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(ox,oy+scale*.73,scale*.78,scale*.16,0,0,TAU);ctx.fill();
-const base=ctx.createLinearGradient(0,oy+scale*.49,0,oy+scale*.78);base.addColorStop(0,'#e8ba72');base.addColorStop(.35,'#916041');base.addColorStop(1,'#4e2f22');ctx.fillStyle=base;ctx.beginPath();ctx.ellipse(ox,oy+scale*.65,scale*.58,scale*.12,0,0,TAU);ctx.fill();ctx.fillStyle='#d7a269';ctx.beginPath();ctx.ellipse(ox,oy+scale*.62,scale*.57,scale*.075,0,0,TAU);ctx.fill();
-faces.sort((a,b)=>b.z-a.z);ctx.save();ctx.shadowColor='#31120877';ctx.shadowBlur=1.8;for(const {xyz,k,idx} of faces){const p=xyz.map(v=>{let q=1/(1+.18*v[2]);return[ox+v[0]*os*q+v[2]*5,oy-v[1]*os*q+v[2]*3.8]});shape(p);let g=ctx.createLinearGradient(ox-scale*.4,oy-scale*.5,ox+scale*.4,oy+scale*.4);g.addColorStop(0,'#fff0b0');g.addColorStop(.29,k<2?gold[idx%gold.length]:'#815032');g.addColorStop(.57,k<2?'#d5a16d':'#623719');g.addColorStop(1,'#5f321c');ctx.fillStyle=g;ctx.fill();if(k<2){ctx.strokeStyle='#f7ca83a0';ctx.lineWidth=.65;ctx.stroke()}}ctx.restore()}
-function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
-function angles(y,x){yaw=clamp(y,-1.42,1.42);pitch=clamp(x,-.65,.65);let q=Math.hypot(yaw,pitch*1.26);if(q<.145&&!won&&!settle)settle=setTimeout(()=>{settle=0;if(active&&!won&&Math.hypot(yaw,pitch*1.26)<.145){won=true;yaw=pitch=0;schedule();onWin(theme)}},220);else if(q>=.145&&settle){clearTimeout(settle);settle=0}schedule()}
-function reset(i){stop();theme=i;parts=partsFor(themes[i]);active=true;won=false;angles([-.82,.92,-.71][i],[.20,-.22,.28][i])}
-function guide(){if(won||!active)return;cancelAnimationFrame(tween);let y=yaw,x=pitch,start=performance.now();function tick(t){let a=clamp((t-start)/520,0,1),k=a*a*(3-2*a);angles(y*(1-k),x*(1-k));if(a<1)tween=requestAnimationFrame(tick)}tween=requestAnimationFrame(tick)}
-function stop(){active=false;clearTimeout(settle);settle=0;cancelAnimationFrame(tween);tween=0;cancelAnimationFrame(raf);raf=0;drag=null}
-canvas.addEventListener('pointerdown',e=>{if(!active||won||drag||e.button>0)return;cancelAnimationFrame(tween);drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);onActivity()});
-canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId||won)return;let r=canvas.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height;drag.x=e.clientX;drag.y=e.clientY;angles(yaw+dx*3.8,pitch+dy*2.6)});
-for(let k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,e=>{if(drag?.id===e.pointerId)drag=null});
-canvas.addEventListener('keydown',e=>{let dir={ArrowLeft:[-.11,0],ArrowRight:[.11,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(dir){e.preventDefault();onActivity();angles(yaw+dir[0],pitch+dir[1])}});
-new ResizeObserver(schedule).observe(canvas);return{reset,guide,stop}}
+function make(canvas,onWin,onActivity){
+ const ctx=canvas.getContext('2d'),dial=document.getElementById('dial');
+ const forms=[...tree,...village.map(p=>p.map(([x,y])=>[x*.56+.05,y*.47-1.12])),...deer.map(p=>p.map(([x,y])=>[x*.34+.87,y*.34-.48]))];
+ const parts=partsFor(forms);let yaw=-1.0,active=false,won=false,raf=0,anim=0,drag=null,last=0,progress=0;
+ function paint(){raf=0;if(!active)return;let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.65),W=r.width,H=r.height;if(!W||!H)return;let ww=Math.round(W*d),hh=Math.round(H*d);if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+ let scale=Math.min(W*.227,H*.118),wx=W*.56,wy=H*.42,c=Math.cos(yaw),s=Math.sin(yaw);
+ let path=new Path2D;for(const {faces} of parts){for(let f of faces){let p=f.map(v=>{let x=v[0]*c+v[2]*s,z=-v[0]*s+v[2]*c,q=(WZ-LZ)/(z-LZ);return[wx+x*q*scale,wy-v[1]*q*scale]});let area=0;for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length];area+=a[0]*b[1]-b[0]*a[1]}if(area<0)p.reverse();p.forEach((v,i)=>i?path.lineTo(...v):path.moveTo(...v));path.closePath()}}
+ ctx.save();let light=ctx.createRadialGradient(wx,wy,0,wx,wy,scale*1.85);light.addColorStop(0,'#ffe1a455');light.addColorStop(.75,'#ffba5124');light.addColorStop(1,'transparent');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.filter='blur(6px)';ctx.fillStyle='#69442a8b';ctx.fill(path);ctx.filter='blur(1.25px)';ctx.fillStyle='#452d239c';ctx.fill(path);ctx.restore();
+ dial.style.setProperty('--shift',Math.sin(yaw)*39+'px');
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
+ function set(p){progress=clamp(p,0,1);yaw=-1*(1-progress);schedule();if(progress>=.76&&!won){snap()}}
+ function snap(){if(!active||won)return;won=true;cancelAnimationFrame(anim);let from=yaw,start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?40:520;function frame(t){if(!active)return;let a=clamp((t-start)/duration,0,1);yaw=from*(1-(1-Math.pow(1-a,3)));schedule();if(a<1)anim=requestAnimationFrame(frame);else{yaw=0;schedule();onWin(0)}}anim=requestAnimationFrame(frame)}
+ function reset(){stop();active=true;won=false;yaw=-1;progress=0;schedule()}
+ function guide(){snap()}
+ function stop(){active=false;cancelAnimationFrame(anim);cancelAnimationFrame(raf);raf=anim=0;drag=null}
+ function down(e){if(!active||won||drag||e.button>0)return;cancelAnimationFrame(anim);drag={id:e.pointerId,x:e.clientX,velocity:0,when:performance.now(),start:e.clientX};e.currentTarget.setPointerCapture(e.pointerId);onActivity()}
+ function move(e){if(!drag||drag.id!==e.pointerId||won)return;let t=performance.now(),dx=e.clientX-drag.x,dt=Math.max(12,t-drag.when);if(Math.abs(dx)<.3)return;drag.velocity=.5*drag.velocity+.5*Math.abs(dx)/dt;drag.x=e.clientX;drag.when=t; // rotate toward alignment in either direction, short 55-85px swipe
+ set(progress+Math.abs(dx)/Math.max(70,canvas.clientWidth*.22))}
+ function up(e){if(!drag||drag.id!==e.pointerId)return;let v=drag.velocity,dx=Math.abs(drag.x-drag.start);drag=null;if(won)return;if(dx<4&&e.currentTarget===dial){set(progress+.32);return}let start=performance.now(),from=progress,extra=Math.min(.27,v*.18);function coast(t){if(!active||won)return;let a=clamp((t-start)/280,0,1);set(from+extra*(1-(1-a)**2));if(a<1&&!won)anim=requestAnimationFrame(coast)}anim=requestAnimationFrame(coast)}
+ for(const node of [canvas,dial]){node.addEventListener('pointerdown',down);node.addEventListener('pointermove',move);node.addEventListener('pointerup',up);node.addEventListener('pointercancel',()=>drag=null);node.addEventListener('lostpointercapture',()=>drag=null);node.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();onActivity();set(progress+.3)}})}
+ new ResizeObserver(schedule).observe(canvas);return{reset,guide,stop}
+}
 window.ShadowAtelier={make};
 })();
