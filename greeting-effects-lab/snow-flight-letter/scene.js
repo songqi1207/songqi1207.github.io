@@ -106,7 +106,7 @@ function finePine(v,warm,ms,p,q){
  for(const b of pineBranches){
   const a=peek(b.anchor,v),z=peek(b.tip,v);if(a&&z)branches.push({depth:(a[2]+z[2])/2,a,z,b});
  }
- branches.sort((a,b)=>b.depth-a.depth);
+ branches.sort((a,b)=>b.depth-a.depth);windWire(v,true,ms);
  function spray(a,z,r,shade,snow){
   const [ax,ay]=a,[tx,ty]=z,dx=tx-ax,dy=ty-ay,l=Math.max(1,Math.hypot(dx,dy)),ux=-dy/l,uy=dx/l;
   if(l<2)return;
@@ -135,11 +135,12 @@ function finePine(v,warm,ms,p,q){
   if(o.type==='red'){if(!warm)continue;const rr=r*2.18;ball(x,y,rr,'#6a283d');ball(x+.14*rr,y+.12*rr,.8*rr,'#a84257');ball(x-.29*rr,y-.37*rr,.31*rr,'#f5bdac');strokeline(x,y-rr,x,y-rr*1.43,'#ae8b63',.53);}
   else {const a=.72+.18*Math.sin(ms*.0022+o.i*2);if(warm&&front)glow(x,y,r*5.4,'rgba(255,173,93,'+a*.39+')','#ffad5800');ball(x,y,r,warm?(o.i%11===0?'#ffb6ac':'#fff0bc'):'#a6b8cc');}
  }
+ windWire(v,false,ms);
  const [x,y]=q,r=cl(ww*.09,3,14);
- if(warm){glow(x,y,r*9,'rgba(255,195,115,.34)','#df844400');glow(x,y,r*4,'#ffda7da1','#ffb45600');}
+ if(warm&&(phase!=='wrap'||wrapDoneAt)){glow(x,y,r*9,'rgba(255,195,115,.34)','#df844400');glow(x,y,r*4,'#ffda7da1','#ffb45600');}
  else glow(x,y,r*4,bloom,'#c1d6ff00');
  const points=[];for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,l=j%2?r*.37:r;points.push([x+Math.cos(a)*l,y+Math.sin(a)*l]);}
- polygon(points,warm?'#fff2c4':'#c3d1e4');
+ polygon(points,warm&&(phase!=='wrap'||wrapDoneAt)?'#fff2c4':'#c3d1e4');
 }
 
 function pine(item,view,warm,t,ms){
@@ -407,20 +408,101 @@ function releaseGlow(ms){
  for(let i=0;i<13;i++){const v=i/13,g=lerp(releaseFrom,p,v);ball(g[0]*W/100+Math.sin(i*2)*u*5,g[1]*H/100,1.03+v,'rgba(255,211,154,'+v*.66+')');}
 }
 
-function resize(){const r=canvas.getBoundingClientRect();W=Math.max(150,r.width);H=Math.max(150,r.height);dpr=Math.min(1.7,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);allocate();if(phase==='lane')updateLanePositions();if(['landing','letter','pullback'].includes(phase))drawLanding(windowXY,performance.now());else frame(performance.now(),phase==='final'?1:phase==='flight'?cl((performance.now()-start-flightFade)/7950):0);}
+// The reel is wound by the reader, in world space, before the camera continues.
+const wrapLayer=$('tree-work'),wrapNudge=$('wrap-nudge'),wrapLabel=$('work-label'),wrapStop=.58;
+let turns=0,coilSide=1,wireHold=null,wirePrev=null,wireMotion=0,wireFrame=0,wrapSeen=false,wrapDoneAt=0,resumeTimer=0,activeFlightTick=null,flightByKeys=false,wrapCues=0;
+function helix(t){
+ const zAngle=.30+coilSide*t*7.0*Math.PI;
+ const h=1.06+6.68*t,R=3.04*Math.pow(1-h/8.85,.90);
+ return [Math.cos(zAngle)*R,h,treeZ+Math.sin(zAngle)*R];
+}
+function windWire(v,back,ms){
+ if(!wrapSeen||turns<=.002)return;const axis=v.cam([0,0,treeZ])[2];
+ const bright=warmWire(ms);
+ for(let i=0;i<94;i++){
+  const k=i/94;if(k>=turns)break;
+  const j=Math.min(turns,(i+1)/94),p=peek(helix(k),v),q=peek(helix(j),v);if(!p||!q)continue;
+  const far=(p[2]+q[2])/2>axis+.17;if(far!==back)continue;
+  const w=cl(v.len*.018/p[2],.78,2.1);
+  strokeline(p[0],p[1],q[0],q[1],far?'#b87f4e71':'#ffd793b9',w);
+  if(i%3===0){
+    const r=cl(v.len*.037/p[2],1.0,3.6), op=.73+.27*Math.sin(ms*.003+i);
+    glow(p[0],p[1],r*(far?4:6),'rgba(255,167,76,'+(far?.24:.64)*op*bright+')','#f0aa5300');
+    ball(p[0],p[1],r,far?'#eec478ad':(i%9===0?'#ffc8ad':'#fff4bb'));
+  }
+ }
+}
+function warmWire(ms){return wrapDoneAt?1+Math.max(0,1-(ms-wrapDoneAt)/950)*.2:1}
+function treeBurst(v,ms){
+ if(!wrapDoneAt||ms-wrapDoneAt>1350||rm.matches)return;
+ const t=cl((ms-wrapDoneAt)/1350),p=peek([0,treeH,treeZ],v);if(!p)return;
+ for(let i=0;i<26;i++){const a=i*2.399,d=(24+i%7*6)*smooth(t),x=p[0]+Math.cos(a)*d,y=p[1]+Math.sin(a)*d*.7-t*12;
+  ball(x,y,1.4-(i%4)*.2,'rgba(255,225,170,'+Math.pow(1-t,.8)*(.5+i%3*.16)+')');
+ }
+}
+function showWire(ms=performance.now()){
+ if(phase!=='wrap')return;const v=renderWorld(wrapStop,true,ms);
+ treeBurst(v,ms);flakes(ms,0);const p=peek(helix(turns),v);
+ if(p){wrapLayer.style.setProperty('--wx',cl(p[0]/W*100,10,90)+'%');wrapLayer.style.setProperty('--wy',cl(p[1]/H*100,9,84)+'%');}
+}
+function requestWire(){if(wireFrame)return;wireFrame=requestAnimationFrame(ms=>{wireFrame=0;showWire(ms);if(wrapDoneAt&&phase==='wrap'&&ms-wrapDoneAt<1250)requestWire();});}
+function enterWrap(){
+ wrapSeen=true;phase='wrap';stage.dataset.phase='wrap';wrapLayer.hidden=false;wrapNudge.hidden=false;wrapNudge.disabled=false;go.textContent='跳过绕灯';
+ hint.textContent='沿树往上拖，松手时已绕好的灯会留下。';wrapLabel.textContent='把灯串沿枝叶往上绕';showWire();if(flightByKeys)wrapNudge.focus({preventScroll:true});
+}
+function resumeWrap(){
+ if(phase!=='wrap')return;clearTimeout(resumeTimer);wireHold=null;wrapLayer.hidden=true;wrapNudge.hidden=true;go.textContent='直接看祝福';
+ if(rm.matches||!activeFlightTick){finish(flightByKeys);return}
+ phase='flight';stage.dataset.phase='flight';hint.textContent='星灯继续领路。';
+ start=performance.now()-7950*wrapStop-flightFade;
+ anim=requestAnimationFrame(activeFlightTick);
+}
+function finishedWinding(){
+ if(wrapDoneAt)return;turns=1;wrapDoneAt=performance.now();
+ wrapLabel.textContent='树顶也亮了';hint.textContent='星光亮到树顶了。';wrapNudge.disabled=true;go.textContent='继续飞';
+ initSound();tone(1046.5,.065);tone(1567.98,.034);requestWire();
+ resumeTimer=setTimeout(resumeWrap,rm.matches?1300:1350);
+}
+function wind(diff){
+ if(phase!=='wrap'||wrapDoneAt)return;
+ turns=cl(turns+diff);
+ if(turns>=(wrapCues+1)*.28&&wrapCues<3){const s=[523.25,659.25,783.99];initSound();tone(s[wrapCues++],.033);}
+ requestWire();
+}
+wrapLayer.addEventListener('pointerdown',e=>{
+ if(phase!=='wrap'||wireHold!==null||wrapDoneAt||e.button>0)return;
+ wireHold=e.pointerId;wirePrev=[e.clientX,e.clientY];wrapLayer.setPointerCapture(e.pointerId);
+});
+wrapLayer.addEventListener('pointermove',e=>{
+ if(e.pointerId!==wireHold)return;
+ const dx=e.clientX-wirePrev[0],dy=wirePrev[1]-e.clientY;wirePrev=[e.clientX,e.clientY];
+ if(turns<.025&&Math.abs(dx)>3)coilSide=dx>=0?1:-1;
+ wireMotion+=Math.hypot(dx,dy);
+ wind((Math.max(0,dy)*.96+Math.abs(dx)*.31)/(H*.88));
+ wrapLabel.textContent=turns>=.995?'松手，让星光点亮树顶':'暖光沿着枝叶往上走';
+});
+wrapLayer.addEventListener('pointerup',e=>{if(e.pointerId!==wireHold)return;const dx=e.clientX-wirePrev[0],dy=wirePrev[1]-e.clientY;wind((Math.max(0,dy)*.96+Math.abs(dx)*.31)/(H*.88));wireHold=null;if(turns>=.995)finishedWinding();else hint.textContent='灯串已经挂住，可以接着往上绕。';});
+wrapLayer.addEventListener('pointercancel',e=>{if(e.pointerId===wireHold)wireHold=null;});
+wrapNudge.addEventListener('click',()=>{wind(.25);if(turns>=.995)finishedWinding();});
+function clearWrap(){
+ clearTimeout(resumeTimer);cancelAnimationFrame(wireFrame);wireFrame=0;turns=0;coilSide=1;wireHold=null;wireMotion=0;wrapSeen=false;wrapDoneAt=0;wrapCues=0;activeFlightTick=null;
+ wrapLayer.hidden=true;wrapNudge.hidden=true;
+}
+
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(150,r.width);H=Math.max(150,r.height);dpr=Math.min(1.7,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);allocate();if(phase==='lane')updateLanePositions();if(phase==='wrap')showWire();else if(['landing','letter','pullback'].includes(phase))drawLanding(windowXY,performance.now());else frame(performance.now(),phase==='final'?1:phase==='flight'?cl((performance.now()-start-flightFade)/7950):0);}
 function reveal(t){phase=t?'final':'street';stage.dataset.phase=phase;end.hidden=!t;actionRead.hidden=!t;range.disabled=t;go.hidden=false;go.textContent=t?'再飞一次':'点亮雪街';hint.textContent=t?'灯光把祝福送到了。':'手指划过雪街，把窗灯点亮。';}
 function finish(keyboard){reveal(true);frame(performance.now(),1);if(keyboard)go.focus({preventScroll:true})}
-function launchFlight(keyboard=false){if(phase!=='lane')return;initSound();notes.clear();amount=100;range.value=100;range.disabled=true;go.hidden=false;go.textContent='直接看祝福';phase='flight';sampleOptions.open=false;stage.dataset.phase=phase;hint.textContent='窗灯带路。';const n=someone.value.trim();lightName=n||'给此刻的你';$('signature').textContent='送给 '+lightName;dots=textSeed(lightName);if(rm.matches){finish(keyboard);return}flightFade=releaseFrom?700:0;start=performance.now();
+function launchFlight(keyboard=false){if(phase!=='lane')return;initSound();notes.clear();amount=100;range.value=100;range.disabled=true;go.hidden=false;go.textContent='直接到树边';phase='flight';sampleOptions.open=false;stage.dataset.phase=phase;hint.textContent='窗灯带路。';const n=someone.value.trim();lightName=n||'给此刻的你';$('signature').textContent='送给 '+lightName;dots=textSeed(lightName);flightByKeys=keyboard;if(rm.matches){enterWrap();return}flightFade=releaseFrom?700:0;start=performance.now();
  const queue=[[.015,523.25],[.15,659.25],[.29,783.99],[.44,1046.5],[.59,783.99],[.76,1046.5],[.84,1318.51],[.92,1567.98]];
- function tick(ms){if(phase!=='flight')return;const t=cl((ms-start-flightFade)/7950);for(let i=0;i<queue.length;i++)if(t>=queue[i][0]&&!notes.has(i)){notes.add(i);tone(queue[i][1],i>4?.067:.049);}frame(ms,t);if(t<1)anim=requestAnimationFrame(tick);else finish(keyboard);}
- anim=requestAnimationFrame(tick);
+ function tick(ms){if(phase!=='flight')return;const t=cl((ms-start-flightFade)/7950);if(t>=wrapStop&&!wrapSeen){enterWrap();return}for(let i=0;i<queue.length;i++)if(t>=queue[i][0]&&!notes.has(i)){notes.add(i);tone(queue[i][1],i>4?.067:.049);}frame(ms,t);if(t<1)anim=requestAnimationFrame(tick);else finish(keyboard);}
+ activeFlightTick=tick;anim=requestAnimationFrame(tick);
 }
-function reset(){stopLane();releaseFrom=null;window.mochiWarmWindow?.reset();cancelAnimationFrame(landingRaf);cancelAnimationFrame(anim);cancelAnimationFrame(brushRaf);brushRaf=0;focusEpoch=performance.now();focusStart=0;pointer=null;hot=null;wake=[];travel=0;finishedStroke=false;litCells.clear();exposure=0;stage.removeAttribute('data-brush');const m=brushCache.mask.getContext('2d');m.clearRect(0,0,W,H);range.value=0;range.setAttribute('aria-valuetext','0% 已点亮');reveal(false);notes.clear();frame(performance.now(),0);openingTick();}
+function reset(){clearWrap();stopLane();releaseFrom=null;window.mochiWarmWindow?.reset();cancelAnimationFrame(landingRaf);cancelAnimationFrame(anim);cancelAnimationFrame(brushRaf);brushRaf=0;focusEpoch=performance.now();focusStart=0;pointer=null;hot=null;wake=[];travel=0;finishedStroke=false;litCells.clear();exposure=0;stage.removeAttribute('data-brush');const m=brushCache.mask.getContext('2d');m.clearRect(0,0,W,H);range.value=0;range.setAttribute('aria-valuetext','0% 已点亮');reveal(false);notes.clear();frame(performance.now(),0);openingTick();}
 stage.addEventListener('pointerdown',e=>{if(phase==='street'&&pointer===null&&e.button<=0&&e.target!==range){pointer=e.pointerId;stage.setPointerCapture(pointer);transferFocus();hot=null;brush(e);stage.dataset.brush=finishedStroke?'ready':'brushing';requestBrush();}});
 stage.addEventListener('pointermove',e=>{if(pointer===e.pointerId){brush(e);requestBrush();}});
 stage.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;brush(e);pointer=null;if(finishedStroke)enterLane(false);else{hot=null;requestBrush();stage.dataset.brush='paused';hint.textContent='窗灯还亮着。再往前划一点。';}});
 stage.addEventListener('pointercancel',e=>{if(pointer===e.pointerId){pointer=null;hot=null;requestBrush();}});
 range.addEventListener('input',()=>{if(phase!=='street')return;transferFocus();const n=+range.value;exposure=n/100;range.setAttribute('aria-valuetext',n+'% 已点亮');if(n===100)enterLane(true);else requestBrush();});
-go.addEventListener('click',e=>{if(phase==='street')enterLane(e.detail===0);else if(phase==='lane'){if(touchedWindows.size)loft(e.detail===0);else knock(0,e.detail===0);}else if(phase==='flight'){cancelAnimationFrame(anim);finish(e.detail===0);}else reset();});
+go.addEventListener('click',e=>{if(phase==='street')enterLane(e.detail===0);else if(phase==='lane'){if(touchedWindows.size)loft(e.detail===0);else knock(0,e.detail===0);}else if(phase==='wrap')resumeWrap();else if(phase==='flight'){cancelAnimationFrame(anim);if(!wrapSeen)enterWrap();else finish(e.detail===0);}else reset();});
 music.addEventListener('click',()=>{muted=!muted;music.setAttribute('aria-pressed',String(!muted));music.textContent=muted?'声音关':'声音开';if(master&&ac)master.gain.setTargetAtTime(muted?0:1,ac.currentTime,.04);if(!muted)initSound();});
 new ResizeObserver(resize).observe(stage);resize();openingTick();

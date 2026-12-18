@@ -10,6 +10,7 @@
 #lane .lift-trail{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;opacity:.9}#lane .paper-lantern{position:absolute;left:var(--lx,50%);top:var(--ly,74%);width:62px;height:63px;transform:translate(-50%,-50%);border:0;background:none;border-radius:45%;padding:0;cursor:grab;touch-action:none;color:#ffe0a5;filter:drop-shadow(0 0 16px #ffb564);transition:left .35s ease,top .35s ease,opacity .25s}#lane .paper-lantern[data-drag=on]{cursor:grabbing;transition:none}#lane .paper-lantern svg{width:100%;height:100%;overflow:visible}#lane .paper-lantern[data-drag=ready]{transition:none;filter:drop-shadow(0 0 18px #ffb36d) drop-shadow(0 0 22px #ffd890)}
 #lane .lift-arrow{position:absolute;left:50%;top:61%;translate:-50% -50%;width:31px;height:39px;opacity:.68;animation:arrow-sl 1.8s ease-in-out infinite}@keyframes arrow-sl{0%,100%{transform:translateY(4px);opacity:.48}50%{transform:translateY(-3px);opacity:.91}}@keyframes show-sl{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#lane *,#lane *::before{animation:none!important;transition:none!important}}
+#tree-work[hidden]{display:none}#tree-work{position:absolute;inset:0;z-index:5;touch-action:none;cursor:ns-resize;overflow:hidden}#tree-work:focus-within{outline:1px solid #fedda1;outline-offset:-3px}.thread-tip{position:absolute;left:var(--wx,50%);top:var(--wy,77%);transform:translate(-50%,-50%);width:33px;height:33px;border:1px solid #ffde9c;border-radius:50%;display:grid;place-items:center;color:#fff2c2;background:radial-gradient(circle,#d89666a6,#624259d9 75%);box-shadow:0 0 15px #ffb96678;pointer-events:none}.thread-tip svg{width:18px;height:18px}.work-label{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);white-space:nowrap;font:normal 13px/1 "Songti SC",SimSun,serif;letter-spacing:.10em;color:#ffecbb;border:1px solid #ffd59651;background:#2f2037e8;padding:8px 11px;border-radius:25px;pointer-events:none}.stage[data-phase=wrap] .interaction{cursor:ns-resize}#wrap-nudge:not([hidden]){border-color:#f1ca858f;color:#fff2c7;background:#a4634345}.stage[data-phase=wrap] .end{display:none}
 </style><link rel="stylesheet" href="./warm-window.css"><main>
 <header><a href="../">‹ 交互实验室</a><small>NO. 17 / A LETTER BY THE WINDOW</small></header>
 <h1>雪夜回望</h1><p class="intro">雪街上，一盏灯还亮着。</p>
@@ -26,6 +27,10 @@
   <button type="button" class="paper-lantern" id="paper-lantern" aria-label="星灯，向上拖动或按回车放飞" hidden>
     <svg viewBox="0 0 60 62" aria-hidden="true"><defs><radialGradient id="sl-lamp"><stop stop-color="#fff1a7"/><stop offset=".55" stop-color="#ffbd75"/><stop offset="1" stop-color="#b95264"/></radialGradient></defs><path d="M29 2h2v9h-2z" fill="#ffd8a1"/><path d="M16 12q14-8 28 0l4 26q-4 10-18 13-14-3-18-13z" fill="url(#sl-lamp)" stroke="#ffe6a8" stroke-width="1.2"/><path d="M15 14q15-7 30 0m-30 27q15 6 30 0m-24-28q-6 18 3 34m15-34q6 18-3 34" fill="none" stroke="#9b5655" stroke-opacity=".54"/><path d="m30 20 2.1 6.2h6.8l-5.3 4.2 2 6.5-5.6-4-5.6 4 2-6.5-5.3-4.2h6.8z" fill="#fff1c3"/><path d="M30 51v9" stroke="#ffbf79" stroke-width="1.4" stroke-linecap="round"/></svg>
   </button>
+</div>
+<div id="tree-work" hidden aria-label="沿圣诞树向上拖动，亲手缠绕灯串">
+ <span class="thread-tip" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="m15 3 2.9 8.9h9.5L19.8 17l2.9 9-7.7-5.6L7.3 26l2.9-9-7.6-5.1h9.5Z" fill="#ffe49d" stroke="#fff4c4" stroke-width="1"/></svg></span>
+ <span class="work-label" id="work-label" aria-hidden="true">把灯串沿枝叶往上绕</span>
 </div>
 <section id="warm-window" class="ww" role="dialog" aria-modal="true" aria-label="暖窗来信" hidden>
  <div class="ww-house" aria-hidden="true"></div>
@@ -50,11 +55,11 @@
  </div>
 </section>
 </div>
-<div class="control"><span id="hint" role="status">手指划过雪街，把窗灯点亮。</span><div class="control-actions"><button type="button" id="readletter" class="button readletter" hidden>到窗前读信</button><button type="button" id="go" class="button">点亮雪街</button></div></div>
+<div class="control"><span id="hint" role="status">手指划过雪街，把窗灯点亮。</span><div class="control-actions"><button type="button" id="wrap-nudge" class="button" hidden>绕一段</button><button type="button" id="readletter" class="button readletter" hidden>到窗前读信</button><button type="button" id="go" class="button">点亮雪街</button></div></div>
 <div class="quiet"><label for="someone">收件人</label><input id="someone" placeholder="填名字试试" maxlength="12" autocomplete="off"><button class="button" id="music" type="button" aria-pressed="true">声音开</button></div>
 <details class="letter-options" id="letteroptions"><summary>试填自己的照片和信</summary><div class="letter-fields">
 <label>照片（最多两张）<input type="file" id="letterphotos" accept="image/*" multiple></label>
 <label>短笺（用一行空行分开每页）<textarea id="letterwords" maxlength="970" placeholder="也可以不填，先读样信"></textarea></label>
 <label>语音（选填）<input type="file" id="lettervoice" accept="audio/*"></label>
 <small>照片、文字和语音只在本次打开的页面里试读，不上传，也不会随链接发给别人。</small>
-</div></details></main><script src="./warm-window.js"></script><script src="./scene.js?v=lane2"></script></html>
+</div></details></main><script src="./warm-window.js"></script><script src="./scene.js?v=tree3"></script></html>
