@@ -12,3 +12,37 @@
 #card[data-stage="2"] #shade{background:linear-gradient(180deg,#0919248a,transparent 35%,transparent 65%,#0710179c 100%)}#card[data-stage="3"] .ink-cue{top:72%}
 #finalWords{top:31%}#wish{max-height:25vh;overflow:auto;pointer-events:auto}
 #card{overflow:clip}html,body{overflow:clip}.window-light{touch-action:manipulation}
+/* V4: moving lantern chamber, optical portal and tangible window shutters. */
+#sc1{background-image:url('projection-room.webp');filter:brightness(1.02)}
+#card[data-stage="1"] #shade{background:linear-gradient(180deg,#15110d76,transparent 26%,transparent 79%,#120e0b83)}
+#dial{border:0;border-radius:30%;background:transparent;box-shadow:none;overflow:visible;z-index:7}
+#dial .rotor-pulse{position:absolute;left:50%;top:50%;width:56px;height:56px;border:1px solid #fce1a5b0;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 14px #ffc65a6e;animation:pulse 2s ease-out infinite;pointer-events:none}
+#shadow.engaged .rotor-pulse,#shadow.solved .rotor-pulse{opacity:0;animation:none}#shadow.solved #dial{box-shadow:none}
+#turnCue{top:86%;left:0;right:0;color:#f8dfb2;font-size:12px;text-shadow:0 2px 9px #1d110b}#shadowReward{top:55%;left:9%;right:9%;color:#674327;font-size:14px}
+#portal{position:absolute;inset:0;z-index:19;pointer-events:none;visibility:hidden;opacity:0;clip-path:circle(0% at 50% 36%);background:#dcb47b;transition:clip-path 1.45s cubic-bezier(.65,.02,.26,1),opacity .45s}
+#portal>div{position:absolute;inset:0;background:url('village.webp') center/cover;transform:scale(1.65);transition:transform 1.55s cubic-bezier(.2,.65,.2,1);filter:brightness(.85)}
+#card.portal-open #portal{visibility:visible;opacity:1;clip-path:circle(120% at 50% 36%)}#card.portal-open #portal>div{transform:scale(1)}#card.portal-landing #portal{z-index:4;opacity:0;transition:opacity 1.05s ease}
+#card.portal-open:not(.portal-landing) #shadow{animation:portalDissolve 1.45s both}#card.portal-open:not(.portal-landing) #copy{opacity:0;transition:opacity .5s}
+@keyframes portalDissolve{0%{filter:none;transform:scale(1)}100%{filter:blur(7px) brightness(1.18);transform:scale(1.38)}}
+#windowReveal{position:absolute;z-index:8;perspective:380px;pointer-events:none;background:#512b0c;box-shadow:0 0 35px #ffc46a80;transform-style:preserve-3d}
+#windowReveal .window-glow{position:absolute;inset:0;background:radial-gradient(ellipse,#fff6cf 0,#ffc468 45%,#8c461c 100%);opacity:0;transition:opacity .45s}
+#windowReveal .shutter{position:absolute;top:0;width:50%;height:100%;background-image:url('village.webp');background-size:var(--bw) var(--bh);background-repeat:no-repeat;backface-visibility:visible;transition:transform .68s cubic-bezier(.19,.8,.25,1);border:1px solid #62432266;box-shadow:0 0 6px #39200c80}
+#windowReveal .left{left:0;background-position:var(--bgx) var(--bgy);transform-origin:left center}
+#windowReveal .right{right:0;background-position:calc(var(--bgx) - var(--half,0px)) var(--bgy);transform-origin:right center}
+#windowReveal.open .left{transform:rotateY(-78deg)}#windowReveal.open .right{transform:rotateY(78deg)}#windowReveal.open .window-glow{opacity:1}
+#card.window-opening .window-light{pointer-events:none}
+#memories:not([hidden]) #photoMount{animation:photoFromWindow .85s cubic-bezier(.16,.77,.25,1) both}
+@keyframes photoFromWindow{0%{opacity:0;translate:var(--photo-x,0px) var(--photo-y,0px);scale:.09;rotate:-6deg;filter:brightness(2)}45%{opacity:1;filter:brightness(1.13)}100%{translate:0 0;scale:1;rotate:0deg;filter:none}}
+@media(prefers-reduced-motion:reduce){#portal,#windowReveal .shutter,#windowReveal .window-glow{transition-duration:.01ms!important}#memories:not([hidden]) #photoMount{animation-duration:.01ms!important}}
+/* Soft optical threshold; simple circle clip remains a fallback. */
+@property --portal-radius{syntax:"<percentage>";initial-value:0%;inherits:false}
+@supports ((mask-image:radial-gradient(circle,#000,transparent)) or (-webkit-mask-image:radial-gradient(circle,#000,transparent))){
+#portal{--portal-radius:0%;clip-path:none;-webkit-mask-image:radial-gradient(circle farthest-corner at 50% 36%,#000 calc(var(--portal-radius) - 7%),transparent var(--portal-radius));mask-image:radial-gradient(circle farthest-corner at 50% 36%,#000 calc(var(--portal-radius) - 7%),transparent var(--portal-radius));transition:--portal-radius 1.45s cubic-bezier(.65,.02,.26,1),opacity .45s}
+#card.portal-open #portal{--portal-radius:120%;clip-path:none}#portal::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle farthest-corner at 50% 36%,transparent calc(var(--portal-radius) - 12%),#ffdb8959 calc(var(--portal-radius) - 8%),transparent var(--portal-radius))}#card.portal-landing #portal{transition:opacity 1.05s ease}
+}
+#windowReveal[data-window="0"] .window-glow{border-radius:48% 48% 1px 1px/17% 17% 1px 1px}
+#windowReveal[data-window="0"]{border-radius:48% 48% 1px 1px/17% 17% 1px 1px}
+#windowReveal[data-window="0"] .shutter.left{border-top-left-radius:80% 24%}
+#windowReveal[data-window="0"] .shutter.right{border-top-right-radius:80% 24%}
+#shadowReward{top:86%;color:#ffebbf;text-shadow:0 1px 8px #2b1406}
+#portal::after{--portal-radius:inherit}
