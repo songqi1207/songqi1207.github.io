@@ -32,7 +32,8 @@ new ResizeObserver(resize).observe(box);resize();
 function draw(t){
  if(!hasTilt&&!calm&&!state.flat&&pointer===null&&performance.now()>manualUntil){const elapsed=(t-entered)/1000;state.tx=Math.sin(elapsed*1.15)*.35;state.ty=Math.sin(elapsed*.85)*.18;}
  const q=calm?1:.12;state.x+=(state.tx-state.x)*q;state.y+=(state.ty-state.y)*q;
- box.style.setProperty('--bx',(-state.x*1.05)+'%');box.style.setProperty('--by',(-state.y*.75)+'%');box.style.setProperty('--fx',(state.x*3.25)+'%');box.style.setProperty('--fy',(state.y*2.05)+'%');
+ box.style.setProperty('--bx',(-state.x*1.25)+'%');box.style.setProperty('--by',(-state.y*.75)+'%');box.style.setProperty('--fx',(state.x*3.7)+'%');box.style.setProperty('--fy',(state.y*2.35)+'%');
+ box.style.setProperty('--glint',(state.x*24)+'%');
  const w=snow.width,h=snow.height;ctx.clearRect(0,0,w,h);
  if(!calm&&!state.flat){for(const [x,y,b] of flakes){
   const xx=(x+state.x*.11*b+.5*Math.sin(t/4700+x*8)*.03+1)%1, yy=(y+t*(.000027+.00007*b)+state.y*.07+1)%1;

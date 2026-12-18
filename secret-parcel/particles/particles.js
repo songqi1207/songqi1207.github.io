@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s),stage=$('#stage'),cpu=$('#c'),gpu=$('#g'),ctx=cpu.getContext('2d'),cue=$('#cue'),mode=$('#mode'),field=$('#name');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,COUNT=calm?1300:4800,N=calm?2048:16384;
 let W=1,H=1,dpr=1,T=0,form=0,wants=1,prev=0,points=[],ps=[],GPU=null,held=null;
+let geometry=[],lastProjection=0;
 let phase='tree',phaseAge=0,lastScene=0,burst=0,treeTint=1,completed=false;
 const pointer={x:0,y:0,dx:0,dy:0,power:0};
 const mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true});
@@ -25,21 +26,22 @@ function textMask(){
 function treeMask(){
  let seed=51937;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const cx=W*.5,h=Math.min(H*.57,W*1.20),base=H*.73,top=base-h,r=Math.min(W*.36,h*.40);
- const at=(x,y)=>[cx+x,top+y*h],groups=[[],[],[],[],[]];
+ const at=(x,y,z=0)=>[x,top+y*h,z],groups=[[],[],[],[],[]];
  const edge=t=>{const tier=Math.min(4,Math.floor(t*5)),local=t*5-tier;return r*(.19+.18*tier)*(.32+.68*local)};
- function foliage(group,n){for(let i=0;i<n;i++){let t=Math.pow(random(),.79),wide=edge(t),x=(random()*2-1)*wide;const ridge=Math.abs(x)/Math.max(1,wide);if(group===1)x=(random()<.5?-1:1)*wide*(.61+.39*random());if(group===4)x*=.78;groups[group].push(at(x,t+(.007*(random()-.5))));}}
+ function foliage(group,n){for(let i=0;i<n;i++){let t=Math.pow(random(),.79),wide=edge(t),x=(random()*2-1)*wide;const ridge=Math.abs(x)/Math.max(1,wide);if(group===1)x=(random()<.5?-1:1)*wide*(.61+.39*random());if(group===4)x*=.78;const z=(random()<.5?-1:1)*Math.sqrt(Math.max(0,wide*wide-x*x))*(.35+random()*.65);groups[group].push(at(x,t+(.007*(random()-.5)),z));}}
  foliage(0,1100);foliage(1,1100);foliage(4,1100);
  // Gold garland wraps the tree in several ascending arcs, with a delicate trail.
- for(let i=0;i<1100;i++){let t=.10+.86*random(),angle=t*Math.PI*8.6,wide=r*(.08+.90*t),x=Math.cos(angle)*wide,y=t+Math.sin(angle)*.038;groups[2].push(at(x+(random()-.5)*3.8,y+(random()-.5)*.012));}
+ for(let i=0;i<1100;i++){let t=.10+.86*random(),angle=t*Math.PI*8.6,wide=r*(.08+.90*t),x=Math.cos(angle)*wide,y=t+Math.sin(angle)*.038;groups[2].push(at(x+(random()-.5)*3.8,t+(random()-.5)*.012,Math.sin(angle)*wide));}
  // A five-point star, filled with warm-gold particles, and scattered round baubles.
  const starY=top-h*.052,starR=Math.min(W*.066,h*.075),vertices=Array.from({length:10},(_,i)=>{let a=i*Math.PI/5-Math.PI/2,d=starR*(i%2?.45:1);return [Math.cos(a)*d,Math.sin(a)*d]});
- for(let i=0;i<380;i++){let k=Math.floor(random()*10),a=vertices[k],b=vertices[(k+1)%10],u=random(),v=random();if(u+v>1){u=1-u;v=1-v}groups[3].push([cx+a[0]*u+b[0]*v,starY+a[1]*u+b[1]*v]);}
- const bulbs=Array.from({length:24},()=>{let t=.14+random()*.79;return at((random()*2-1)*edge(t)*.82,t)});
- for(let i=0;i<560;i++){let q=bulbs[i%bulbs.length],a=random()*Math.PI*2,rr=Math.sqrt(random())*3.8;groups[3].push([q[0]+Math.cos(a)*rr,q[1]+Math.sin(a)*rr])}
+ for(let i=0;i<380;i++){let k=Math.floor(random()*10),a=vertices[k],b=vertices[(k+1)%10],u=random(),v=random();if(u+v>1){u=1-u;v=1-v}groups[3].push([a[0]*u+b[0]*v,starY+a[1]*u+b[1]*v,0,1]);}
+ const bulbs=Array.from({length:24},()=>{let t=.14+random()*.79;const a=random()*Math.PI*2;return at(Math.cos(a)*edge(t)*.86,t,Math.sin(a)*edge(t)*.86)});
+ for(let i=0;i<560;i++){let q=bulbs[i%bulbs.length],a=random()*Math.PI*2,rr=Math.sqrt(random())*3.8;groups[3].push([q[0]+Math.cos(a)*rr,q[1]+Math.sin(a)*rr,q[2]])}
  // A short trunk is part of the same gold particle field.
- for(let i=0;i<160;i++)groups[3].push([cx+(random()-.5)*r*.16,base+random()*h*.075]);
- const arr=[];for(let i=0;i<1100;i++)for(const g of groups)arr.push(g[i%g.length]);points=arr;
+ for(let i=0;i<160;i++)groups[3].push([(random()-.5)*r*.16,base+random()*h*.075,0,1]);
+ const arr=[];for(let i=0;i<1100;i++)for(const g of groups)arr.push(g[i%g.length]);geometry=arr;stage.style.setProperty('--star-y',starY+'px');projectTree(phaseAge);
 }
+function projectTree(age){const a=calm?0:age*.00033,cs=Math.cos(a),sn=Math.sin(a);points=geometry.map(([x,y,z,fixed])=>{const depth=fixed?0:(z*cs-x*sn),xx=fixed?x:x*cs+z*sn,scale=1+depth/Math.max(W,1)*.22;return [W*.5+xx*scale,y+depth*.075]})}
 function selectTargets(){if(phase==='greeting'||phase==='done')textMask();else treeMask()}
 function go(next){
  phase=next;phaseAge=0;stage.dataset.phase=phase;
@@ -53,6 +55,7 @@ function tickScene(now){const dt=lastScene?Math.min(120,Math.max(0,now-lastScene
  if(phase==='tree'&&phaseAge>= (calm?1900:5700))go('scatter');
  else if(phase==='scatter'&&phaseAge>=(calm?850:2300))go('greeting');
  else if(phase==='greeting'&&phaseAge>=(calm?2200:6500))go('done');
+ if(phase==='tree'&&phaseAge-lastProjection>=90){lastProjection=phaseAge;projectTree(phaseAge);GPU?.target()}
  burst=phase==='scatter'?Math.max(0,1-phaseAge/1800):0;
  const target=phase==='tree'?1:0;treeTint+=(target-treeTint)*Math.min(1,dt*.0024);
 }

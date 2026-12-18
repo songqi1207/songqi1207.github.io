@@ -13,3 +13,17 @@ footer{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;rig
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}#card{overflow:clip}#stage{overflow:clip}
 
 .ending #replay{margin-top:auto}.ending .end-star{margin-top:5vh}.ending h2.sr{margin:0}
+
+/* Warm editorial paper, no additional on-screen instructions. */
+@font-face{font-family:ParcelHand;src:url('letter-hand.woff') format('woff');font-display:swap}
+.letter-sheet{background:radial-gradient(ellipse at 12% 5%,#fff9e9 0,transparent 47%),repeating-linear-gradient(98deg,#c6a67b07 0 1px,transparent 1px 5px),linear-gradient(113deg,#f9eed5 0,#fff7e5 49%,#f0dfbe 100%);box-shadow:0 16px 35px #23160f70,inset 0 0 22px #a77a3722,inset 0 0 1px #846d4055}
+.letter-body{font-family:ParcelHand,"Kaiti SC",KaiTi,"Songti SC",serif;font-size:20px;line-height:1.9;letter-spacing:.045em;color:#513d30}
+.letter-sheet h2{font-family:ParcelHand,"Kaiti SC",KaiTi,Georgia,serif;font-size:25px}
+.letter-from{margin-top:12px}
+.letter-star-caption{font-size:12px;min-height:16px}
+.letter-sheet .skip-voice{display:block;margin:12px auto;color:#88582b;border:1px solid #d2b382;background:transparent;border-radius:16px;padding:6px 14px;font-size:12px}
+#card[data-opening] .scenery{transform:scale(1.15) translateY(-1.5%);filter:brightness(.93) saturate(.92)}
+#card[data-opening] .sceneShade{background:radial-gradient(ellipse at 50% 61%,#ffe5a530,transparent 40%,#48291830 95%)}
+#card[data-chapter="2"] .stage iframe.active{transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1)}
+#card[data-chapter="6"] .transition.flash{animation-duration:1.45s}
+@media(max-height:650px){.letter-body{font-size:18px}}
