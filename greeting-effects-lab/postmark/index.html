@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172525"><meta name="description" content="一张可以用放大镜读出暗号的冬夜明信片。">
+<title>邮戳里的秘密 · 贺卡效果实验室</title>
+<style>
+:root{color-scheme:dark;--ivory:#f5e8cb;--muted:#c5c8b4;--gold:#e3c281;--paper:#eddbb6;--red:#8c3b32;--dark:#172525}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 0%,#344139,#202e2b 42%,#14201f 84%);color:var(--ivory);min-height:100svh;font:16px/1.55 system-ui,sans-serif}main{width:min(100% - 32px,680px);margin:auto;padding:17px 0 36px}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,svg[tabindex]:focus-visible{outline:2px solid #e8bd69;outline-offset:4px}.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0 13px;color:#ded6be;font-size:13px;border-bottom:1px solid #dfc99b33}.nav span,small{font:11px/1.5 ui-monospace,monospace;letter-spacing:.13em}.nav span{color:#d6ba82}header{margin:22px 0 17px}h1{margin:0 0 7px;font:700 clamp(32px,6vw,55px)/1.14 "Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;letter-spacing:.025em}header p{margin:0;color:var(--muted);font-size:15px}.board{position:relative;padding:clamp(5px,1.7vw,13px) 0;background:#0d1816;border:1px solid #d9ba7455;border-radius:15px;box-shadow:0 20px 48px #0a110d83,inset 0 0 32px #ffcb8d0c}.art{display:block;width:100%;height:auto;touch-action:none;user-select:none;cursor:crosshair}.art.drag{cursor:grabbing}.letter{position:relative;margin:14px 0 0;padding:22px 22px 24px;text-align:center;border-radius:6px;background:repeating-linear-gradient(0deg,#96906d0d 0 1px,transparent 1px 24px),linear-gradient(155deg,#fbf0d7,#e9d6b0);color:#492a27;box-shadow:0 12px 30px #0a110d55}.letter h2{font:700 27px/1.3 "Songti SC",SimSun,Georgia,serif;margin:7px 0 10px}.letter p{margin:4px 0;color:#624a40;font-size:15px}.letter small{color:#8f453b}.letter:not([hidden]){animation:receive .38s ease-out both}@keyframes receive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}[hidden]{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:12px 0}.tools{display:flex;flex-wrap:wrap;gap:8px}.state{margin:0;color:#e8d5ab;min-height:1.6em;font-size:14px}.tools button{font:600 14px/1.3 system-ui;border:1px solid #dbc18b66;border-radius:999px;min-height:42px;padding:9px 15px;background:#2a3731;color:#f5e8cb;cursor:pointer}.tools .primary{background:#ead1a0;color:#443226;border-color:#ead1a0}.foot{color:#aeb7aa;margin:12px 0 0;font-size:12px}.ring{transition:stroke .18s} .active .ring{stroke:#ffdf96}.readable .ring{stroke:#fff2b4}@media(max-width:430px){main{width:calc(100% - 24px)}header{margin-top:17px}header p{font-size:14px}.row{gap:8px}.state{width:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<div class="nav"><a href="../">‹ 贺卡效果实验室</a><span>Nº 09 / THE WINTER POST</span></div>
+<header><h1>邮戳里的秘密</h1><p>拖动放大镜检查这张明信片。试试右上角的红色邮戳。</p></header>
+<div class="board">
+<svg class="art" id="card" viewBox="0 0 480 352" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="group" aria-label="冬夜明信片，按方向键移动放大镜；也可以点击定位到邮戳">
+<defs>
+ <linearGradient id="stock" x2="94%" y2="100%"><stop stop-color="#f8ebcc"/><stop offset=".56" stop-color="#ede0bd"/><stop offset="1" stop-color="#cab38b"/></linearGradient>
+ <linearGradient id="sky" x1="0%" y1="0%" x2="72%" y2="100%"><stop stop-color="#182e31"/><stop offset=".6" stop-color="#3c5b58"/><stop offset="1" stop-color="#77927a"/></linearGradient>
+ <linearGradient id="brass" x1="10%" y1="10%" x2="90%" y2="96%"><stop stop-color="#805124"/><stop offset=".19" stop-color="#e6bf7f"/><stop offset=".36" stop-color="#fff1bd"/><stop offset=".61" stop-color="#a36b33"/><stop offset=".8" stop-color="#e8b974"/><stop offset="1" stop-color="#593822"/></linearGradient>
+ <radialGradient id="glass"><stop offset=".55" stop-color="#fff9da" stop-opacity="0"/><stop offset=".84" stop-color="#fff9da" stop-opacity=".10"/><stop offset="1" stop-color="#336154" stop-opacity=".26"/></radialGradient>
+ <pattern id="perfs" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.25" fill="#dfcfae"/></pattern>
+ <pattern id="stocklines" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 3h2m2 3h1m0-6h1" stroke="#7c5a3f" opacity=".23" stroke-width=".43"/></pattern>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" stitchTiles="stitch"/></filter>
+ <filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#14110c" flood-opacity=".55"/></filter>
+ <clipPath id="cardMask"><rect x="23" y="21" width="434" height="304" rx="9"/></clipPath>
+ <clipPath id="sceneMask"><rect x="46" y="54" width="201" height="233" rx="2"/></clipPath>
+ <clipPath id="lclip"><circle id="aperture" cx="140" cy="238" r="47"/></clipPath>
+ <g id="spruce" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M0 0v115m0-106L-5 20m5-11 7 13m-7-5c-1 9-10 14-17 18m17-18c4 9 11 17 18 17M0 29c-5 15-14 21-26 24M0 29c5 14 20 20 29 23M0 42c-4 13-22 26-35 29M0 42c6 12 23 25 34 26m-34-14c-6 15-28 29-42 30M0 54c9 19 31 29 45 30M0 70c-8 20-37 31-47 32M0 70c9 21 38 30 48 31" stroke-width="2.2"/>
+  <path d="m-7 24-6 2m4 11-17 6m10 1-7 6m15-1-21 9m7 1-13 8m19-4-20 12m15-3-21 11m13-1-14 9m22-7-16 12M8 31l12 5m-8 7 18 8m-14 3 20 8m-10 1 12 8m-24-9 21 12m-12 1 18 8m-6 3 13 8m-15-3 12 8" stroke-width="1.1"/>
+ </g>
+ <g id="engraving">
+  <rect x="23" y="21" width="434" height="304" rx="9" fill="url(#stock)"/>
+  <rect x="23" y="21" width="434" height="304" fill="url(#stocklines)" clip-path="url(#cardMask)"/>
+  <rect x="23" y="21" width="434" height="304" filter="url(#grain)" opacity=".12" style="mix-blend-mode:multiply" clip-path="url(#cardMask)"/>
+  <rect x="33" y="31" width="414" height="284" rx="4" fill="none" stroke="#7e5d48" stroke-width=".68"/>
+  <rect x="36" y="34" width="408" height="278" rx="3" fill="none" stroke="#7e5d48" stroke-width=".35"/>
+  <g clip-path="url(#sceneMask)">
+   <rect x="46" y="54" width="201" height="233" fill="url(#sky)"/>
+   <circle cx="151" cy="108" r="37" fill="#e8d7a8" opacity=".11"/><circle cx="151" cy="108" r="25" fill="#e8d7a8" opacity=".2"/><circle cx="151" cy="108" r="18" fill="#f3dea2"/>
+   <g fill="none" stroke="#dfd8ad" opacity=".60"><path d="M144 107l6-2m2 11 9-2m-22-1 6 1M156 99l5 2"/><path d="M102 95h9m-4.5-5v10m79 43h7m-3.5-3.5v7M67 127h9m-4.5-5v10" stroke-width=".7"/></g>
+   <path d="M35 204l57-53 23 28 13-11 38 39 38-42 58 61v70H35Z" fill="#78908a"/><path d="m54 187 38-36 23 28-15-7-8-13-7 12-14 6m93 29 40-41 30 31-23-13-7-11-8 12-15 9" fill="#d5dbbc"/>
+   <path d="M39 244c70-37 108-44 215 2v45H39z" fill="#b1bda1"/><path d="M34 267c51-23 111-26 151-13 25 8 41 14 74 11v25H34z" fill="#e5dfbb"/>
+   <g color="#304c46"><use href="#spruce" transform="translate(77 151) scale(.88)"/><use href="#spruce" transform="translate(228 154) scale(.96)"/><use href="#spruce" transform="translate(104 189) scale(.47)"/><use href="#spruce" transform="translate(201 195) scale(.45)"/></g>
+   <path d="M124 240v-21l19-15 18 15v21m0-13 21-11 10 7v17" fill="#894b42" stroke="#4e3934" stroke-width="1.3"/><path d="m119 221 24-20 22 19m-6 8 22-15 14 9" fill="none" stroke="#f8e9c1" stroke-width="3" stroke-linecap="round"/>
+   <path d="M131 222h6v8h-6m12-8h6v8h-6m26-2h5v5h-5" fill="#ffd486"/><path d="M177 217v-8h4v6" fill="#654035"/>
+   <path d="M44 275c46-18 79-18 102-14m18 6c19 6 45 14 91 7" fill="none" stroke="#859486" stroke-width="1"/>
+   <g id="flakes"></g>
+  </g>
+  <rect x="45" y="53" width="203" height="235" rx="2" fill="none" stroke="#554f3f" stroke-width=".9"/>
+  <text x="146" y="303" text-anchor="middle" fill="#574737" font-family="Georgia,serif" font-size="7" letter-spacing="2">A WINTER EVENING</text>
+  <path d="M257 55v232m12-71h159m-159 23h159m-159 23h159m-159 23h138" stroke="#90795b" stroke-width=".65" opacity=".62"/>
+  <g transform="rotate(5 394 101)"><rect x="351" y="55" width="78" height="91" fill="#e9d7b1"/><rect x="351" y="55" width="78" height="91" fill="url(#perfs)"/><rect x="357" y="61" width="66" height="79" rx="1" fill="#934b3f"/><rect x="361" y="65" width="58" height="71" fill="none" stroke="#f0cc9a" stroke-width=".6"/><text x="390" y="76" fill="#ffe2ae" text-anchor="middle" font-family="Georgia,serif" font-size="7" letter-spacing="1">NORTH POST</text><use href="#spruce" transform="translate(390 82) scale(.39)" color="#f5d9aa"/><text x="413" y="130" fill="#ffe2ae" font-size="9" text-anchor="end" font-family="Georgia,serif">25</text></g>
+  <g transform="rotate(-8 354 150)" stroke="#8f3f34" fill="none" opacity=".89"><circle cx="354" cy="150" r="35" stroke-width="1.8" stroke-dasharray="56 1.7 77 .7 27 1.3"/><circle cx="354" cy="150" r="30.7" stroke-width=".76"/><path d="M326 143h56m-56 15h56m9-14c13-10 28 8 49-1m-49 7c13-10 28 8 49-1m-49 7c13-10 28 8 49-1" stroke-width=".85"/><text x="354" y="137" fill="#8f3f34" stroke="none" font-size="6.2" text-anchor="middle" letter-spacing="1.1">NORTH POLE</text><text x="354" y="167" fill="#8f3f34" stroke="none" font-size="6.4" text-anchor="middle" letter-spacing="1.2">24 DEC · 23:59</text></g>
+  <text x="269" y="202" fill="#6c5442" font-size="11" letter-spacing="2" font-family="Georgia,serif">TO: SOMEONE DEAR</text>
+ </g>
+</defs>
+<use href="#engraving" filter="url(#shadow)"/>
+<g clip-path="url(#lclip)" pointer-events="none" aria-hidden="true">
+ <g id="magnified"><use href="#engraving"/><text id="secret" x="354" y="153.5" text-anchor="middle" font-family="'Songti SC',SimSun,serif" font-size="8.8" font-weight="700" letter-spacing=".35" fill="#742c26">有灯等你</text></g>
+</g>
+<g id="lens" aria-hidden="true" pointer-events="none">
+ <path d="M32 30l28 31q4 4-1 8l-3 2q-4 1-7-2L21 41z" fill="#87543a" stroke="#452d23" stroke-width="2" filter="url(#shadow)"/>
+ <path d="M29 35l28 31" stroke="#de9c5b" stroke-linecap="round" stroke-width="1.5"/>
+ <circle r="48" fill="url(#glass)" stroke="#213731" stroke-width="8" filter="url(#shadow)"/>
+ <circle r="49" fill="none" stroke="url(#brass)" stroke-width="7"/>
+ <circle r="44.8" class="ring" fill="none" stroke="#e9d2a3" stroke-width="1.2"/>
+ <path d="M-37-17Q-31-34-13-39m39 73q10-7 14-19" fill="none" stroke="#fff8cf" stroke-opacity=".75" stroke-linecap="round" stroke-width="1.3"/>
+ <circle id="progress" r="53.5" fill="none" stroke="#ffda88" stroke-width="2.1" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)"/>
+</g>
+</svg></div>
+<div class="row"><p class="state" id="status" role="status">暗号还没找到</p><div class="tools"><button id="locate" type="button">定位到邮戳</button><button id="reset" type="button">重试</button><button id="open" type="button" class="primary" hidden>打开信件</button></div></div>
+<section class="letter" id="letter" aria-labelledby="letter-title" hidden><small>已投递 · 24 DEC</small><h2 id="letter-title" tabindex="-1">有灯等你</h2><p>如果你回来得晚，不用跑。</p><p>窗边那盏灯，我给你留着。</p></section>
+<p class="foot">也可以点画面移动镜片，或用方向键微调。</p>
+</main><script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const svg=$('card'),lens=$('lens'),clip=$('aperture'),zoom=$('magnified'),progress=$('progress'),status=$('status'),open=$('open'),letter=$('letter');
+ const target={x:354,y:150},home={x:142,y:231},radius=24,dwell=570;
+ let pos={...home},start=null,frame=0,found=false,pointer=null,grab=null,mode='';
+ const note=t=>{if(t!==mode){mode=t;status.textContent=t}};
+ function art(){
+  const ns='http://www.w3.org/2000/svg';
+  let seed=925;const next=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(let i=0;i<100;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',47+next()*199);c.setAttribute('cy',54+next()*225);c.setAttribute('r',.28+next()*.91);c.setAttribute('fill','#fff3ca');c.setAttribute('opacity',.24+next()*.6);$('flakes').append(c)}
+ }
+ function render(){
+  const {x,y}=pos;
+  lens.setAttribute('transform','translate('+x+' '+y+')');
+  clip.setAttribute('cx',x);clip.setAttribute('cy',y);
+  zoom.setAttribute('transform','translate('+x+' '+y+') scale(2.08) translate('+(-x)+' '+(-y)+')');
+ }
+ function tick(time){
+  frame=0;if(start===null||found)return;
+  const amount=Math.min(1,(time-start)/dwell);
+  progress.setAttribute('stroke-dashoffset',100-100*Math.max(0,amount));
+  if(amount<1){frame=requestAnimationFrame(tick);return}
+  found=true;start=null;lens.classList.add('readable');open.hidden=false;note('读到了暗号，可以打开信件');
+ }
+ function move(x,y){
+  pos={x:Math.max(49,Math.min(431,x)),y:Math.max(52,Math.min(299,y))};render();
+  const at=Math.hypot(pos.x-target.x,pos.y-target.y)<=radius;
+  lens.classList.toggle('active',at);
+  if(found)return;
+  if(at){if(start===null){start=performance.now();note('在邮戳上停一下…');frame=requestAnimationFrame(tick)}}
+  else{start=null;cancelAnimationFrame(frame);frame=0;progress.setAttribute('stroke-dashoffset',100);note('暗号还没找到')}
+ }
+ function coords(e){
+  const m=svg.getScreenCTM();
+  if(!m)return pos;
+  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse());
+ }
+ svg.addEventListener('pointerdown',e=>{
+  if(pointer!==null||e.button!==0)return;
+  e.preventDefault();pointer=e.pointerId;const p=coords(e);
+  const onLens=Math.hypot(p.x-pos.x,p.y-pos.y)<49;
+  grab=onLens?{x:pos.x-p.x,y:pos.y-p.y}:{x:0,y:0};
+  svg.setPointerCapture(pointer);svg.classList.add('drag');move(p.x+grab.x,p.y+grab.y);
+ });
+ svg.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;const p=coords(e);move(p.x+grab.x,p.y+grab.y)});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,e=>{if(e.pointerId===pointer){pointer=null;grab=null;svg.classList.remove('drag')}});
+ svg.addEventListener('keydown',e=>{
+  const arrow={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!arrow)return;
+  e.preventDefault();const step=e.shiftKey?24:9;move(pos.x+arrow[0]*step,pos.y+arrow[1]*step);
+ });
+ $('locate').addEventListener('click',()=>move(target.x,target.y));
+ $('reset').addEventListener('click',()=>{
+  found=false;letter.hidden=true;open.hidden=true;lens.classList.remove('readable');move(home.x,home.y);
+ });
+ open.addEventListener('click',()=>{
+  if(!found)return;letter.hidden=false;open.hidden=true;note('信件已打开');$('letter-title').focus();
+ });
+ art();move(home.x,home.y);
+})();
+</script></body></html>
