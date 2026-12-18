@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161325"><title>雪夜回望 · 圣诞贺卡实验室</title><style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#151225;color:#fff2db;font:14px/1.5 system-ui,sans-serif}body{margin:0;background:radial-gradient(ellipse at 45% 35%,#362239,#121322 75%);min-height:100svh}main{width:min(100%,560px);margin:auto;padding:16px max(14px,env(safe-area-inset-left)) 23px max(14px,env(safe-area-inset-right))}header{display:flex;justify-content:space-between;align-items:center;color:#d4c3cb;font-size:11px;letter-spacing:.05em}a{color:inherit;text-decoration:none}small{letter-spacing:.23em;color:#f5ceb0;font:10px Georgia,serif}h1{font:normal clamp(29px,7vw,40px)/1.2 "Songti SC",SimSun,serif;letter-spacing:.15em;margin:18px 0 6px}header+p{margin:0}.intro{font-size:12px;color:#dbc5c6;margin:0 0 12px}.stage{width:100%;aspect-ratio:10/13;max-height:68svh;position:relative;border:1px solid #ccaa906c;border-radius:16px;overflow:hidden;isolation:isolate;box-shadow:0 18px 55px #09071091;touch-action:pan-y;background:#231d35}.stage[data-phase=street]{cursor:ew-resize}.stage canvas{width:100%;height:100%;display:block}.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 48px #0b0a1e78}.stage[data-phase=street]{touch-action:none;cursor:crosshair}.stage[data-phase=street]:focus-within{outline:2px solid #ffdfb2;outline-offset:2px}.scrub,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}.end{position:absolute;z-index:4;inset:9% 6% auto;text-align:center;pointer-events:none;color:#fff0ca;text-shadow:0 0 13px #dc9675;text-wrap:balance}.end:not([hidden]){animation:arrival .75s both}.end p{margin:0;font:normal clamp(9px,2.8vw,12px) Georgia,serif;letter-spacing:.32em}.end h2{font:normal clamp(25px,7.2vw,46px) "Songti SC",SimSun,serif;letter-spacing:.17em;margin:.19em 0 0}.end .signature{position:absolute;top:0;left:0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}@keyframes arrival{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.control{display:flex;justify-content:space-between;align-items:center;min-height:45px;gap:8px;margin:8px 0 3px;color:#e4cbd0;font-size:12px}.button{background:#f5b9800c;border:1px solid #ebbc9c4d;color:#ffe8d0;border-radius:999px;padding:9px 13px;font:inherit;cursor:pointer;white-space:nowrap}.button:focus-visible{outline:2px solid #ffe1ac;outline-offset:2px}.quiet{display:flex;align-items:center;gap:9px;color:#e2c8c9;font-size:12px}.quiet input{background:transparent;border:0;border-radius:0;border-bottom:1px solid #edbf977a;min-width:0;width:120px;padding:7px 3px;color:#ffe9d0;font:inherit}.quiet input:focus-visible{outline:1px solid #f6cb9d}.quiet button{margin-left:auto}button[hidden],.end[hidden]{display:none}@media(prefers-reduced-motion:reduce){.end{animation:none!important}}
+.control-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.button.readletter{background:#b97a55;color:#fff6db;border-color:#ffddb39e;box-shadow:0 0 14px #d08d5740}.letter-options{margin-top:15px;border-top:1px solid #f0c89e25;color:#dcc4c9;font-size:12px;padding-top:10px}.letter-options summary{cursor:pointer}.letter-fields{display:grid;gap:8px;margin-top:8px}.letter-fields label{display:grid;gap:3px}.letter-fields input,.letter-fields textarea{max-width:100%;color:#f9ddc1;font:inherit}.letter-fields textarea{background:#251c33;border:1px solid #bc957854;border-radius:7px;min-height:62px;padding:8px}.letter-fields small{font:inherit;letter-spacing:0;color:#bda9ad}</style><link rel="stylesheet" href="./warm-window.css"><main>
+<header><a href="../">‹ 交互实验室</a><small>NO. 17 / A LETTER BY THE WINDOW</small></header>
+<h1>雪夜回望</h1><p class="intro">雪街上，一盏灯还亮着。</p>
+<div class="stage" id="stage" data-phase="street">
+<canvas id="scene" aria-label="雪街、圣诞树和飞到空中的窗灯"></canvas>
+
+<input id="scrub" class="scrub" type="range" value="0" min="0" max="100" aria-label="拖亮雪街">
+<div id="end" class="end" hidden><p>MERRY CHRISTMAS</p><h2>圣诞快乐</h2><span class="signature" id="signature"></span></div>
+<section id="warm-window" class="ww" role="dialog" aria-modal="true" aria-label="暖窗来信" hidden>
+ <div class="ww-house" aria-hidden="true"></div>
+ <div class="ww-shell">
+  <div class="ww-arch" aria-hidden="true"><div></div></div>
+  <div class="ww-head"><span class="ww-light" aria-hidden="true"></span><span class="ww-genre">窗前来信</span><button type="button" class="ww-skip" data-ww="skip">跳过读信</button></div>
+  <article class="ww-paper">
+   <div class="ww-stamp" aria-hidden="true"><span>✷</span></div>
+   <div class="ww-kicker" aria-hidden="true">A LETTER FOR YOU</div>
+   <h2 class="ww-title" tabindex="-1"></h2>
+   <figure class="ww-memory" hidden><img class="ww-photo" alt="随信附上的照片" hidden><svg class="ww-art" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="窗外是落雪的小街，一盏灯依旧亮着">
+     <defs><linearGradient id="ww-sky" x2="0" y2="1"><stop stop-color="#182035"/><stop offset="1" stop-color="#515166"/></linearGradient><radialGradient id="ww-glow"><stop stop-color="#ffc878" stop-opacity=".62"/><stop offset="1" stop-color="#ffc878" stop-opacity="0"/></radialGradient></defs>
+     <path d="M0 0h320v132H0z" fill="url(#ww-sky)"/><path d="M0 94Q81 68 159 102t161-13v43H0z" fill="#aeb4c1"/><path d="M0 111q90-15 159 0t161-12v33H0z" fill="#cfd0d0"/>
+     <path d="M38 95V61l29-23 28 23v41M242 96V61l22-19 33 18v42" fill="#6d5355"/><path d="m33 65 35-30 32 29m137 1 27-25 36 21" fill="none" stroke="#d4d3d1" stroke-width="5"/>
+     <path d="M57 73h14v18H57zm208-4h14v19h-14z" fill="#ffd78c"/>
+     <circle cx="161" cy="64" r="41" fill="url(#ww-glow)"/><path d="M160 58v49m-7 0h15" stroke="#534352" stroke-width="3"/><path d="m151 58 10-7 10 7zm3 2h14l-3 11h-8z" fill="#f9d59a"/>
+     <g fill="#f8ebe1" opacity=".8"><circle cx="26" cy="33" r="1.2"/><circle cx="99" cy="27" r="1.6"/><circle cx="121" cy="54" r="1.4"/><circle cx="192" cy="30" r="1.5"/><circle cx="229" cy="48" r="1.1"/><circle cx="280" cy="26" r="1.4"/><circle cx="307" cy="49" r="1.2"/><circle cx="81" cy="12" r="1.1"/><circle cx="148" cy="22" r="1.7"/><circle cx="180" cy="94" r="1.4"/><circle cx="262" cy="54" r="1.4"/></g></svg></figure>
+   <p class="ww-copy"></p><button class="ww-voice" type="button" data-ww="voice" hidden><span aria-hidden="true">♪</span> 听一小段语音</button>
+   <p class="ww-audio-status" role="status" hidden></p><audio class="ww-audio" preload="none" hidden></audio>
+  </article>
+  <div class="ww-nav"><button type="button" class="ww-prev" data-ww="prev">‹ 上一页</button><p class="ww-count" aria-live="polite"></p><button type="button" class="ww-next" data-ww="next">下一页 ›</button></div>
+ </div>
+</section>
+</div>
+<div class="control"><span id="hint" role="status">手指划过雪街，把窗灯点亮。</span><div class="control-actions"><button type="button" id="readletter" class="button readletter" hidden>到窗前读信</button><button type="button" id="go" class="button">点亮雪街</button></div></div>
+<div class="quiet"><label for="someone">收件人</label><input id="someone" placeholder="填名字试试" maxlength="12" autocomplete="off"><button class="button" id="music" type="button" aria-pressed="true">声音开</button></div>
+<details class="letter-options" id="letteroptions"><summary>试填自己的照片和信</summary><div class="letter-fields">
+<label>照片（最多两张）<input type="file" id="letterphotos" accept="image/*" multiple></label>
+<label>短笺（用一行空行分开每页）<textarea id="letterwords" maxlength="970" placeholder="也可以不填，先读样信"></textarea></label>
+<label>语音（选填）<input type="file" id="lettervoice" accept="audio/*"></label>
+<small>照片、文字和语音只在本次打开的页面里试读，不上传，也不会随链接发给别人。</small>
+</div></details></main><script src="./warm-window.js"></script><script src="./scene.js"></script></html>
