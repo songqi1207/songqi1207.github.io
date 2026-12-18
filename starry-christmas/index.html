@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081021"><title>圣诞星际邮局</title><link rel="stylesheet" href="card.css?v=3"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081021"><title>圣诞星际邮局</title><link rel="preload" href="../winter-snowglobe/handwriting.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="card.css?v=4"></head>
 <body><main id="scene" data-chapter="0">
 <div id="landscape"></div><div id="deepSky"></div><canvas id="universe" aria-label="星空互动区域"></canvas>
 <div id="particleStage" hidden><canvas id="c"></canvas><canvas id="g" hidden></canvas><span id="mode" hidden></span></div>
@@ -10,4 +11,5 @@
 <section id="photoScene" hidden><div id="planet"><div id="photoFrame"><img id="backPhoto" alt=""><img id="frontPhoto" alt="回忆照片"></div></div><div id="photoDots"></div></section>
 <div id="envelope" hidden><div class="envelope-flap"></div><span>✦  CHRISTMAS STAR POST</span></div><section id="letterScene" hidden><div class="letter"><p class="stamp">✦ &nbsp; CHRISTMAS POST</p><h2 id="salutation"></h2><p id="letterText"></p><canvas id="signature" hidden></canvas><button id="voice" hidden>▷ &nbsp; 听听我的声音</button><p id="sender"></p></div></section>
 <div id="finalWords" hidden><strong>圣诞快乐</strong><span id="finalName"></span></div><div id="bottom"><p id="hint"></p><button id="action"></button></div><div id="flash"></div>
-</main><script src="../greeting-studio/settings.js?v=1"></script><script src="../greeting-studio/client.js?v=1"></script><script src="particles.js?v=1"></script><script src="card.js?v=3"></script></body></html>
+</main><script src="../greeting-studio/settings.js?v=1"></script><script src="../greeting-studio/client.js?v=1"></script><script src="particles.js?v=1"></script><script src="../winter-snowglobe/letter-font.js?v=1"></script>
+<script src="card.js?v=4"></script></body></html>

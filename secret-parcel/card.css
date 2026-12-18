@@ -15,10 +15,10 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{p
 .ending #replay{margin-top:auto}.ending .end-star{margin-top:5vh}.ending h2.sr{margin:0}
 
 /* Warm editorial paper, no additional on-screen instructions. */
-@font-face{font-family:ParcelHand;src:url('letter-hand.woff') format('woff');font-display:swap}
+@font-face{font-family:"Greeting Handwriting";src:url("../winter-snowglobe/handwriting.woff") format("woff");font-style:normal;font-weight:400;font-display:block}
 .letter-sheet{background:radial-gradient(ellipse at 12% 5%,#fff9e9 0,transparent 47%),repeating-linear-gradient(98deg,#c6a67b07 0 1px,transparent 1px 5px),linear-gradient(113deg,#f9eed5 0,#fff7e5 49%,#f0dfbe 100%);box-shadow:0 16px 35px #23160f70,inset 0 0 22px #a77a3722,inset 0 0 1px #846d4055}
-.letter-body{font-family:ParcelHand,"Kaiti SC",KaiTi,"Songti SC",serif;font-size:20px;line-height:1.9;letter-spacing:.045em;color:#513d30}
-.letter-sheet h2{font-family:ParcelHand,"Kaiti SC",KaiTi,Georgia,serif;font-size:25px}
+.letter-body{font-family:var(--letter-face,"Greeting Handwriting"),"Kaiti SC",KaiTi,"Songti SC",serif;font-size:20px;line-height:1.9;letter-spacing:.045em;color:#513d30}
+.letter-sheet h2{font-family:var(--letter-face,"Greeting Handwriting"),"Kaiti SC",KaiTi,Georgia,serif;font-size:25px}
 .letter-from{margin-top:12px}
 .letter-star-caption{font-size:12px;min-height:16px}
 .letter-sheet .skip-voice{display:block;margin:12px auto;color:#88582b;border:1px solid #d2b382;background:transparent;border-radius:16px;padding:6px 14px;font-size:12px}
@@ -57,3 +57,9 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{p
 .letter-sheet:before{height:3px;width:52px;background:linear-gradient(90deg,transparent,#a22d43,transparent)}
 .letter-sheet .letter-body{color:#4a3127;letter-spacing:.035em}
 @media(prefers-reduced-motion:reduce){#card .transition.flash{animation:none}}
+
+/* Keep a consistent face throughout the letter even if the network fails. */
+html[data-letter-font="fallback"]{--letter-face:"KaiTi"}
+
+.letter-from{font-family:var(--letter-face,"Greeting Handwriting"),"Kaiti SC",KaiTi,serif;font-size:19px;font-style:normal;font-weight:400}
+.letter-sheet h2{font-weight:400}

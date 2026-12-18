@@ -45,10 +45,10 @@ header button{width:44px;height:44px;background:#080f1f38;border-color:#e8e5f62e
 @media(prefers-reduced-motion:reduce){#gestureCue{display:none!important}#hint{opacity:1!important}}
 
 
-/* Reuse the existing licensed Chinese handwriting face; loaded only when the letter is shown. */
-@font-face{font-family:StarHand;src:url('../winter-snowglobe/handwriting.woff') format('woff');font-display:swap}
+/* Shared, preloaded Chinese handwriting face. */
+@font-face{font-family:"Greeting Handwriting";src:url("../winter-snowglobe/handwriting.woff") format("woff");font-style:normal;font-weight:400;font-display:block}
 .letter{background:repeating-linear-gradient(0deg,transparent 0 35px,#654e4518 35px 36px),radial-gradient(ellipse at 34% 8%,#fff8e9,#e5d6ba)}
-.letter #letterText,.letter h2,.letter #sender{font-family:StarHand,"Kaiti SC",KaiTi,serif}
+.letter #letterText,.letter h2,.letter #sender{font-family:var(--letter-face,"Greeting Handwriting"),"Kaiti SC",KaiTi,serif}
 .letter #letterText{font-size:19px;line-height:36px;letter-spacing:.03em}
 .letter #sender{font-size:19px}
 
@@ -69,3 +69,8 @@ header button{width:44px;height:44px;background:#080f1f38;border-color:#e8e5f62e
 #scene[data-chapter="3"] .target.active{box-shadow:0 0 24px #f9d9a174,0 0 0 7px #d9cfff12}
 #scene[data-chapter="6"] .target.bell:active{translate:0 3px;rotate:6deg;filter:brightness(1.6) drop-shadow(0 0 22px #ffdcb4)}
 @media(prefers-reduced-motion:reduce){#flash.go{animation:none!important}}
+
+/* Keep a consistent face throughout the letter even if the network fails. */
+html[data-letter-font="fallback"]{--letter-face:"KaiTi"}
+
+.letter h2{font-weight:400}
