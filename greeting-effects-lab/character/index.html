@@ -1,0 +1,198 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16261e"><title>栗子等你来 · 活角色试玩</title>
+<style>
+:root{color-scheme:dark;--deep:#17291f;--ink:#f4e8c9;--gold:#e6ba76;--muted:#bcc5a0}
+*{box-sizing:border-box}
+body{margin:0;min-width:0;background:#15251d;color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:780px;margin:auto;padding:18px clamp(17px,5vw,48px) 22px}
+.eyebrow{font:600 .64rem/1.2 ui-monospace,monospace;letter-spacing:.23em;color:#f0c183;margin:0 0 8px;text-transform:uppercase}.eyebrow::before{content:"✦";letter-spacing:0;margin-right:10px}
+h1{margin:0;font:600 clamp(27px,5vw,48px)/1.15 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.06em}
+.intro{margin:7px 0 14px;color:#c7cab0;font-size:12px;letter-spacing:.03em}
+.stage{background:#40523a;position:relative;isolation:isolate;border:1px solid #d4ac6355;border-radius:24px 24px 12px 12px;aspect-ratio:420/324;overflow:hidden;outline:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;display:block;width:100%;padding:0}
+.stage:active{cursor:grabbing}.stage:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ffd58d;outline-offset:4px}
+.stage svg{display:block;width:100%;height:100%;pointer-events:none}
+.scene-data{position:absolute;left:13px;top:13px;z-index:1;pointer-events:none;color:#f6dfb4;font:600 .6rem/1 ui-monospace,monospace;letter-spacing:.13em;padding:8px 10px;border:1px solid #ffe4a34a;border-radius:30px;background:#253222bb}
+.scene-data::before{display:inline-block;vertical-align:2px;content:"";width:5px;height:5px;border-radius:50%;background:#f1bd61;box-shadow:0 0 8px #ffeaa1;margin-right:7px}
+.letter-tag{position:absolute;bottom:10px;right:12px;z-index:1;pointer-events:none;color:#bfb394;font:600 .57rem/1.3 ui-monospace,monospace;letter-spacing:.16em}
+#body-bob{transform-box:fill-box;transform-origin:center bottom;animation:breathe 4.1s ease-in-out infinite}
+#chestnut{transform-origin:210px 229px;transition:transform 320ms cubic-bezier(.17,.84,.28,1.22)}
+[data-mood=curious] #chestnut{transform:rotate(var(--lean,0deg)) translateY(-2px)}
+[data-mood=ready] #chestnut{transform:scale(1.045,.947) rotate(-3deg)}
+[data-mood=surprise] #chestnut{animation:boing 750ms cubic-bezier(.22,.73,.3,1)}
+[data-mood=cozy] #chestnut{transform:translateY(6px) scale(1.036,.982) rotate(4deg)}
+[data-mood=cozy] #scarfTail{transform:rotate(11deg)}
+#scarfTail{transform-origin:248px 221px;transition:transform 480ms ease}
+#l-eye,#r-eye{transform-box:fill-box;transform-origin:center;animation:blink 7.2s infinite}
+#r-eye{animation-delay:60ms}
+#l-pupil,#r-pupil{transform:translate(var(--eye-x,0px),var(--eye-y,0px));transition:transform 110ms ease-out}
+#mouth-plain,#mouth-happy,#mouth-wow,#eye-sleep,#warmth{transition:opacity 190ms ease;opacity:0}
+[data-mood=idle] #mouth-plain,[data-mood=curious] #mouth-plain,[data-mood=ready] #mouth-happy,[data-mood=surprise] #mouth-wow,[data-mood=cozy] #mouth-happy,[data-mood=cozy] #eye-sleep,[data-mood=cozy] #warmth{opacity:1}
+[data-mood=cozy] #eyes{opacity:0}#eyes{transition:opacity 180ms}
+.icon-spark{opacity:0;transform:translateY(5px);transition:transform 450ms ease,opacity 250ms ease}
+[data-mood=surprise] .icon-spark,[data-mood=cozy] .icon-spark{opacity:1;transform:translateY(-6px)}
+.s1,.s2,.s3{animation:flake 5.7s ease-in-out infinite}.s2{animation-delay:-2.6s}.s3{animation-delay:-3.8s}
+@keyframes breathe{50%{transform:scale(1.012,.989) translateY(1.5px)}}
+@keyframes blink{0%,44%,48%,78%,81%,100%{transform:scaleY(1)}46%,79.5%{transform:scaleY(.10)}}
+@keyframes boing{0%{transform:translateY(0) scale(1.03,.94)}30%{transform:translateY(-18px) rotate(-6deg) scale(.97,1.065)}60%{transform:translateY(3px) scale(1.036,.95)}85%{transform:translateY(-5px)}}
+@keyframes flake{0%,100%{opacity:.35;transform:translateY(1px)}50%{opacity:.85;transform:translateY(-4px)}}
+.dialogue{display:grid;grid-template-columns:30px 1fr;align-items:center;min-height:58px;padding:10px 0;gap:10px}
+.avatar{width:29px;height:29px;border-radius:50%;background:#e4bd75;color:#473823;display:grid;place-items:center;font:700 .85rem "Songti SC",serif}
+#response{margin:0;color:#efe8cf;font-size:14px;line-height:1.65}.actions{display:flex;gap:7px;flex-wrap:wrap}
+.action{color:#f4ebd1;background:#37533f;border:1px solid #b6bf8671;border-radius:8px;padding:9px 12px;min-height:42px;font:inherit;font-size:12px;letter-spacing:.02em;cursor:pointer}
+.action:hover{background:#46684e}.action.primary{background:#e7c083;border-color:#e7c083;color:#332920;font-weight:700}
+footer{margin:13px 0 0;color:#a5ad94;font-size:10px;line-height:1.55}
+footer b{color:#dcc495;font-weight:500}
+dialog{width:min(88vw,390px);border:1px solid #b39561;border-radius:16px;background:#f0e3c5;color:#453b2b;padding:21px 23px;box-shadow:0 18px 90px #020b06b0}
+dialog::backdrop{background:#0a1715b8}dialog .eyebrow{color:#826234}dialog h2{font:600 26px/1.25 "Songti SC",SimSun,serif;margin:0 0 8px}dialog p{font-size:14px;line-height:1.8}dialog .action{margin-top:4px;color:#faefd2}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}.s1,.s2,.s3{opacity:.6}}
+@media(max-height:660px) and (min-width:650px){main{padding-top:12px}.stage{aspect-ratio:440/255}h1{font-size:31px}}
+</style>
+</head>
+<body>
+<main id="lab" data-mood="idle">
+<p class="eyebrow">Interactive Character · 03</p>
+<h1>栗子等你来</h1>
+<p class="intro">手指在哪，它就往哪儿看。轻戳一下，或者按住摸摸它。</p>
+<button type="button" id="stage" class="stage" aria-label="与栗子互动：轻触、移动手指或长按" aria-describedby="response">
+<span class="scene-data" id="moodLabel" aria-hidden="true">等你靠近</span>
+<svg viewBox="0 0 420 324" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="47%" r="74%"><stop stop-color="#7d8551"/><stop offset=".58" stop-color="#506343"/><stop offset="1" stop-color="#263e32"/></radialGradient>
+ <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#374b33"/><stop offset="1" stop-color="#1e3429"/></linearGradient>
+ <linearGradient id="window" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#627f75"/><stop offset="1" stop-color="#bac298"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2=".96" y2="1"><stop stop-color="#e4a164"/><stop offset=".37" stop-color="#bd7044"/><stop offset=".78" stop-color="#9a4e36"/><stop offset="1" stop-color="#663b2c"/></linearGradient>
+ <linearGradient id="shell" x1="0" y1=".5" x2="1" y2=".3"><stop stop-color="#f4c38c"/><stop offset=".55" stop-color="#dda474"/><stop offset="1" stop-color="#b87752"/></linearGradient>
+ <radialGradient id="blush"><stop stop-color="#e47e6d" stop-opacity=".9"/><stop offset="1" stop-color="#d47762" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop stop-color="#ffe7a3" stop-opacity=".64"/><stop offset="1" stop-color="#f3b65b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="scarf"><stop stop-color="#c7d18c"/><stop offset=".5" stop-color="#81964e"/><stop offset="1" stop-color="#516637"/></linearGradient>
+ <linearGradient id="gold" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#fce7a7"/><stop offset="1" stop-color="#b9804a"/></linearGradient>
+ <pattern id="goldDashes" width="11" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v5" stroke="#eace8b" opacity=".44"/></pattern>
+ <pattern id="knit" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M2 1q4 3 0 6m4-6q-3 4 0 6" fill="none" stroke="#eff1bb" stroke-width=".6" opacity=".45"/></pattern>
+ <filter id="texture"><feTurbulence type="fractalNoise" numOctaves="3" baseFrequency=".7" seed="12" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 .87 0 0 0 0 .72 0 0 0 0 .4 0 0 0 .24 0" result="sepia"/><feComposite in="sepia" in2="SourceGraphic" operator="in" result="clip"/><feBlend in="SourceGraphic" in2="clip" mode="soft-light"/></filter>
+ <clipPath id="arch"><path d="M34 67a36 36 0 0172 0v83H34z"/></clipPath>
+</defs>
+<path fill="url(#bg)" d="M0 0h420v324H0z"/>
+<path d="M13 324V30a18 18 0 0118-18h358a18 18 0 0118 18v294" fill="none" stroke="#dacf93" stroke-opacity=".20"/>
+<circle cx="281" cy="137" r="157" fill="url(#sun)" opacity=".83"/>
+<g opacity=".64">
+ <path d="M26 67a44 44 0 0188 0v92H26z" fill="#465642" stroke="#b5a775" stroke-width="1.5"/>
+ <g clip-path="url(#arch)"><path d="M34 27h72v124H34z" fill="url(#window)"/><path d="M25 135q26-14 57 0t34 8v20H25z" fill="#e0dabb"/><path d="M106 136L90 86l-14 50zm-44-8-13-35-15 43z" fill="#4c6c57"/><g fill="#f3ead0"><circle cx="52" cy="66" r="1.8"/><circle cx="81" cy="72" r="1.6"/><circle cx="98" cy="96" r="1.7"/><circle cx="66" cy="105" r="1.2"/></g></g>
+ <path d="M34 67a36 36 0 0172 0v83H34zM70 30v120M34 79h71m-72 39h73" fill="none" stroke="#283f32" stroke-width="2.8"/>
+ <path d="M22 151h99v7H22z" fill="#9c9464"/>
+</g>
+<g fill="none" stroke="#eee6b9" stroke-width="1.2" stroke-linecap="round"><path class="s1" d="M342 74v14m-7-7h14m-4.7-4.7 9.4 9.4m0-9.4-9.4 9.4" opacity=".7"/><path class="s2" d="M318 42v8m-4-4h8" opacity=".54"/><path class="s3" d="M374 107v10m-5-5h10" opacity=".54"/><path class="s1" d="M125 89v8m-4-4h8" opacity=".46"/></g>
+<path d="M0 255q122-14 242-9 126 2 178 12v66H0z" fill="url(#desk)"/>
+<path d="M0 255q202-22 420 3" stroke="#b9ae75" stroke-opacity=".44" fill="none"/>
+<path d="M26 288c75-9 158-9 243-6m-235 15c77-6 128-7 223-5m23-18c48-4 78-4 118 1" fill="none" stroke="#b4b086" stroke-opacity=".13"/>
+<g transform="translate(66 247) rotate(-9)"><path d="M0 0h65v35H0z" fill="#e3d3a5" stroke="#877552"/><path d="M0 .8l32 19L65 .8M0 35l23-18m42 18L44 16" fill="none" stroke="#a39770"/><circle cx="32" cy="18" r="5.5" fill="#a75845"/><path d="M30 18q2-6 4 0-2 2-4 0Z" fill="#cf8263"/></g>
+<g transform="translate(333 220)" opacity=".79"><path d="M16 43c-7 1-11-5-13-16 5 2 7 5 11 10-5-12-3-21 1-29 4 8 4 16 4 25 4-8 11-14 16-13-1 8-6 14-14 21" fill="#879662" stroke="#495d40" stroke-width="1.3"/><path d="M5 39h27l-5 24H11z" fill="#b18455"/><path d="M4 38h29v5H4z" fill="#c9a06b"/><path d="M12 48h14m-13 5h11" stroke="#d3a875" opacity=".56"/></g>
+<ellipse cx="212" cy="271" rx="100" ry="16" fill="#0f2219" opacity=".35"/>
+<ellipse cx="212" cy="275" rx="75" ry="9" fill="#15241a" opacity=".48"/>
+<circle id="warmth" cx="207" cy="154" r="100" fill="url(#sun)"/>
+<g id="body-bob"><g id="chestnut">
+ <path d="M164 242q-21-1-26 14-2 11 23 13 13 1 22-7l1-14zm92-3q24 2 26 16 1 11-24 13-14 1-21-8l1-14z" fill="#794734" stroke="#633b2c" stroke-width="2"/>
+ <path d="M158 253q-8 3-11 6m117-6 8 5" fill="none" stroke="#dfab79" stroke-opacity=".39" stroke-linecap="round"/>
+ <path d="M144 200q-19-2-24 12-5 14 12 17l17-8zm131-3q18-2 24 9 7 13-10 20l-19-8z" fill="#a85d41" stroke="#744431" stroke-width="2"/>
+ <path d="M210 65c5 22 29 31 45 50 30 30 42 58 34 93-7 33-33 52-79 52-43 0-73-17-81-46-11-39 5-67 34-95 22-20 44-26 47-54Z" fill="url(#skin)" stroke="#663b2c" stroke-width="2.5" filter="url(#texture)"/>
+ <path d="M199 93c-9 13-25 18-40 38-13 18-20 45-17 58" fill="none" stroke="#f6c38c" stroke-opacity=".41" stroke-linecap="round" stroke-width="4.5"/>
+ <path d="M262 132q20 25 22 57" fill="none" stroke="#7a402f" stroke-opacity=".43" stroke-linecap="round" stroke-width="3.5"/>
+ <path d="M132 214c22-14 51-18 76-13 32-8 61-2 81 10-10 31-36 49-79 49-41 0-66-16-78-46Z" fill="url(#shell)" stroke="#9b593e" stroke-width="1.2" filter="url(#texture)"/>
+ <path d="M151 231c26 21 88 25 118-3" fill="none" stroke="#f8cf92" stroke-opacity=".50" stroke-width="2" stroke-linecap="round"/>
+ <path d="M210 80c-8 11-5 12-9 20m10-14 5 10" fill="none" stroke="#f4b878" stroke-opacity=".55" stroke-linecap="round"/>
+ <g fill="#723f2e" opacity=".25"><circle cx="155" cy="146" r="1.3"/><circle cx="169" cy="133" r="1.1"/><circle cx="259" cy="146" r="1.1"/><circle cx="272" cy="165" r="1.2"/><circle cx="159" cy="239" r="1.4"/><circle cx="176" cy="244" r="1.1"/><circle cx="257" cy="238" r="1.1"/></g>
+ <g opacity=".93"><ellipse cx="165" cy="194" rx="20" ry="11" fill="url(#blush)"/><ellipse cx="252" cy="194" rx="20" ry="11" fill="url(#blush)"/><path d="M157 193l3-3m5 3 3-3m77 3 3-3m5 3 3-3" stroke="#994734" stroke-opacity=".36" stroke-width="1.4" stroke-linecap="round"/></g>
+ <g id="eyes">
+  <g id="l-eye"><ellipse cx="182" cy="172" rx="8.8" ry="10.6" fill="#442923"/><g id="l-pupil"><ellipse cx="182" cy="172" rx="6.8" ry="8.2" fill="#2d2620"/><circle cx="180.1" cy="168.7" r="2.25" fill="#fff0c6"/><circle cx="185.2" cy="174.2" r="1" fill="#c48164"/></g></g>
+  <g id="r-eye"><ellipse cx="235" cy="172" rx="8.8" ry="10.6" fill="#442923"/><g id="r-pupil"><ellipse cx="235" cy="172" rx="6.8" ry="8.2" fill="#2d2620"/><circle cx="233.1" cy="168.7" r="2.25" fill="#fff0c6"/><circle cx="238.2" cy="174.2" r="1" fill="#c48164"/></g></g>
+ </g>
+ <g id="eye-sleep" fill="none" stroke="#482e28" stroke-width="2.8" stroke-linecap="round"><path d="M174 174q8 7 16 0m37 0q8 7 16 0"/></g>
+ <g fill="none" stroke="#502e29" stroke-width="2.6" stroke-linecap="round"><path id="mouth-plain" d="M204 189q5 5 10 0"/><path id="mouth-happy" d="M199 187q10 16 20 0"/><ellipse id="mouth-wow" cx="209" cy="190" rx="4.6" ry="5.4" fill="#63352d"/></g>
+ <path id="scarfTail" d="M241 220q12-2 15 2l12 32-20 7-10-34z" fill="#829851" stroke="#52683c" stroke-width="1.7"/>
+ <path d="M145 208q39 15 66 11 30 0 65-13l3 18q-28 14-69 16-33 0-68-14l-4-9z" fill="url(#scarf)" stroke="#4f603c" stroke-width="1.7"/>
+ <path d="M145 208q39 15 66 11 30 0 65-13l3 18q-28 14-69 16-33 0-68-14l-4-9z" fill="url(#knit)"/>
+ <path d="M144 219q36 16 66 13 30-1 62-13" fill="none" stroke="#e1dfaa" stroke-opacity=".68" stroke-width="1.2" stroke-dasharray="4 2"/>
+ <ellipse cx="252" cy="225" rx="11" ry="10" fill="url(#gold)" stroke="#83643f" stroke-width="1"/>
+ <path d="M252 219q1 5 6 6-5 1-6 6-1-5-7-6 6-1 7-6Z" fill="#63834c"/>
+</g></g>
+<g class="icon-spark" fill="url(#gold)"><path d="M126 140q0 10 11 10-11 2-11 12-1-10-11-12 10 0 11-10Z"/><path d="M292 121q2 12 13 13-11 1-13 13-1-12-13-13 12-1 13-13Z"/><circle cx="271" cy="105" r="2.6"/><circle cx="111" cy="174" r="2.6"/></g>
+</svg>
+<span class="letter-tag" aria-hidden="true">栗子 · 第 01 封</span>
+</button>
+<div class="dialogue" aria-live="polite" aria-atomic="true"><span class="avatar" aria-hidden="true">栗</span><p id="response">我替你把窗边的位置留好了。</p></div>
+<div class="actions">
+ <button class="action" id="poke" type="button">戳戳它</button>
+ <button class="action" id="warm" type="button">给个拥抱</button>
+ <button class="action primary" id="note" type="button" hidden>拆开栗子的信</button>
+</div>
+<footer><b>技术说明：</b>原生 SVG 和角色状态机原型，非 Rive 运行时。不请求摄像头或传感器。</footer>
+</main>
+<dialog id="letter" aria-labelledby="letter-title">
+<form method="dialog">
+<p class="eyebrow">FOR YOU</p><h2 id="letter-title">给窗边的你</h2><p>如果今天外面很冷，就把手放在口袋里。找不到路的时候，往有小灯的地方走。我还在窗边，给你留着一份热栗子。</p><p>冬安。<br>栗子</p><button class="action">收下这封信</button></form>
+</dialog>
+<script>
+(function(){
+ const lab=document.getElementById('lab'), stage=document.getElementById('stage'), moodLabel=document.getElementById('moodLabel'), response=document.getElementById('response'), note=document.getElementById('note'), letter=document.getElementById('letter');
+ const names={idle:'等你靠近',curious:'在看着你',ready:'察觉到你了',surprise:'哎呀！',cozy:'暖起来了'};
+ const taps=['咦，是你呀！帽子差点掉了。','轻一点嘛，我外壳可没有看起来那么硬。','下次先叫我一声，我就不假装吓到了。'];
+ const embraces=['嗯……这一点点暖和，我想留到明天。','你一靠近，窗上的霜都好像松了一点。','别急着松手，今天外面有点冷。'];
+ let active=null,startX=0,startY=0,hold=0,settle=0,count=0,tapCount=0,warmCount=0,held=false,moved=false,over=false;
+ const clamp=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
+ function feel(value,line){lab.dataset.mood=value;moodLabel.textContent=names[value];if(line)response.textContent=line}
+ function gaze(e){
+  const rect=stage.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const x=clamp((e.clientX-rect.left)/rect.width-.5,-.5,.5),y=clamp((e.clientY-rect.top)/rect.height-.54,-.54,.46);
+  lab.style.setProperty('--eye-x',(x*8.2).toFixed(2)+'px');lab.style.setProperty('--eye-y',(y*6.4).toFixed(2)+'px');lab.style.setProperty('--lean',(x*7.6).toFixed(2)+'deg');
+ }
+ function resetGaze(){lab.style.setProperty('--eye-x','0px');lab.style.setProperty('--eye-y','0px');lab.style.setProperty('--lean','0deg')}
+ function register(){count++;if(count>=3)note.hidden=false}
+ function linger(ms){
+  clearTimeout(settle);settle=setTimeout(function(){if(active===null){if(over){feel('curious')}else{resetGaze();feel('idle')}}},ms);
+ }
+ function delight(){
+  clearTimeout(settle);register();
+  // Return to idle for one layout update so successive taps can replay the physical bounce.
+  lab.dataset.mood='idle';void stage.offsetWidth;
+  feel('surprise',taps[(tapCount++)%taps.length]);linger(1040);
+ }
+ function cozy(){
+  register();feel('cozy',embraces[(warmCount++)%embraces.length]);linger(1850);
+ }
+ stage.addEventListener('pointerenter',e=>{over=true;gaze(e);if(lab.dataset.mood==='idle')feel('curious')});
+ stage.addEventListener('pointermove',e=>{
+  if(active!==null&&active!==e.pointerId)return;
+  gaze(e);
+  if(active!==null&&!held&&Math.hypot(e.clientX-startX,e.clientY-startY)>15){moved=true;clearTimeout(hold);feel('curious','我跟得到你的手指。')}
+  else if(active===null&&lab.dataset.mood==='idle')feel('curious');
+ });
+ stage.addEventListener('pointerleave',()=>{over=false;if(active===null&&lab.dataset.mood==='curious'){resetGaze();feel('idle')}});
+ stage.addEventListener('pointerdown',e=>{
+  if(active!==null||(e.pointerType==='mouse'&&e.button!==0))return;
+  over=true;active=e.pointerId;startX=e.clientX;startY=e.clientY;held=false;moved=false;clearTimeout(settle);gaze(e);
+  if(stage.setPointerCapture)stage.setPointerCapture(e.pointerId);
+  feel('ready');
+  hold=setTimeout(()=>{if(active===e.pointerId&&!moved){held=true;cozy()}},620);
+ });
+ function end(e,cancelled){
+  if(active!==e.pointerId)return;
+  clearTimeout(hold);active=null;
+  if(e.pointerType!=='mouse')over=false;
+  if(!cancelled&&!held&&!moved)delight();
+  else if(held)linger(1180);
+  else{resetGaze();feel(over?'curious':'idle')}
+ }
+ stage.addEventListener('pointerup',e=>end(e,false));
+ stage.addEventListener('pointercancel',e=>end(e,true));
+ stage.addEventListener('lostpointercapture',e=>end(e,true));
+ stage.addEventListener('click',e=>{if(e.detail===0)delight()});
+ document.getElementById('poke').addEventListener('click',delight);
+ document.getElementById('warm').addEventListener('click',cozy);
+ note.addEventListener('click',()=>{if(count>=3&&!letter.open)letter.showModal()});
+ letter.addEventListener('click',e=>{if(e.target===letter)letter.close()});
+})();
+</script>
+</body></html>

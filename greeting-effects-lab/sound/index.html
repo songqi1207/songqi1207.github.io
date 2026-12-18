@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>找到雪夜铃声</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6efe5;color:#3d3457;font:16px/1.55 system-ui,sans-serif}main{width:min(100% - 32px,550px);margin:auto;padding:20px 0 28px}a{color:#6f5579;text-decoration:none}header{padding:23px 0 13px}small{color:#805a92;letter-spacing:.18em;font-weight:800}h1{font:700 clamp(33px,9vw,52px)/1.12 Georgia,'Songti SC',serif;margin:10px 0}p{margin:0}
+.scene{position:relative;isolation:isolate;padding:16px;border-radius:25px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#a37a94 0%,#554572 52%,#2c274b 98%);box-shadow:0 12px 35px #51385e3b;color:#fff8e9}.moon{position:absolute;top:26px;right:42px;border-radius:50%;background:#ffe6ae;width:42px;aspect-ratio:1;box-shadow:0 0 32px 10px #fbd4a644;z-index:-1}.stars{position:absolute;inset:0;pointer-events:none;z-index:-2}.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffdfb5}.caption{min-height:54px;max-width:calc(100% - 68px);font-size:14px;color:#ffeddb}.cottages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;margin:30px 0 12px}.house{position:relative;display:grid;justify-items:center;gap:5px;background:none;border:0;color:#fff2db;padding:7px 1px 5px;cursor:pointer;border-radius:10px;min-height:74px;font:600 12px system-ui}.house::before{content:'';width:min(100%,57px);height:47px;background:linear-gradient(0deg,#38284c,#613753);clip-path:polygon(50% 0%,100% 43%,93% 43%,93% 100%,7% 100%,7% 43%,0 43%)}.house::after{content:'';position:absolute;top:34px;left:50%;translate:-50%;width:14px;height:15px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#ffc27e 43%,#805452 44% 55%,#ffc27e 57%);box-shadow:0 0 8px #ffd19d99}.house:nth-child(2)::before,.house:nth-child(4)::before{height:57px;background:#59305b}.house:nth-child(2)::after,.house:nth-child(4)::after{top:38px}.house[aria-pressed=true]{background:#f5bf9b32;outline:1px solid #ffdda583}.house.found::after{background:#fff4bf;box-shadow:0 0 22px 8px #ffce73}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.controls button{border:0;border-radius:999px;background:#68447f;color:white;padding:12px 16px;font:700 14px system-ui;cursor:pointer;min-height:42px}.controls .quiet{background:#ecdfeb;color:#55365f}.controls button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:3px solid #df974e;outline-offset:3px}.hint{font-size:14px;color:#685977}.result{font:700 17px Georgia,'Songti SC',serif;color:#ffecb8}.result[hidden]{display:none}
+</style></head><body><main><a href="../">‹ 效果实验室</a><header><small>08 / SOUND</small><h1>找到雪夜铃声</h1><p>戴耳机会更明显。换个窗前听听铃声从哪一侧传来，找到藏祝福的小屋。</p></header><section class="scene" aria-label="雪夜里的五座小屋"><div class="moon" aria-hidden="true"></div><div class="stars" aria-hidden="true"></div><p class="caption" id="caption" role="status">先点「听一下」，或用文字线索安静地找。</p><div class="cottages" role="group" aria-label="你站在哪座小屋前"><button type="button" class="house" aria-pressed="false">1 号</button><button type="button" class="house" aria-pressed="false">2 号</button><button type="button" class="house" aria-pressed="true">3 号</button><button type="button" class="house" aria-pressed="false">4 号</button><button type="button" class="house" aria-pressed="false">5 号</button></div><p class="result" id="gift" hidden>愿这个冬夜，有一盏灯是为你留的。</p></section><div class="controls"><button type="button" id="listen">听一下</button><button type="button" class="quiet" id="hint">用文字找</button><button type="button" class="quiet" id="open">打开这扇窗</button><button type="button" class="quiet" id="reset">换个位置藏</button></div><p class="hint">网页实时合成立体声，不需要麦克风权限。只有按「听一下」才会发声。</p></main><script>
+const $=s=>document.querySelector(s),houses=[...document.querySelectorAll('.house')],caption=$('#caption'),gift=$('#gift');
+let pos=2,secret=Math.floor(Math.random()*5),found=false,ctx,master,voices=[];
+const say=s=>caption.textContent=s;
+for(let i=0;i<32;i++){const star=document.createElement('i');star.style.left=(5+i*27%92)+'%';star.style.top=(5+i*13%61)+'%';star.style.opacity=(.2+i%7/10);$('.stars').append(star)}
+function select(i){if(found)return;pos=i;houses.forEach((e,j)=>e.setAttribute('aria-pressed',j===i?'true':'false'));say('站在 '+(pos+1)+' 号小屋前。再听听，或查文字线索。')}
+function cue(){const gap=secret-pos;return !gap?'铃声就在窗边。可以打开这扇窗。':(gap<0?'偏左':'偏右')+(Math.abs(gap)>1?'，离这里有点远。':'，就在附近。')}
+houses.forEach((b,i)=>b.onclick=()=>select(i));$('#hint').onclick=()=>{if(!found)say(cue())};
+async function play(){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('unsupported');
+  if(!ctx){ctx=new C();master=ctx.createGain();master.gain.value=.52;master.connect(ctx.destination)}
+  await ctx.resume();if(ctx.state!=='running')throw Error('suspended');
+  voices.forEach(o=>{try{o.stop()}catch{}});voices=[];
+  const gap=secret-pos,pan=Math.max(-.96,Math.min(.96,gap*.43)),amp=.18/(1+Math.abs(gap)*.47);
+  let stereo;
+  if(ctx.createStereoPanner){stereo=ctx.createStereoPanner();stereo.pan.value=pan}
+  else{stereo=ctx.createPanner();stereo.panningModel='equalpower';if(stereo.positionX){stereo.positionX.value=pan*1.7;stereo.positionZ.value=-1}else stereo.setPosition(pan*1.7,0,-1)}
+  stereo.connect(master);
+  let pending=8;
+  [0,.21].forEach(t=>[1,1.51,2.03,2.76].forEach((m,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain(),when=ctx.currentTime+.015+t;
+   o.type='sine';o.frequency.value=(t?970:845)*m;
+   g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(amp/(1+i*1.55),when+.012);g.gain.exponentialRampToValueAtTime(.0001,when+.44-i*.04);
+   o.connect(g);g.connect(stereo);
+   o.onended=()=>{o.disconnect();g.disconnect();if(--pending===0)stereo.disconnect()};
+   voices.push(o);o.start(when);o.stop(when+.48);
+  }));
+  if(!found)say('听：铃声在哪一边？');
+ }catch{if(!found)say('这台设备没有播放成功。'+cue())}
+}
+$('#listen').onclick=play;
+$('#open').onclick=()=>{if(found)return;if(secret!==pos){say('这扇窗还没亮。'+cue());return}found=true;houses[pos].classList.add('found');gift.hidden=false;say('找到了！这扇窗后藏着给你的祝福。');$('#open').disabled=true};
+$('#reset').onclick=()=>{const last=secret;secret=(last+1+Math.floor(Math.random()*4))%5;found=false;gift.hidden=true;houses.forEach(e=>e.classList.remove('found'));$('#open').disabled=false;select(2);say('铃铛换了地方。再听一次。')};
+</script></body></html>

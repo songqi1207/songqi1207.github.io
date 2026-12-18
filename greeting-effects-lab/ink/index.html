@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff2db"><title>在墨里藏一句 · 贺卡实验室</title><style>
+:root{color-scheme:light;--paper:#fff2db;--ink:#42294a;--gold:#9e6239;--line:#89335941}*{box-sizing:border-box}body{min-height:100svh;margin:0;background:radial-gradient(ellipse at 12% 10%,#fff6e2,#fae5c3 72%);color:var(--ink);font:16px/1.55 system-ui,sans-serif}button{font:inherit;cursor:pointer}main{width:min(780px,100%);margin:auto;padding:14px clamp(16px,5vw,42px) 38px}a{color:inherit;text-underline-offset:4px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#79546a;font:12px ui-monospace,monospace}.meta a{display:grid;align-items:center;min-height:44px}.eyebrow{display:inline-block;color:#9d3d62;font:700 13px ui-monospace,monospace;letter-spacing:.14em;border-top:2px solid;padding-top:8px;margin-top:16px}h1{font-family:Georgia,"Noto Serif SC","Songti SC",serif;font-weight:500;line-height:1.08;margin:12px 0 8px;font-size:clamp(37px,9vw,68px);letter-spacing:-.06em}.intro{margin:0 0 18px;color:#684856}.print{margin:0;border:1px solid #67375136;padding:clamp(8px,2vw,15px);background:#fff6e2;box-shadow:0 10px 25px #753c4f26,0 3px #edca9f,0 4px #a05d595c}.basin{display:grid;place-items:center;isolation:isolate;position:relative;min-height:245px;aspect-ratio:1.55;background:#f7d7af;overflow:hidden;border:1px solid #a85c5f52}.basin:before{content:"";position:absolute;inset:10px;border:1px solid #643a4b36;z-index:3;pointer-events:none}.basin:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='123' height='123'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.32' filter='url(%23n)'/%3E%3C/svg%3E")}.basin canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.message{pointer-events:none;z-index:4;text-align:center;opacity:0;transform:translateY(12px);color:#3d2351;text-shadow:0 1px 4px #fff5df,0 0 16px #fff2db;font:600 clamp(22px,6vw,48px)/1.2 Georgia,"Noto Serif SC","Songti SC",serif;letter-spacing:.09em}.message small{display:block;letter-spacing:.18em;margin-top:13px;font:700 12px ui-monospace,monospace;color:#572244}.progress{margin-top:11px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;color:#6c3e55;font-size:13px}.bar{height:4px;background:#9b446826;border-radius:99px;overflow:hidden}.bar i{height:100%;display:block;width:0;background:#954765}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff5df;color:var(--ink);padding:7px 13px;font-weight:650}button.primary{background:#773963;color:#fff;border-color:#773963}button.pigment[aria-pressed=true]{border:2px solid #6e3458;padding:6px 12px}button:focus-visible,a:focus-visible{outline:2px solid #854162;outline-offset:3px}.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--s)}.notes{margin:8px 0;color:#69495a;font-size:14px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style></head><body><main><div class="meta"><a href="../">‹ 返回实验室</a><span>LAB / INK FLOW</span></div><span class="eyebrow">A WISH IN PIGMENT</span><h1>在墨里藏一句</h1><p class="intro">指尖拖开颜料，让藏进去的祝福慢慢显影。</p>
+<figure class="print"><div class="basin"><canvas id="ink" aria-label="流体颜料试验，手指拖动物理颜料；也可按下方滴一滴。"></canvas><div class="message" id="message" aria-hidden="true">愿你万事发光<small>THE GOOD THINGS GROW QUIETLY</small></div></div><figcaption class="progress"><div class="bar" aria-hidden="true"><i></i></div><span id="revealed">显影 0%</span></figcaption></figure>
+<div class="controls"><button id="drop" class="primary">滴一滴</button><button class="pigment" data-palette="0" aria-pressed="true"><i class="swatch" style="--s:#b94663"></i>山茶</button><button class="pigment" data-palette="1" aria-pressed="false"><i class="swatch" style="--s:#594eab"></i>靛蓝</button><button class="pigment" data-palette="2" aria-pressed="false"><i class="swatch" style="--s:#db954a"></i>橘金</button><button id="reset">洗净重来</button></div>
+<p class="notes">实时二维模拟：线条会卷进旋涡，颜料持续扩散。无需摄像头或音频权限。</p><div class="sr" id="live" aria-live="polite"></div></main>
+<script>
+'use strict';
+(()=>{const canvas=document.querySelector('#ink'),context=canvas.getContext('2d',{alpha:false}),msg=document.querySelector('#message'), progress=document.querySelector('.progress i'),text=document.querySelector('#revealed'),live=document.querySelector('#live');
+const W=164,H=106,N=W*H,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+canvas.width=W;canvas.height=H;
+const show=context.createImageData(W,H),channels=Array.from({length:6},()=>new Float32Array(N));
+let [r,b,g,u,v,hint]=channels, [nr,nb,ng,nu,nv]=Array.from({length:5},()=>new Float32Array(N));
+const marks=new Set(), pointers=new Map();
+let maxReveal=0,palette=0,last=0,energy=0,enabled=true,done=false,dropIndex=0;
+const firstFrames=[[.26,.52,.2,1],[.6,.36,1,1],[.69,.66,2,.9],[.35,.64,0,.8]];const drops=[[.35,.46],[.48,.52],[.62,.42],[.54,.62],[.62,.64]];
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));const lerp=(a,b,t)=>a+(b-a)*t;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++)hint[y*W+x]=Math.sin(x*.088+y*.029)*Math.sin(y*.21)*.63+Math.cos(x*.15-y*.096)*.31;
+function touch(x,y){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const cx=Math.floor(x/7)+i,cy=Math.floor(y/7)+j;if(cx>=3&&cx<=20&&cy>=3&&cy<=12)marks.add(cx+'|'+cy)}}
+function bloom(x,y,dx,dy,p,m=1,trace=true){
+ const R=clamp(8+m*5+Math.hypot(dx,dy)*.38,8,27);const col=[r,b,g][Math.round(p)];if(!col)return;
+ for(let yy=Math.max(2,Math.floor(y-R));yy<=Math.min(H-3,Math.ceil(y+R));yy++){
+  for(let xx=Math.max(2,Math.floor(x-R));xx<=Math.min(W-3,Math.ceil(x+R));xx++){
+   const q=yy*W+xx,X=xx-x,Y=yy-y,L=Math.hypot(X,Y)/R;if(L>=1)continue;
+   const s=(1-L)**2;const ang=Math.atan2(Y,X);const petals=.73+.20*Math.cos(4*ang+hint[q]*2.5)+.08*Math.sin(9*ang);
+   col[q]=Math.min(3,col[q]+s*petals*1.46*m);
+   const spin=(.18+.45*hint[q])*s;
+   u[q]+=s*.6*dx-Y*spin;v[q]+=s*.6*dy+X*spin;
+  }
+ }
+ if(trace)touch(x,y);
+ energy=Math.max(energy,reduce?8:185);
+}
+function seed(){
+ for(const a of [r,b,g,u,v,nr,nb,ng,nu,nv])a.fill(0);
+ marks.clear();dropIndex=0;maxReveal=0;done=false;msg.setAttribute('aria-hidden','true');live.textContent='';
+ for(const [x,y,p,m] of firstFrames)bloom(W*x,H*y,2*(x-.5),6*(.47-y),Math.round(p),m,false);
+ for(let i=0;i<12;i++)step();paint();
+}
+function advect(a,x,y,k,t,fade){
+ const ix=Math.floor(x),iy=Math.floor(y),s=x-ix,o=y-iy,off=iy*W+ix;
+ return (lerp(lerp(a[off],a[off+1],s),lerp(a[off+W],a[off+W+1],s),o)*(1-t)+t*(a[k-1]+a[k+1]+a[k-W]+a[k+W])*.25)*fade;
+}
+function step(){
+ for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
+ const k=j*W+i;
+ const ex=clamp(i-.82*clamp(u[k],-13,13),1,W-2.01),ey=clamp(j-.82*clamp(v[k],-13,13),1,H-2.01);
+ const pigment=r[k]+b[k]+g[k];
+ nr[k]=advect(r,ex,ey,k,.14,.997);nb[k]=advect(b,ex,ey,k,.14,.997);ng[k]=advect(g,ex,ey,k,.14,.997);
+ nu[k]=advect(u,ex,ey,k,.21,.913)+hint[k]*.04*pigment;
+ nv[k]=advect(v,ex,ey,k,.21,.913)-hint[k]*.025*pigment;
+ }
+ [r,nr]=[nr,r];[b,nb]=[nb,b];[g,ng]=[ng,g];[u,nu]=[nu,u];[v,nv]=[nv,v];
+}
+function paint(){
+ const pixels=show.data;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ const k=y*W+x,C=k*4,c=r[k]+b[k]+g[k],vignette=Math.hypot((x-W/2)/W,(y-H/2)/H)*21+hint[k]*2;
+ const R=255-vignette,G=242-vignette*1.4,B=216-vignette*1.7;
+ const a=(1-Math.exp(-2.2*c))*Math.min(1,.92+(y/H)*.14), rim=Math.sqrt(Math.max(c,0))*hint[k]*4; const d=Math.max(.001,c);
+ pixels[C]=R*(1-a)+a*(177*r[k]+80*b[k]+223*g[k])/d+rim;
+ pixels[C+1]=G*(1-a)+a*(42*r[k]+54*b[k]+114*g[k])/d+rim;
+ pixels[C+2]=B*(1-a)+a*(68*r[k]+152*b[k]+38*g[k])/d+rim;
+ pixels[C+3]=255;
+ }
+ context.putImageData(show,0,0);
+ maxReveal=Math.max(maxReveal,Math.min(1,marks.size/49));
+ const faded=clamp((maxReveal-.15)/.73,0,1);
+ msg.style.opacity=faded;msg.style.transform='translateY('+(1-faded)*12+'px)';
+ progress.style.width=Math.round(maxReveal*100)+'%';text.textContent='显影 '+Math.round(maxReveal*100)+'%';
+ if(maxReveal>=1&&!done){done=true;msg.setAttribute('aria-hidden','false');live.textContent='祝福显影完成：愿你万事发光'}
+}
+function run(ts){requestAnimationFrame(run);if(document.hidden||!enabled||energy<1||ts-last<29)return;last=ts;energy--;step();paint()}
+const point=e=>{const q=canvas.getBoundingClientRect();return {x:clamp((e.clientX-q.left)*W/q.width,2,W-3),y:clamp((e.clientY-q.top)*H/q.height,2,H-3)}};
+canvas.addEventListener('pointerdown',e=>{if(e.button>0)return;const p=point(e);pointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);bloom(p.x,p.y,0,0,palette,1.2);if(reduce)paint()});
+canvas.addEventListener('pointermove',e=>{const p=pointers.get(e.pointerId);if(!p)return;const n=point(e),dx=n.x-p.x,dy=n.y-p.y,D=Math.hypot(dx,dy),segments=Math.min(15,Math.ceil(D/4));if(D<.35)return;
+ for(let i=1;i<=segments;i++){const t=i/segments;bloom(lerp(p.x,n.x,t),lerp(p.y,n.y,t),clamp(dx,-17,17),clamp(dy,-17,17),palette,.61);}
+ pointers.set(e.pointerId,n);if(reduce)paint()
+});
+for(const e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(e,event=>pointers.delete(event.pointerId));
+document.querySelector('#drop').onclick=()=>{const [x,y]=drops[dropIndex++%drops.length];for(let i=-2;i<=2;i++)bloom(W*x+i*3,H*y+i*1.5,(i+1)*2,(2-i)*2,palette,.86);if(reduce){step();paint()}};
+document.querySelectorAll('[data-palette]').forEach(btn=>{btn.onclick=()=>{palette=+btn.dataset.palette;document.querySelectorAll('[data-palette]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));}});
+document.querySelector('#reset').onclick=seed;
+new IntersectionObserver(entries=>{enabled=entries[0].isIntersecting}).observe(canvas);
+seed();requestAnimationFrame(run);
+})();
+</script></body></html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>撕开这份礼物 · 交互样品</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{--gold:#dfbe83;--haze:#b6bba9;--ink:#efe7d5}
+body{min-height:100svh;margin:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 43%,#2c4540,#0d1b1b 74%);color:var(--ink);font:14px/1.6 system-ui,"PingFang SC",sans-serif}
+main{width:min(540px,100%);min-height:0;padding:18px clamp(13px,4vw,24px);text-align:center;display:grid;justify-items:center}
+header{display:grid;gap:2px;margin:0 0 4px} h1{font:500 clamp(27px,6vw,41px)/1.25 Georgia,"Songti SC",serif;letter-spacing:.14em;margin:0}
+small{color:var(--gold);font:10px/1.3 ui-monospace,monospace;letter-spacing:.26em}p{margin:0;color:var(--haze)}
+.scene{width:min(100%,440px);aspect-ratio:360/388;position:relative;isolation:isolate;display:grid;place-items:center}
+.scene::before{content:"";position:absolute;inset:9% 2% 0;border-radius:50%;filter:blur(21px);background:radial-gradient(ellipse,#9a744044,transparent 70%);pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:3;outline:none;filter:drop-shadow(0 13px 13px #020b0bb0)}
+canvas:active{cursor:grabbing}canvas:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.surprise{position:absolute;left:17%;right:17%;top:13%;bottom:13%;display:grid;place-content:center;gap:9px;align-content:center;justify-items:center;overflow:hidden;background:radial-gradient(ellipse at 55% 29%,#fff4d9,#e2c793 73%,#c29962);border:1px solid #e0bd83;border-radius:3px;box-shadow:0 21px 40px #020b0b9e,inset 0 0 22px #b9955677;color:#2a4633}
+.surprise:before,.surprise:after{content:"";position:absolute;inset:7px;border:1px solid #8a6b3488;pointer-events:none}.surprise:after{inset:11px;border-color:#a17e4043}
+.surprise small{color:#6a5539;letter-spacing:.18em}.surprise p{color:#45523e;font-size:12px}.surprise strong{font:500 clamp(20px,6.2vw,27px)/1.3 Georgia,"Songti SC",serif;letter-spacing:.13em}
+.rosette{font-family:Georgia,serif;font-size:35px;color:#8b5d36;line-height:1;text-shadow:0 1px #fbefcb;margin-bottom:6px}
+.scene[data-done] .surprise{animation:settle .8s cubic-bezier(.2,.8,.22,1) both}
+.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:6px 0 5px}button{font:inherit;min-height:42px;padding:6px 14px;background:#162b26;color:#eee1c4;border:1px solid #b9a97f69;border-radius:4px;cursor:pointer}
+button:hover{background:#203d35}.status{min-height:24px;font-size:13px}.foot{max-width:430px;font-size:11px;color:#aab0a3;margin:5px auto 0}.pull-hint{position:absolute;z-index:4;top:15%;left:54%;color:#fce4ad;font-size:12px;letter-spacing:.05em;pointer-events:none;text-shadow:0 1px 7px #081610;background:#18352ee8;padding:2px 7px;border:1px solid #cfb47d55;border-radius:3px}
+@keyframes settle{0%{transform:scale(.97);filter:brightness(.83)}100%{transform:scale(1);filter:brightness(1)}}
+@media(max-height:570px){main{padding-block:8px}.scene{width:min(100%,340px)}.foot{margin-top:1px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><header><small>WINTER ATELIER / MATERIAL STUDY</small><h1>撕开这份礼物</h1></header>
+<p>从金色缺口拉开，纸张会先绷紧，再裂开。</p>
+<div class="scene" id="scene">
+<article class="surprise" id="surprise" inert aria-label="藏在包装里的惊喜">
+<span class="rosette" aria-hidden="true">✺</span><small>FOR YOU, THIS WINTER</small><strong>拆开的是冬天</strong><p>愿这一小块光，落在你手里。</p>
+</article>
+<canvas id="paper" tabindex="0" aria-label="包装纸。拖动缺口，或按空格撕开一段。"></canvas><span class="pull-hint" id="tip" aria-hidden="true">抓这里 ↘</span></div>
+<p class="status" id="status" role="status">试着往右下拉一下。松手不会重来。</p>
+<div class="actions"><button id="cut" type="button">撕开一段</button><button id="reset" type="button">重新包好</button></div>
+<p class="foot">效果原型：Canvas 纸张弹性与断裂模拟（非 Rapier）。</p></main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), cv=$("#paper"),ctx=cv.getContext("2d"), scene=$("#scene"), tip=$("#tip");
+const W=360,H=388,X0=57,X1=303,Y0=44,Y1=330,N=25,S=(Y1-Y0)/N;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function noise(i){const n=Math.sin(i*147.3+9.7)*43758.5453123;return n-Math.floor(n)}
+function seam(i){return 184+(noise(121+i)-.5)*9+11*Math.sin((i/N)*Math.PI*1.2)+4*Math.sin(i*.72)}
+function createTearCore(){return {tears:0,energy:0,amount:0}}
+function updateTear(core,{dx,dy,held},dt){
+ if(!held||core.tears>=N){core.energy*=.88;return 0}
+ const tension=Math.max(0,dx*.80+Math.max(dy,0)*.44-19);
+ const near=clamp((Math.max(0,dy)+16)/(S*(core.tears+1)),.36,1.35);
+ core.energy+=tension*near*dt*12.4;
+ let count=0;
+ while(core.tears<N&&count<3){
+  const limit=15+noise(341+core.tears)*17;
+  if(core.energy<limit)break;
+  core.energy-=limit;core.tears++;count++;
+ }
+ return count;
+}
+const paper=document.createElement("canvas");paper.width=W*2;paper.height=H*2;const p=paper.getContext("2d");p.scale(2,2);
+function buildTexture(){
+ const grad=p.createLinearGradient(X0,Y0,X1,Y1);
+ grad.addColorStop(0,"#294e42");grad.addColorStop(.19,"#31584a");grad.addColorStop(.53,"#224438");grad.addColorStop(1,"#132f29");p.fillStyle=grad;p.fillRect(X0,Y0,X1-X0,Y1-Y0);
+ for(let i=0;i<8400;i++){const x=X0+noise(i*9+1)*(X1-X0),y=Y0+noise(i*9+2)*(Y1-Y0),a=noise(i*9+6);p.fillStyle=a>.5?"rgba(236,220,154,.10)":"rgba(1,11,10,.16)";p.fillRect(x,y,.3+noise(i*9+4)*1.2,.3+noise(i*9+5)*.5);}
+ function diamond(x,y,r){p.beginPath();p.moveTo(x,y-r);p.quadraticCurveTo(x+.16*r,y-.16*r,x+r,y);p.quadraticCurveTo(x+.16*r,y+.16*r,x,y+r);p.quadraticCurveTo(x-.16*r,y+.16*r,x-r,y);p.quadraticCurveTo(x-.16*r,y-.16*r,x,y-r);p.stroke();}
+ p.lineWidth=.7;p.strokeStyle="#dfc28383";
+ for(let y=62;y<Y1;y+=34)for(let x=70;x<X1-4;x+=32){let xx=x+((y-62)%68?10:0);diamond(xx,y,5.5);p.fillStyle="#d9c38a8f";p.fillRect(xx-1,y-.5,2,1);}
+ p.strokeStyle="#d6aa6665";p.strokeRect(X0+3,Y0+3,X1-X0-6,Y1-Y0-6);
+ for(let z of [0,1]){const x=z?X1-8:X0+8;const y=p.createLinearGradient(x-8,0,x+8,0);y.addColorStop(0,"#ffffff00");y.addColorStop(.50,"#fce7b622");y.addColorStop(.53,"#09171288");y.addColorStop(1,"#06151000");p.fillStyle=y;p.fillRect(x-8,Y0+1,16,Y1-Y0-2);}
+}
+buildTexture();
+let core, held=false, pointer=null, start=[0,0], delta=[0,0], smooth=0, offsetY=0, pieces=[], sides=[], fallAt=0, last=0, frame=0, helper=0, raf=0, DPR=1;
+const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setStatus(t){if($("#status").textContent!==t)$("#status").textContent=t;}
+function restart(){
+ core=createTearCore();held=false;pointer=null;delta=[0,0];smooth=0;offsetY=0;pieces=[];sides=[];fallAt=0;helper=0;
+ scene.removeAttribute("data-done");$("#surprise").inert=true;$("#cut").disabled=false;tip.hidden=false;
+ setStatus("试着往右下拉一下。松手不会重来。");invalidate();
+}
+function point(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+cv.addEventListener("pointerdown",e=>{if(core.tears>=N||pointer!==null)return;const [x,y]=point(e);
+ if(x<X0-7||x>X1+15||y<Y0-13||y>Y1+4)return;
+ pointer=e.pointerId;cv.setPointerCapture(pointer);start=[x,y];delta=[0,0];held=true;tip.hidden=true;
+ setStatus("纸绷紧了。继续往右下拉。");invalidate();});
+cv.addEventListener("pointermove",e=>{if(pointer!==e.pointerId)return;const [x,y]=point(e);delta=[Math.max(0,x-start[0]),Math.max(0,y-start[1])];invalidate();});
+function release(e){if(pointer!==e.pointerId)return;held=false;pointer=null;delta=[0,0];if(core.tears<N){
+ setStatus(core.tears?"从裂口再往右下拉，接着撕。":"还没撕开；试一下从缺口往右下拖。");if(!core.tears)tip.hidden=false;}invalidate();}
+for(const name of ["pointerup","pointercancel","lostpointercapture"])cv.addEventListener(name,release);
+function assist(){if(core.tears>=N)return;helper=.29;tip.hidden=true;invalidate();}
+$("#cut").addEventListener("click",assist);
+$("#reset").addEventListener("click",restart);
+cv.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();assist();}});
+function spawn(from,count){
+ if(red)return;
+ for(let z=0;z<count*4;z++){const i=pieces.length+z+frame;pieces.push({
+  x:seam(from)+noise(i)*18,y:Y0+S*from,vx:(noise(i+7)-.44)*120,vy:-21-noise(i+3)*65,
+  r:noise(i+17)*Math.PI,a:(noise(i+37)-.5)*10,s:1.3+noise(i+20)*3.9,life:.8+noise(i+401)*.8
+ });}
+ if(pieces.length>100)pieces.splice(0,pieces.length-100);
+}
+function update(dt,now){
+ const d=helper>0?[80,96]:delta;
+ const old=core.tears;const n=updateTear(core,{dx:d[0],dy:d[1],held:held||helper>0},dt);
+ helper=Math.max(0,helper-dt);const active=held||helper>0;
+ const target=active?clamp(d[0]*.60+d[1]*.12,0,82):0;
+ smooth+=(target-smooth)*Math.min(1,dt*13);
+ offsetY+=((active?clamp(d[1]*.36,0,42):0)-offsetY)*Math.min(1,dt*12);
+ if(n){spawn(old,n);if(core.tears<N)setStatus("裂口已经打开，再往右下拉。");}
+ if(old<N&&core.tears===N){
+  sides=[{x:0,y:0,a:0,vx:-56,vy:-19,spin:-1.12},{x:8,y:0,a:.02,vx:69,vy:-13,spin:.94}];
+  fallAt=now;scene.dataset.done="";$("#surprise").inert=false;$("#cut").disabled=true;setStatus("礼物露出来了。");
+ }
+ for(const o of sides){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=dt*459;o.a+=o.spin*dt;}
+ for(const s of pieces){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=dt*276;s.a+=s.r*dt;s.life-=dt;}
+ pieces=pieces.filter(s=>s.life>0&&s.y<H+12);
+}
+function makePanel(side,c){
+ const right=side===1, edge=right?X1:X0;
+ ctx.save();
+ if(c){ctx.translate((X0+X1)/2+c.x,(Y0+Y1)/2+c.y);ctx.rotate(c.a);ctx.translate(-(X0+X1)/2,-(Y0+Y1)/2);}
+ const stretch=c?0:smooth, lift=c?0:offsetY;
+ function verts(i){
+  const frac=clamp((core.tears-i+1)/Math.max(core.tears*.45,2));
+  const pull=frac*(right?(9+stretch*.92):-(7+stretch*.17));
+  const rope=i<=core.tears?pull:(right?stretch*.15:-stretch*.025)*Math.exp(-(i-core.tears)/1.2);
+  const sy=Y0+i*S+(right?frac*.42*lift:-frac*.02*lift);
+  return [seam(i)+rope,sy];
+ }
+ const sway=right&&(c===undefined)?stretch*.23:0;
+ ctx.beginPath();ctx.moveTo(edge+sway,Y0);ctx.lineTo(...verts(0));for(let i=1;i<=N;i++)ctx.lineTo(...verts(i));ctx.lineTo(edge+sway*.30,Y1);ctx.closePath();
+ ctx.save();ctx.clip();
+ // Shift the paper's printed grain under the deforming silhouette.
+ const px=right?stretch*.25:-stretch*.07;
+ ctx.drawImage(paper,X0*2,Y0*2,(X1-X0)*2,(Y1-Y0)*2,X0-110+px,Y0-15,X1-X0+215,Y1-Y0+38);
+ if(right&&stretch>4){
+  const sh=ctx.createLinearGradient(seam(0)-20,65,seam(0)+stretch+25,90);sh.addColorStop(0,"#0000");sh.addColorStop(.53,"#150a0f61");sh.addColorStop(.72,"#fcebce38");sh.addColorStop(1,"#0000");ctx.fillStyle=sh;ctx.fillRect(X0,Y0,W,H);
+ }
+ ctx.restore();ctx.strokeStyle="#08514360";ctx.lineWidth=.7;ctx.stroke();
+ if(core.tears){
+  ctx.beginPath();ctx.moveTo(...verts(0));for(let i=1;i<=Math.min(core.tears,N);i++)ctx.lineTo(...verts(i));ctx.strokeStyle="#cdb991";ctx.lineWidth=2.2;ctx.stroke();
+  for(let i=0;i<=Math.min(core.tears,N);i++){const [x,y]=verts(i);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(right?-1:1)*(1+noise(303+i)*3.3),y+(noise(401+i)-.5)*5);ctx.strokeStyle="#f4e1b4af";ctx.lineWidth=.65;ctx.stroke();}
+ }
+ ctx.restore();
+}
+function draw(now){
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin="round";
+ if(core.tears===0&&smooth<.4){
+   ctx.drawImage(paper,0,0,W,H);
+ }else if(!fallAt||(!red&&now-fallAt<1450)){makePanel(0,sides[0]);makePanel(1,sides[1]);}
+ if(!core.tears){
+  ctx.save();ctx.translate(seam(0),Y0+smooth*.12);ctx.fillStyle="#dcc18b";ctx.strokeStyle="#967346";ctx.lineWidth=.7;
+  ctx.beginPath();ctx.moveTo(-13,-2);ctx.bezierCurveTo(-18,-15,-5,-17,4,-8);ctx.quadraticCurveTo(10,-4,14,-1);ctx.lineTo(7,7);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle="#645840";ctx.beginPath();ctx.moveTo(-3,-2);ctx.lineTo(5,4);ctx.moveTo(0,4);ctx.lineTo(5,4);ctx.lineTo(4,0);ctx.stroke();ctx.restore();
+ }
+ for(const s of pieces){
+  ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.globalAlpha=clamp(s.life*1.6);ctx.fillStyle=s.s%2>.8?"#c2a46d":"#617b60";ctx.fillRect(-s.s*.5,0,s.s,s.s*.48);ctx.restore();
+ }
+}
+function cycle(now){
+ raf=0;const dt=last?Math.min((now-last)/1000,.033):1/60;last=now;frame++;
+ update(dt,now);draw(now);
+ if(held||helper||Math.abs(smooth)+Math.abs(offsetY)>.08||pieces.length||(fallAt&&now-fallAt<1450))invalidate();
+ else last=0;
+}
+function invalidate(){if(!raf)raf=requestAnimationFrame(cycle);}
+function size(){
+ const r=cv.getBoundingClientRect();
+ // Logical drawing units are independent of window size.
+ DPR=Math.min(2.15,Math.max(1.0,(r.width/W)*(window.devicePixelRatio||1)));
+ cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);invalidate();
+}
+new ResizeObserver(size).observe(cv);
+size();restart();
+</script></body></html>
