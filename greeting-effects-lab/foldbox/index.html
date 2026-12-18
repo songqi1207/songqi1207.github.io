@@ -24,16 +24,45 @@
 .fan-choice[aria-pressed=true]{border-color:#ffdf9e;background:#7e523c}
 .fan-choice span{display:block;width:33px;text-align:center}.fan-choice span:first-child{font:700 23px/1.1 Georgia,serif}
 .keepsake{z-index:1}
-#tray:not([hidden]) .fan-choice{animation:fan-rise .48s cubic-bezier(.22,.75,.3,1) both}
-#tray:not([hidden]) .fan-choice[data-k="pine"]{animation-delay:.06s}
-#tray:not([hidden]) .keepsake{animation:card-rise .58s cubic-bezier(.21,.89,.29,1) backwards}
-@keyframes fan-rise{from{opacity:0;translate:0 58px;scale:.78}to{opacity:1;translate:0 0;scale:1}}
-@keyframes card-rise{from{opacity:0;translate:0 76px}to{opacity:1;translate:0 0}}
 .card-side .scene-bell,.card-side .scene-pine{display:none}
 .keepsake[data-k=bell] .scene-bell,.keepsake[data-k=pine] .scene-pine{display:inline}
 .keepsake:not([data-k=star]) .scene-star{display:none}
 @media(max-width:460px){.gift-tray{inset-inline:4%}.keepsake{width:69%}.fan-choice{width:33%}.fan-choice span{width:30px}}
-@media(prefers-reduced-motion:reduce){#tray:not([hidden]) .fan-choice,#tray:not([hidden]) .keepsake{animation:none}}
+
+.launch{position:absolute;inset:0;pointer-events:none;transform-origin:50% 72%}
+.launch-main{display:grid;place-items:center;z-index:2}
+.launch-left,.launch-right{z-index:1}
+.gift-tray:not(.done) .launch{opacity:0}
+.gift-tray.preparing .pull-tab,.gift-tray.preparing .flip-area{visibility:hidden}
+.gift-tray.preparing .fan-choice,.gift-tray.preparing .keepsake{pointer-events:none}
+.gift-tray.playing .launch-main{animation:lift-center .84s linear .025s both}
+.gift-tray.playing .launch-left{animation:lift-left .76s linear .19s both}
+.gift-tray.playing .launch-right{animation:lift-right .76s linear .35s both}
+@keyframes lift-center{
+ 0%{transform:translate(0,133px) scale(.62);opacity:0;clip-path:inset(0 0 72% 0);animation-timing-function:cubic-bezier(.22,.7,.3,1)}
+ 18%{opacity:1;clip-path:inset(0 0 56% 0)}
+ 64%{transform:translate(0,-26px) scale(1.05);opacity:1;clip-path:inset(0);animation-timing-function:cubic-bezier(.2,.72,.28,1)}
+ 82%{transform:translate(0,6px) scale(.99);opacity:1;clip-path:inset(0)}
+ 100%{transform:translate(0,0) scale(1);opacity:1;clip-path:inset(0)}
+}
+@keyframes lift-left{
+ 0%{transform:translate(70px,129px) rotate(13deg) scale(.65);opacity:0;clip-path:inset(0 0 70% 0);animation-timing-function:cubic-bezier(.17,.68,.27,1)}
+ 24%{opacity:1}
+ 69%{transform:translate(-9px,-14px) rotate(-3deg) scale(1.025);opacity:1;clip-path:inset(0)}
+ 100%{transform:translate(0,0) rotate(0) scale(1);opacity:1;clip-path:inset(0)}
+}
+@keyframes lift-right{
+ 0%{transform:translate(-70px,129px) rotate(-13deg) scale(.65);opacity:0;clip-path:inset(0 0 70% 0);animation-timing-function:cubic-bezier(.17,.68,.27,1)}
+ 24%{opacity:1}
+ 69%{transform:translate(9px,-14px) rotate(3deg) scale(1.025);opacity:1;clip-path:inset(0)}
+ 100%{transform:translate(0,0) rotate(0) scale(1);opacity:1;clip-path:inset(0)}
+}
+@keyframes lift-quiet{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .gift-tray.playing .launch-main{animation:lift-quiet .19s linear 0s both}
+ .gift-tray.playing .launch-left{animation:lift-quiet .19s linear .05s both}
+ .gift-tray.playing .launch-right{animation:lift-quiet .19s linear .1s both}
+}
 </style></head><body><main><nav><a href="../">‹ 贺卡效果实验室</a><small>Nº 10 / THE FOLD</small></nav><header><h1>盒盖下的第一束光</h1><p>先掀开盒盖。</p></header>
 <div class="stage"><svg id="stage" viewBox="0 0 500 378" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-label="可拖动盒盖的立体礼物盒">
 <defs>
@@ -74,9 +103,9 @@
 <g id="starGroup" opacity="0" pointer-events="none" aria-hidden="true"><path d="M0-42 8-12 34-24 16-5 43 2 15 10 29 34 6 20 0 46-7 19-31 34-16 10-43 2-16-5-34-25-8-12z" fill="#ffe6a4" stroke="#ffefcc" stroke-width="1" stroke-linejoin="round" filter="url(#starLight)"/><path d="M0-42 0 2 34-24 8-12ZM43 2H0l29 32-14-24ZM0 46 0 2-31 34-7 19ZM-43 2H0l-34-27 18 20Z" fill="#d48c48" opacity=".78"/><circle r="3" fill="#fff6d5"/></g>
 <g id="cue" aria-hidden="true" pointer-events="none"><path d="M0 5v-21m-8 8 8-8 8 8" stroke="#fff2b6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle r="21" cy="-4" fill="none" stroke="#f6d693" stroke-opacity=".34"/></g>
 </svg><div class="gift-tray" id="tray" hidden>
-<button class="fan-choice" type="button" data-k="bell" id="bell" aria-pressed="false" aria-label="选铃铛明信片"><span aria-hidden="true">♬</span><span aria-hidden="true">铃</span></button>
-<button class="fan-choice" type="button" data-k="pine" id="pine" aria-pressed="false" aria-label="选松枝明信片"><span aria-hidden="true">♠</span><span aria-hidden="true">松</span></button>
-<div class="keepsake" id="keepsake" data-k="star">
+<div class="launch launch-left"><button class="fan-choice" type="button" data-k="bell" id="bell" aria-pressed="false" aria-label="选铃铛明信片"><span aria-hidden="true">♬</span><span aria-hidden="true">铃</span></button></div>
+<div class="launch launch-right"><button class="fan-choice" type="button" data-k="pine" id="pine" aria-pressed="false" aria-label="选松枝明信片"><span aria-hidden="true">♠</span><span aria-hidden="true">松</span></button></div>
+<div class="launch launch-main"><div class="keepsake" id="keepsake" data-k="star">
 <div class="card-side" id="card-front"><svg id="card-art" viewBox="0 0 250 158" role="img" aria-label="一扇挂着纸星的冬夜窗户"><defs><linearGradient id="cbsky" x2="0%" y2="100%"><stop stop-color="#25413d"/><stop offset="1" stop-color="#607061"/></linearGradient><radialGradient id="cbglow"><stop stop-color="#fff0ab"/><stop offset="1" stop-color="#e3a15a"/></radialGradient></defs>
 <g class="scene-star"><rect width="250" height="158" fill="#eed8af"/><rect x="9" y="9" width="232" height="140" rx="1" fill="#dbc197"/><rect x="13" y="13" width="224" height="132" fill="url(#cbsky)"/>
 <path d="M13 128q55-25 102-12 48 16 122-6v35H13Z" fill="#ddd6b7"/><path d="M67 119V49l58-28 60 28v80m-118-10q45 3 118 10" fill="#783d33" stroke="#e7c38c" stroke-width="2"/><path d="M67 51l58-31 60 31" fill="none" stroke="#f6e8bd" stroke-width="4"/>
@@ -88,10 +117,10 @@
 <g class="scene-pine"><rect width="250" height="158" fill="#ead1a9"/><rect x="12" y="12" width="226" height="134" rx="2" fill="url(#cbsky)"/><path d="M12 122q70-24 111-6t115 1v29H12Z" fill="#dad5b2"/><path d="m124 28-32 36h16L76 91h20l-30 25h117l-33-25h23l-29-27h15z" fill="#284d40" stroke="#99a17e" stroke-width="1.3"/><path d="m124 34-18 23m17 9-24 18m38-19 19 17m-47 7-27 19m63-20 22 17" fill="none" stroke="#f1edc7" stroke-width="1.3"/><path d="m124 20 2 4 5 .8-3.5 3.5.5 5-4-2.5-4 2.5.6-5-4-3.5 5-.8z" fill="#efd299"/><text x="125" y="134" text-anchor="middle" fill="#554d3d" font-size="8" letter-spacing="3">A LITTLE EVERGREEN</text></g></svg></div>
 <div class="card-side card-back" id="card-back" aria-hidden="true"><div><small>FOR YOU · 25 DEC</small><br><strong id="msgTitle">送你一颗不熄灭的星</strong><p id="msgA">盒里这颗星，可以挂到窗前。</p><p id="msgB">你回来得晚，它就替我亮一会儿。</p></div></div>
 <button id="pull" type="button" class="pull-tab" aria-label="向上抽出明信片">↑ 抽卡</button><button id="flip" type="button" class="flip-area" aria-label="翻过明信片" hidden></button>
-</div></div></div><div class="tools"><p class="state" id="status" role="status">盒盖还合着。</p><button type="button" id="toggle" class="primary">打开盒盖</button><button type="button" id="pullAlt" class="primary" hidden>抽出明信片</button><button type="button" id="flipAlt" class="primary" hidden>翻过明信片</button></div></main><script>
+</div></div></div></div><div class="tools"><p class="state" id="status" role="status">盒盖还合着。</p><button type="button" id="toggle" class="primary">打开盒盖</button><button type="button" id="pullAlt" class="primary" hidden>抽出明信片</button><button type="button" id="flipAlt" class="primary" hidden>翻过明信片</button></div></main><script>
 (()=>{
  const $=x=>document.getElementById(x), svg=$('stage'),toggle=$('toggle'),status=$('status'),tray=$('tray'),stage=svg.parentElement,star=$('starGroup'),keep=$('keepsake'),pull=$('pull'),flip=$('flip');
- const r=136,d=80,h=89;let value=0,drag=null,frame=0,shown='',step=0,cardDrag=null,skipClick=false,cardKind='star';
+ const r=136,d=80,h=89;let value=0,drag=null,frame=0,shown='',step=0,cardDrag=null,skipClick=false,cardKind='star',dealReady=false,dealStart=0,dealEnd=0;
  const clamp=n=>Math.min(1,Math.max(0,n)),vec=(x,y,z)=>[250+x*.83-z*.60,286+x*.28+z*.40-y*.73];
  const polygon=(id,points)=>$(id).setAttribute('points',points.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' '));
  const assign=(id,o)=>{for(const[k,v] of Object.entries(o))$(id).setAttribute(k,v)};
@@ -129,25 +158,47 @@
   if(next!==shown){
    shown=next;toggle.textContent=next==='open'?'重新合上':'打开盒盖';
    toggle.classList.toggle('quiet',next==='open');
-   if(next==='open'){step=1;applyCard('star');setPull(0);}else{step=0;cardDrag=null;setPull(0);keep.classList.remove('dragging');}
+   if(next==='open'){step=1;applyCard('star');setPull(0);beginDeal();}
+   else{stopDeal();step=0;cardDrag=null;setPull(0);keep.classList.remove('dragging');}
    syncCard();
   }
  }
+ function stopDeal(){
+  clearTimeout(dealStart);clearTimeout(dealEnd);dealStart=dealEnd=0;dealReady=false;
+  tray.classList.remove('preparing','playing','done');
+ }
+ function finishDeal(){
+  if(shown!=='open'||dealReady)return;
+  clearTimeout(dealEnd);dealReady=true;tray.classList.add('done');tray.classList.remove('preparing','playing');syncCard();
+ }
+ function beginDeal(){
+  stopDeal();tray.classList.add('preparing');
+  const quiet=reduce.matches;
+  dealStart=setTimeout(()=>{
+   if(shown!=='open')return;
+   tray.classList.add('playing');
+   dealEnd=setTimeout(finishDeal,quiet?395:1280);
+  },quiet?65:190);
+ }
+ tray.addEventListener('animationend',e=>{
+  if(e.target.classList.contains('launch-right')&&tray.classList.contains('playing'))finishDeal();
+ });
  function setPull(n){keep.style.setProperty('--pull',clamp(n));}
  function syncCard(){
   const isOpen=shown==='open';
   tray.hidden=!isOpen||step===0;
-  $('pullAlt').hidden=!isOpen||step!==1;
-  $('flipAlt').hidden=!isOpen||step<2;
+  $('pullAlt').hidden=!isOpen||!dealReady||step!==1;
+  $('flipAlt').hidden=!isOpen||!dealReady||step<2;
   $('flipAlt').textContent=step===3?'翻回正面':'翻过明信片';
-  pull.hidden=step!==1;flip.hidden=step<2;
+  pull.hidden=!dealReady||step!==1;flip.hidden=!dealReady||step<2;
+  $('bell').disabled=!dealReady;$('pine').disabled=!dealReady;
   flip.setAttribute('aria-label',step===3?'翻回正面':'翻过明信片');
   $('card-front').setAttribute('aria-hidden',String(step===3));
   $('card-back').setAttribute('aria-hidden',String(step!==3));
   keep.classList.toggle('flipped',step===3);
   stage.classList.toggle('lit',step>0&&isOpen);
   status.textContent=!isOpen?(shown==='ajar'?'光从缝里漏出来了。':'盒盖还合着。'):
-   ['','卡片弹出来了，抓住金色拉片往上抽。','翻到背面看看。','明信片背面写着你的祝福。'][step];
+   (dealReady?['','卡片弹出来了，抓住金色拉片往上抽。','翻到背面看看。','明信片背面写着你的祝福。'][step]:'盒盖开了。');
  }
  const words={star:['一扇挂着纸星的冬夜窗户','送你一颗不熄灭的星','盒里这颗星，可以挂到窗前。','你回来得晚，它就替我亮一会儿。'],bell:['一枚圣诞铃铛','送你一枚报喜的铃铛','把今天的小幸运留一点给明天。','下一声铃响，也会有好消息。'],pine:['雪地里一株松树','送你一枝不怕冷的松','雪再大，松枝也还是绿的。','愿你在忙乱里，给自己留一点安静。']};
  function applyCard(key){
@@ -157,10 +208,10 @@
   $('msgTitle').textContent=title;$('msgA').textContent=line1;$('msgB').textContent=line2;
   for(const k of ['bell','pine'])$(k).setAttribute('aria-pressed',String(k===cardKind));
  }
- function choose(key){if(shown!=='open')return;const selected=cardKind===key?'star':key;cardDrag=null;keep.classList.remove('dragging');step=1;setPull(0);applyCard(selected);syncCard();}
+ function choose(key){if(shown!=='open'||!dealReady)return;const selected=cardKind===key?'star':key;cardDrag=null;keep.classList.remove('dragging');step=1;setPull(0);applyCard(selected);syncCard();}
  $('bell').addEventListener('click',()=>choose('bell'));
  $('pine').addEventListener('click',()=>choose('pine'));
- function take(){if(shown!=='open'||step!==1)return;step=2;setPull(1);syncCard();}
+ function take(){if(shown!=='open'||!dealReady||step!==1)return;step=2;setPull(1);syncCard();}
  function turn(){if(shown!=='open'||step<2)return;step=step===2?3:2;syncCard();}
  $('pullAlt').addEventListener('click',()=>{take();$('flipAlt').focus();});
  $('flipAlt').addEventListener('click',turn);flip.addEventListener('click',turn);
