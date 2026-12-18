@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<title>霜枝来信 · A Letter in the Frost</title>
+<link rel="preload" as="font" href="../winter-snowglobe/handwriting.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="card.css?v=1">
+</head>
+<body>
+<main id="card" data-act="0" aria-label="霜枝来信">
+<div id="atmosphere"></div>
+<div id="windowScene" class="window-scene">
+ <div id="windowPlate" class="window-plate"></div>
+ <div id="redBeyond" class="red-beyond"><i></i></div>
+ <canvas id="frost" aria-label="擦去玻璃上的霜"></canvas>
+ <div id="casement" aria-hidden="true"><span></span><span></span></div>
+ <button id="latch" class="object latch" hidden aria-label="拨开窗闩"><i></i></button>
+ <button id="pushWindow" class="object push-window" hidden aria-label="推开窗户"><span>❯</span></button>
+ <div class="sill-glow"></div>
+</div>
+<canvas id="world" aria-label="冰晶童话场景"></canvas>
+<div id="fallbackArt" hidden></div>
+<canvas id="flakes" aria-hidden="true"></canvas>
+<header id="masthead"><span class="brand">A LETTER IN THE FROST</span><button id="sound" aria-label="开启音乐" aria-pressed="false"><span>♫</span></button></header>
+<div id="sceneTitle"><span id="chapterLabel">冬日来信</span><h1 id="headline">霜枝来信</h1></div>
+<div id="gestureArea" aria-hidden="true"></div>
+<button id="branchHot" class="hotspot" hidden aria-label="拨动霜枝"><span class="ripple"></span><span class="dot"></span></button>
+<button id="berryHot" class="hotspot ruby" hidden aria-label="摘下红果"><span class="ripple"></span><span class="dot"></span></button>
+<div id="fruit" hidden><span class="fruit-orb"><i></i></span><span class="fruit-label">一颗冬日的星</span></div>
+<section id="paths" hidden aria-label="选择探索路线">
+ <button id="warmPath" class="path"><span class="path-icon window-icon"><i></i><i></i></span><span>循暖光</span><small>窗台的秘密</small></button>
+ <button id="starPath" class="path"><span class="path-icon star-icon">✧</span><span>循星枝</span><small>枝间的来信</small></button>
+</section>
+<section id="warmUI" hidden aria-label="暖窗路线">
+ <div id="lightZone" tabindex="0" aria-label="用红果照亮小屋"><div id="lightHalo"></div><canvas id="sillSnow"></canvas><span id="warmMark" class="inworld-mark"></span></div>
+ <div id="warmCasement" hidden aria-hidden="true"><i></i><i></i></div>
+ <button id="warmLatch" class="object mini-latch" hidden aria-label="拨开小窗"><i></i></button>
+ <button id="cord" class="object cord" hidden aria-label="拉亮灯绳"><i></i><b></b></button>
+ <button id="warmLetter" class="object found-letter" hidden aria-label="拾起藏信"><i></i></button>
+</section>
+<section id="starUI" hidden aria-label="星枝路线">
+ <svg id="starTrails" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><path id="trailBase" d="M91 717C28 654 29 588 43 521S91 425 42 361S55 285 100 238S136 167 195 159"/><path id="trailGlow" d="M91 717C28 654 29 588 43 521S91 425 42 361S55 285 100 238S136 167 195 159"/></svg>
+ <button id="bridge" class="object bridge" aria-label="扶起断开的细枝"><span>↗</span></button>
+ <button id="starSocket" class="hotspot ruby" hidden aria-label="嵌入红果"><span class="ripple"></span><span>✧</span></button>
+ <button id="starLetter" class="object found-letter star-letter" hidden aria-label="拾起枝间的信"><i></i></button>
+</section>
+<section id="paperScene" hidden aria-label="打开立体信">
+ <div id="paperTable">
+   <div id="envelope" class="envelope">
+      <div class="envelope-back"></div>
+      <div id="pullLetter" class="pull-letter" role="button" tabindex="0" aria-label="抽出信纸"><span class="paper-border"></span><span class="paper-emblem">✧</span><span class="paper-grip"></span></div>
+      <div class="envelope-front"><span class="seal">F</span></div>
+   </div>
+   <div id="popBook" hidden>
+      <div class="book-base"><div class="page left-page"></div><div class="page right-page"></div><div class="book-spine"></div></div>
+      <div id="bakedBook" aria-hidden="true"></div>
+      <div id="paperPop"><div id="housePop" class="pop-house"><div class="house-face"><i></i><b></b></div><div class="house-roof"></div><div class="house-side"></div></div><div id="starPop" class="pop-star"></div></div>
+      <button id="foldControl" aria-label="掀开折页"><i></i></button>
+      <button id="readLetter" hidden>翻开来信 <span>↗</span></button>
+   </div>
+ </div>
+ <article id="letter" hidden aria-label="完整手写信">
+   <div class="letter-corner">✧</div>
+   <time>25 · DECEMBER</time>
+   <div class="letter-scroll" tabindex="0">
+     <h2 id="letterTo"></h2><div id="letterText"></div><p id="letterFrom"></p><canvas id="signature" hidden></canvas>
+   </div>
+   <button id="finish">将信留在窗边 <span>↗</span></button>
+ </article>
+</section>
+<section id="endScene" hidden aria-label="回到窗前">
+ <div class="ending-objects">
+ <button id="photoButton" class="keepsake photo" hidden aria-label="查看照片"><img id="photoThumb" alt="照片"></button>
+ <button id="voiceButton" class="keepsake voice" hidden aria-label="播放语音">♫</button>
+ <div id="endPaper"><span>✧</span><b></b><i></i></div>
+ <button id="stamp" class="stamp" aria-label="按下印章"><span>F</span></button>
+ <span id="stampPrint" hidden>✧</span>
+ </div>
+ <div class="final-note"><span>WITH LOVE · CHRISTMAS</span><h2 id="finalName"></h2><p id="finalWish"></p><button id="restart">再走一遍 ↻</button></div>
+</section>
+<div id="photoModal" hidden><button id="closePhoto" aria-label="关闭照片">×</button><img id="fullPhoto" alt="你的照片"><button id="nextPhoto" hidden aria-label="下一张照片">❯</button></div>
+<div id="hint" role="status" aria-live="polite"></div>
+<button id="alternate" hidden></button>
+<nav id="progress" aria-label="故事进度"><i></i><i></i><i></i><i></i><i></i></nav>
+<div id="transition" aria-hidden="true"></div>
+</main>
+<script src="../winter-snowglobe/three.min.js"></script>
+<script src="../winter-snowglobe/letter-font.js?v=1"></script>
+<script src="world.js?v=1"></script>
+<script src="config.js?v=1"></script>
+<script src="card.js?v=1"></script>
+</body></html>
