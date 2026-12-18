@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192b30"><title>雪夜邮差 · 立体小漫画</title>
+<style>
+:root{color-scheme:dark;--gold:#e4bf80;--ink:#192b30;--cream:#f3e7cd}*{box-sizing:border-box}html{background:#172b32}body{margin:0;color:var(--cream);min-height:100svh;background:radial-gradient(ellipse at 67% 12%,#3c4c45 0,#253941 36%,#172831 75%);font:16px/1.55 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:14px 16px 30px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #cbae7644;padding:4px 0 11px;font-size:13px}.meta a{color:#e5d9bc;text-decoration:none}.mono{font:11px/1.4 ui-monospace,monospace;letter-spacing:.14em;color:var(--gold)}header{margin:15px 0 14px}h1{font:700 clamp(30px,7vw,49px)/1.12 "Songti SC",SimSun,Georgia,serif;letter-spacing:.03em;margin:0 0 5px}header p{font-size:14px;color:#d4d1b9;margin:0}
+.book{position:relative;max-width:510px;margin:auto;padding:7px;background:#c7ac7e;border:1px solid #e4c88f;border-radius:11px 13px 13px 11px;box-shadow:0 19px 36px #101819a6,0 4px 0 #876542,inset -2px 0 3px #4f2f23;outline:none}.book:focus-visible{outline:2px solid #fbd590;outline-offset:4px}.board{position:relative;aspect-ratio:360/333;perspective:920px;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;cursor:grab;border-radius:5px 7px 7px 5px}.board:active{cursor:grabbing}.sheet{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}.leaf{transform-origin:left center;backface-visibility:hidden;will-change:transform;transform-style:preserve-3d}.edge{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#523c213f 0px,#5639161b 4px,transparent 21px 96%,#fff3cc2e);z-index:4}.crease{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:linear-gradient(90deg,#1d150b88,transparent 30%,#fff0ce17 72%,#17150d37)}.book::after{content:"";position:absolute;right:3px;top:9px;bottom:9px;width:3px;pointer-events:none;background:repeating-linear-gradient(90deg,#64452c66 0 1px,#ffedb9a3 1px 2px)}.under{position:relative;display:grid;grid-template-columns:minmax(42px,1fr) auto minmax(42px,1fr);gap:8px;align-items:center;max-width:510px;margin:14px auto 0}.turn{justify-self:start;min-width:42px;min-height:41px;font-size:14px}.turn:last-child{justify-self:end}.controls button{font:600 14px/1.3 system-ui;border:1px solid #d5b98277;background:#2a3939;color:#f3e7cd;border-radius:99px;padding:8px 12px;cursor:pointer}.controls button:disabled{opacity:.4;cursor:default}.controls button:focus-visible,.meta a:focus-visible{outline:2px solid #fdcd79;outline-offset:3px}.pager{text-align:center}.dots{display:flex;gap:6px;justify-content:center}.dots button{padding:0;border-radius:50%;min-width:16px;height:16px;font:9px system-ui;color:#d4c198}.dots button[aria-current=true]{background:#e7c38a;color:#382c20}.label{margin:4px 0 0;color:#e0cfaa;font-size:13px}.restart{display:block;margin:10px auto 0}[hidden]{display:none!important}@media(max-width:365px){main{padding-inline:12px}.board{perspective:740px}} 
+</style></head><body><main>
+<div class="meta"><a href="../">‹ 贺卡效果实验室</a><span class="mono">Nº 11 / WINTER COMIC</span></div>
+<header><h1>雪夜邮差</h1><p>手指横划翻页，也可以点两侧按钮。</p></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="blue" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#173847"/><stop offset=".63" stop-color="#49767d"/><stop offset="1" stop-color="#a3b5a7"/></linearGradient>
+<linearGradient id="warm" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6a4d39"/><stop offset=".55" stop-color="#d2a05f"/><stop offset="1" stop-color="#edc981"/></linearGradient>
+<linearGradient id="inside" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#583930"/><stop offset="1" stop-color="#b38255"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dd8a75"/><stop offset=".47" stop-color="#954239"/><stop offset="1" stop-color="#5c2a2a"/></linearGradient>
+<linearGradient id="vellum" x1="0" y1="0" x2=".98" y2="1"><stop stop-color="#fcf0cb"/><stop offset=".66" stop-color="#eedbb0"/><stop offset="1" stop-color="#d6b980"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffe5a7" stop-opacity=".9"/><stop offset=".54" stop-color="#eabb70" stop-opacity=".28"/><stop offset="1" stop-color="#eabb70" stop-opacity="0"/></radialGradient>
+<pattern id="grain" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M2 1h1m5 3h1M3 7h2" stroke="#644f42" stroke-width=".46" opacity=".35"/></pattern>
+<pattern id="skyDust" width="61" height="48" patternUnits="userSpaceOnUse"><path d="M2 1h1m24 13h1m21 19h1M15 40h1M38 4h1M4 31h1" stroke="#f8edc7" stroke-width="1.3" opacity=".74" stroke-linecap="round"/></pattern>
+<pattern id="brick" width="80" height="39" patternUnits="userSpaceOnUse"><rect width="80" height="39" fill="#8e5950"/><path d="M0 1h80m0 18H0m0 19h80M25 1v17m40 2v17" stroke="#533c37" stroke-width="1.2" opacity=".55"/><path d="M1 3h22m6 1h18M2 22h30m28 1h18" stroke="#b78065" stroke-width="1.25" opacity=".45"/></pattern>
+<filter id="cast" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="1" dy="5" stdDeviation="5" flood-opacity=".46"/></filter>
+<clipPath id="panel"><rect x="19" y="19" width="322" height="279" rx="3"/></clipPath>
+<g id="pine" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0 0v99M0 5l-6 16M0 5l8 16M0 13Q-8 30-20 33M0 13q10 16 23 21M0 29q-15 21-29 22M0 29q12 19 30 22M0 44q-18 21-38 24M0 44q17 21 38 26M0 58q-20 23-43 28M0 58q26 26 44 27" stroke-width="2.55"/><path d="m-11 23-8 4m9 14-16 8m10 2-11 7m7 5-15 8m18 2-18 9M9 21l11 7m-8 10 13 8m-6 10 14 6m-14 4 13 9m-10 0 14 9" stroke-width="1.15"/></g>
+<g id="person"><path d="M-6 29l-5 20-9 10m22-29 8 18 9 7" fill="none" stroke="#2d3033" stroke-width="4" stroke-linecap="round"/><path d="M-7 0q6-12 14-2l5 20 2 16-24 1 4-14z" fill="#9e5546" stroke="#603b37" stroke-width="1.6"/><path d="M-5-5q-5-7 1-12 9-4 13 4l-2 8z" fill="#9e5546" stroke="#603b37" stroke-width="1.5"/><path d="M3-8l6 1-1 4-5 1" fill="#e1ae7e"/><path d="M-6 0q10 5 15-1m-12 3q-13 4-21-4" stroke="#ead7ac" stroke-width="2" fill="none"/><path d="M-2 11l11 13 9-3" fill="none" stroke="#673e3b" stroke-width="2.6" stroke-linecap="round"/><path d="M14 13l12 3-3 11-12-3z" fill="#f2d8a9" stroke="#976d56" stroke-width=".9"/><path d="m14 13 5 7 7-4" fill="none" stroke="#976d56" stroke-width=".7"/></g>
+<g id="base"><rect width="360" height="333" fill="#efdfb9"/><rect width="360" height="333" fill="url(#grain)"/><rect x="11" y="11" width="338" height="310" rx="3" fill="none" stroke="#926d52" stroke-width=".6"/><rect x="18" y="18" width="324" height="281" rx="4" fill="#334b4b" stroke="#583a2d" stroke-width="1.4"/></g>
+<g id="p0"><use href="#base"/>
+<g clip-path="url(#panel)">
+<rect x="18" y="18" width="324" height="281" fill="url(#blue)"/><rect x="18" y="18" width="324" height="222" fill="url(#skyDust)"/>
+<circle cx="248" cy="83" r="63" fill="url(#glow)" opacity=".57"/><circle cx="248" cy="83" r="22" fill="#f5ddb0"/><path d="M241 77l7-2m2 13 7-2m-16 4h6" stroke="#b59e79" stroke-width=".8" stroke-linecap="round"/>
+<path d="M7 200l55-68 39 28 21-23 63 66 62-56 29 29 24-28 74 75v80H7z" fill="#678e91"/><path d="m24 178 38-46 23 20-19-5-5-7-13 16m143 43 56-52 25 27-14-6-11-12-12 14m41 8 24-30 24 28-16-7-8-12-10 13" fill="#c9d3ba"/>
+<path d="M4 217q95-29 142-12t220 4v108H4z" fill="#a9bcae"/><path d="M3 244q104-23 159-5t206-13v79H3z" fill="#e1daba"/>
+<use href="#pine" transform="translate(59 161) scale(1.11)" color="#3d6060"/><use href="#pine" transform="translate(287 159) scale(.78)" color="#466561"/><use href="#pine" transform="translate(328 170) scale(.95)" color="#456761"/><use href="#pine" transform="translate(93 211) scale(.45)" color="#5d7368"/>
+<path d="M115 304q10-28 46-40t58-31 44-20" fill="none" stroke="#91a49b" stroke-width="2" stroke-dasharray="5 8" opacity=".72"/>
+<use href="#person" transform="translate(160 225) scale(1.02)"/><path d="M29 278q24-5 42-2m196 7q35-9 58-8" fill="none" stroke="#9fa99b" opacity=".6"/>
+<path d="M37 45h26m-13-13v26m81 54h12m-6-6v12" stroke="#f9efd0" stroke-width=".8" opacity=".8"/>
+</g><text x="180" y="315" fill="#6e4d3d" text-anchor="middle" font-family="Georgia,SimSun,serif" font-size="11" letter-spacing="2">01 / 雪夜赶路</text></g>
+<g id="p1"><use href="#base"/>
+<g clip-path="url(#panel)">
+<rect x="18" y="18" width="324" height="281" fill="url(#brick)"/><path d="M18 19h84v280H18z" fill="#354e54" opacity=".46"/>
+<ellipse cx="184" cy="156" rx="165" ry="145" fill="url(#glow)" opacity=".75"/>
+<path d="M90 247V112a87 69 0 0 1 180 0v135Z" fill="#593e34" stroke="#492f2b" stroke-width="3" filter="url(#cast)"/><path d="M100 232V116a77 58 0 0 1 160 0v116Z" fill="url(#warm)" stroke="#c7a06f" stroke-width="3"/>
+<path d="M109 224v-99q28-13 41-51-7 69-33 92v58zm144 0v-99q-36-16-47-54 12 74 40 96v57z" fill="#ac5a4f" stroke="#854739" stroke-width="1.2"/>
+<path d="M180 61v172m-78-87h157" stroke="#624335" stroke-width="4"/>
+<path d="M126 205h15v17h-15z" fill="#99634b"/><path d="M133.5 190c8 9 2 14 0 14s-6-4 0-14z" fill="#fff0af"/><ellipse cx="136" cy="200" rx="20" ry="16" fill="url(#glow)"/>
+<circle cx="215" cy="112" r="19" fill="none" stroke="#6c8352" stroke-width="6" stroke-dasharray="3 1"/><path d="M211 127l4 9 5-9-5 2z" fill="#a04036"/>
+<path d="M79 230q38-3 64 .5 29-1 51 0 22-5 86-.5l-3 12H84z" fill="#efe2c5" stroke="#bfad91" stroke-width="1.2"/>
+<path d="M3 281q75-29 140-22t240-13v63H3z" fill="#d7d2b6"/><use href="#person" transform="translate(81 239) rotate(-7) scale(.85)"/>
+<path d="M112 253q21-16 41-12" fill="none" stroke="#8b7b63" stroke-width="1" stroke-dasharray="2 5"/>
+<rect x="18" y="18" width="324" height="281" fill="url(#skyDust)" opacity=".68"/>
+</g><text x="180" y="315" fill="#6e4d3d" text-anchor="middle" font-family="Georgia,SimSun,serif" font-size="11" letter-spacing="2">02 / 窗前有灯</text></g>
+<g id="p2"><use href="#base"/>
+<g clip-path="url(#panel)">
+<rect x="18" y="18" width="324" height="281" fill="url(#inside)"/>
+<path d="M18 69h324m-324 44h324m-324 45h324m-324 54h324m-324 49h324" stroke="#4e3931" stroke-width="1.2" opacity=".4"/>
+<ellipse cx="214" cy="140" rx="170" ry="140" fill="url(#glow)" opacity=".48"/>
+<g transform="rotate(-6 180 154)" filter="url(#cast)">
+ <path d="M71 67h222v139l-111 41-111-41z" fill="#b39b75" stroke="#68513d" stroke-width="1"/>
+ <rect x="77" y="54" width="208" height="166" rx="3" fill="url(#vellum)" stroke="#c1a46e" stroke-width="1"/>
+ <rect x="77" y="54" width="208" height="166" rx="3" fill="url(#grain)"/>
+ <path d="M92 76h178m-178 127h178" stroke="#b69663" stroke-width=".7"/>
+ <text x="181" y="104" fill="#875344" font-size="9.5" text-anchor="middle" font-family="Georgia,serif" letter-spacing="2">FOR YOU · 24 DEC</text>
+ <text x="181" y="134" fill="#64413a" font-size="20" text-anchor="middle" font-family="Songti SC,SimSun,serif" font-weight="700">雪落慢一点</text>
+ <text x="181" y="159" fill="#604a3a" font-size="11.5" text-anchor="middle" font-family="Songti SC,SimSun,serif">这一年的冷风，到这里就停吧。</text>
+ <text x="181" y="178" fill="#604a3a" font-size="11.5" text-anchor="middle" font-family="Songti SC,SimSun,serif">今晚，有窗灯替我等你。</text>
+ <path d="M71 188l62 28 49 19 54-22 57-25v35l-111 41-111-39z" fill="#dbc08a" stroke="#ab8d63" stroke-width="1"/>
+ <circle cx="183" cy="234" r="14" fill="url(#wax)" stroke="#d18a72" stroke-width=".8"/><circle cx="183" cy="234" r="10" fill="none" stroke="#efaf86" stroke-width=".7"/>
+ <path d="M183 227v14m-7-7h14m-11-4 8 8m-8 0 8-8" fill="none" stroke="#f5d0a5" stroke-width=".8"/>
+</g>
+<path d="M315 195q-11 35-7 50" fill="none" stroke="#e0b977" stroke-width="1" stroke-dasharray="1 3"/>
+</g><text x="180" y="315" fill="#6e4d3d" text-anchor="middle" font-family="Georgia,SimSun,serif" font-size="11" letter-spacing="2">03 / 专属信</text></g>
+</defs></svg>
+<section class="book" id="book" tabindex="0" aria-label="立体漫画，左右方向键翻页">
+<div class="board" id="board">
+<svg class="sheet" id="backing" viewBox="0 0 360 333" role="img" aria-label="夜色里，邮差带着信走过积雪"><use id="backUse" href="#p0"/></svg>
+<svg class="sheet leaf" id="leaf" viewBox="0 0 360 333" aria-hidden="true" hidden><use id="leafUse" href="#p0"/></svg>
+<div class="edge"></div><div class="crease" id="crease"></div>
+</div></section>
+<div class="under controls"><button type="button" id="prev" class="turn" aria-label="上一页" disabled>‹ 上一页</button>
+<div class="pager"><div class="dots" aria-label="选择场景"><button type="button" data-page="0" aria-label="雪夜赶路" aria-current="true">1</button><button type="button" data-page="1" aria-label="窗前有灯" aria-current="false">2</button><button type="button" data-page="2" aria-label="专属信" aria-current="false">3</button></div><p id="label" class="label" role="status">雪夜赶路 · 1 / 3</p></div>
+<button type="button" id="next" class="turn" aria-label="下一页">下一页 ›</button></div>
+<div class="controls"><button type="button" class="restart" id="reset" hidden>从第一页重读</button></div>
+</main><script>
+(()=>{
+const $=id=>document.getElementById(id),book=$('book'),board=$('board'),front=$('backUse'),backing=$('backing'),leaf=$('leaf'),leafUse=$('leafUse'),shadow=$('crease');
+const names=['雪夜赶路','窗前有灯','专属信'];
+const alt=['夜色里，邮差带着信走过积雪','邮差抵达窗前，窗里的蜡烛仍亮着','信上写着：雪落慢一点。这一年的冷风，到这里就停吧。今晚，有窗灯替我等你。'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let page=0,turn=null,drag=null,frame=0;
+const limit=(x,a,b)=>Math.max(a,Math.min(b,x));
+const use=(el,i)=>el.setAttribute('href','#p'+i);
+function clear(){turn=null;leaf.hidden=true;leaf.style.transform='';shadow.style.opacity='0';}
+function show(i){page=i;clear();use(front,i);backing.setAttribute('aria-label',alt[i]);
+ $('label').textContent=names[i]+' · '+(i+1)+' / 3';$('prev').disabled=i===0;$('next').disabled=i===2;$('reset').hidden=i!==2;
+ document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.page)===i)));
+}
+function begin(dest){
+ const dir=Math.sign(dest-page);turn={dest,dir,p:0,animating:false};leaf.hidden=false;
+ use(leafUse,page);leaf.style.transformOrigin=(dir>0?'left':'right')+' center';use(front,dest);
+}
+function draw(p){
+ if(!turn)return;turn.p=p;
+ const angle=Math.min(92,p*130);
+ leaf.style.transform='rotateY('+(-turn.dir*angle)+'deg)';
+ leaf.style.opacity=String(p>.68?limit((.79-p)*9.1,0,1):1);
+ shadow.style.opacity=String(Math.sin(p*Math.PI)*.45);
+}
+function finish(commit){
+ if(!turn)return;
+ if(reduced.matches){show(commit?turn.dest:page);return}
+ const from=turn.p,to=commit?1:0,end=commit?turn.dest:page,ms=110+290*Math.abs(to-from),start=performance.now();
+ turn.animating=true;cancelAnimationFrame(frame);
+ function tick(time){
+  const r=limit((time-start)/ms,0,1);
+  draw(from+(to-from)*(1-(1-r)**3));
+  if(r<1)frame=requestAnimationFrame(tick);else show(end);
+ }
+ frame=requestAnimationFrame(tick);
+}
+function go(dest){
+ if(turn||drag||dest<0||dest>2||dest===page)return;
+ if(reduced.matches){show(dest);return}begin(dest);draw(0);finish(true);
+}
+$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
+$('reset').onclick=()=>{cancelAnimationFrame(frame);drag=null;show(0)};
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(Number(b.dataset.page)));
+book.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(page+(e.key==='ArrowLeft'?-1:1));}});
+board.addEventListener('pointerdown',e=>{
+ if(turn||drag||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,v:0};board.setPointerCapture(e.pointerId);
+});
+board.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const x=e.clientX-drag.x,y=e.clientY-drag.y,width=board.getBoundingClientRect().width;
+ if(!turn&&Math.abs(y)>13&&Math.abs(y)>Math.abs(x)*1.2)return;
+ if(!turn&&Math.abs(x)<7)return;
+ const dest=page+(x<0?1:-1);drag.v=Math.abs(x)/width;
+ if(reduced.matches||(!turn&&(dest<0||dest>2)))return;
+ if(!turn)begin(dest);
+ draw(limit((-turn.dir*x)/(width*.76),0,.91));
+});
+board.addEventListener('pointerup',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ if(reduced.matches){const x=e.clientX-drag.x,passed=drag.v>.16;drag=null;if(passed)go(page+(x<0?1:-1));return}
+ drag=null;if(turn&&!turn.animating)finish(turn.p>.22);
+});
+function cancel(e){if(drag&&e.pointerId===drag.id){drag=null;if(turn&&!turn.animating)finish(false)}}
+board.addEventListener('pointercancel',cancel);board.addEventListener('lostpointercapture',cancel);
+show(0);
+})();
+</script></body></html>
