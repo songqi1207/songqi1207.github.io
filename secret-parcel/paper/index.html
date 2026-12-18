@@ -175,6 +175,7 @@ function makePanel(side,c){
  if(right&&stretch>4){
   const sh=ctx.createLinearGradient(seam(0)-20,65,seam(0)+stretch+25,90);sh.addColorStop(0,"#0000");sh.addColorStop(.53,"#150a0f61");sh.addColorStop(.72,"#fcebce38");sh.addColorStop(1,"#0000");ctx.fillStyle=sh;ctx.fillRect(X0,Y0,W,H);
  }
+ if(right&&stretch>1){const tip=verts(Math.min(N,core.tears)),fold=ctx.createLinearGradient(tip[0]-12,tip[1],tip[0]+stretch*.9+20,tip[1]);fold.addColorStop(0,'#25191500');fold.addColorStop(.2,'#2e1e1b75');fold.addColorStop(.44,'#f7dfaf60');fold.addColorStop(.67,'#3f291b20');fold.addColorStop(1,'#ffffff00');ctx.fillStyle=fold;ctx.beginPath();ctx.moveTo(tip[0],tip[1]);ctx.quadraticCurveTo(tip[0]+stretch*.8,tip[1]-70,edge+sway,Y0);ctx.lineTo(edge+sway*.4,Y0+40);ctx.quadraticCurveTo(tip[0]+stretch*.4,tip[1]-30,tip[0],tip[1]);ctx.fill();}
  ctx.restore();ctx.strokeStyle="#08514360";ctx.lineWidth=.7;ctx.stroke();
  if(core.tears){
   ctx.beginPath();ctx.moveTo(...verts(0));for(let i=1;i<=Math.min(core.tears,N);i++)ctx.lineTo(...verts(i));ctx.strokeStyle="#cdb991";ctx.lineWidth=2.2;ctx.stroke();
@@ -243,18 +244,18 @@ function satin(points,width,p,r,phase){
  // Width follows local twist and tension; the fabric never breaks into independent rectangles.
  const sections=path.map((v,i)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(n-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
   const t=i/(n-1),wave=Math.sin(t*8+phase+r*6),w=width*(1-p*.09)*(1-r*.32*wave*wave)*(1+.035*Math.sin(t*14+phase))*(1-r*.38*Math.max(0,1-Math.min(t,1-t)*8));
-  return {x:v.x,y:v.y,nx:-dy/len,ny:dx/len,w,light:.45+.11*Math.sin(t*10+phase+r*7)}});
+  return {x:v.x,y:v.y,nx:-dy/len,ny:dx/len,w,light:.43+.17*Math.sin(t*10+phase+r*7),shade:.5+.5*Math.sin(t*7+phase+p*1.6+r*5)}});
  const edge=(v,k)=>pointAt(v.x+v.nx*v.w*k,v.y+v.ny*v.w*k);
  const left=sections.map(v=>edge(v,-.5)),right=sections.map(v=>edge(v,.5));
  silk.save();silk.shadowColor='rgba(35,4,12,.53)';silk.shadowBlur=3+r*10;silk.shadowOffsetY=2+r*8;linePath(left.concat(right.slice().reverse()));silk.closePath();silk.fillStyle='#650d22';silk.fill();silk.restore();
  for(let i=0;i<sections.length-1;i++){
   const a=sections[i],b=sections[i+1],l=left[i],rr=right[i],l2=left[i+1],r2=right[i+1];
   const grad=silk.createLinearGradient(l.x,l.y,rr.x,rr.y),shine=a.light;
-  grad.addColorStop(0,'#781125');grad.addColorStop(.035,'#b64653');grad.addColorStop(.10,'#9d1a31');grad.addColorStop(Math.max(.24,shine-.12),'#a92037');grad.addColorStop(shine,'#c6414c');grad.addColorStop(Math.min(.78,shine+.12),'#ad2439');grad.addColorStop(.94,'#8c152c');grad.addColorStop(1,'#6d0b21');
+  grad.addColorStop(0,'#410813');grad.addColorStop(.035,'#a94d57');grad.addColorStop(.10,'#781020');grad.addColorStop(Math.max(.12,shine-.14),'#75101f');grad.addColorStop(shine-.055,'#b52c43');grad.addColorStop(shine,'#e46370');grad.addColorStop(shine+.055,'#bf3047');grad.addColorStop(Math.min(.90,shine+.16),'#8c1429');grad.addColorStop(.95,'#5d0b1e');grad.addColorStop(1,'#310710');
   silk.beginPath();silk.moveTo(l.x,l.y);silk.lineTo(rr.x,rr.y);silk.lineTo(r2.x,r2.y);silk.lineTo(l2.x,l2.y);silk.closePath();silk.fillStyle=grad;silk.fill();silk.strokeStyle=grad;silk.lineWidth=.7;silk.stroke();
  }
  // Selvedge highlights, like the stitched edge of the original silk bow.
- silk.save();silk.globalAlpha*=.48;silk.strokeStyle='#e89996';silk.lineWidth=.6;silk.setLineDash([.6,1.1]);linePath(left);silk.stroke();silk.strokeStyle='#d0636e';linePath(right);silk.stroke();silk.restore();
+ silk.save();silk.globalAlpha*=.35;silk.strokeStyle='#e89996';silk.lineWidth=.6;silk.setLineDash([.6,1.1]);linePath(left);silk.stroke();silk.strokeStyle='#d0636e';linePath(right);silk.stroke();silk.restore();
 }
 function paintSilk(dx=0,dy=0,p=0,r=0){
  if(!texture.naturalWidth||!layer.clientWidth||!layer.clientHeight)return;
@@ -272,7 +273,7 @@ function paintSilk(dx=0,dy=0,p=0,r=0){
        left=pointAt(-1+lagX*.7,by+lagY*.70-H*.06*r),
        right=pointAt(W+1+lagX*.9,by+lagY+H*.13*r);
  const mid=(a,b,t,liftX,liftY)=>pointAt(lerp(a.x,b.x,t)+liftX,lerp(a.y,b.y,t)+liftY),k=pointAt(kx,ky);
- const bend=W*(p*.012+r*.13),rise=H*(p*.012+r*.11),curl=Math.sin(r*Math.PI)*W*.15;
+ const bend=W*(p*.035+r*.13),rise=H*(p*.030+r*.11),curl=Math.sin(r*Math.PI)*W*.19;
  silk.save();if(r>.86)silk.globalAlpha=Math.max(0,1-(r-.86)/.14);
  satin([top,mid(top,k,.18,-curl,-curl*.20),mid(top,k,.55,-bend,rise*.4),k,mid(k,bottom,.57,bend*.85,-rise),mid(k,bottom,.84,-curl*.42,curl*.15),bottom],W*.105,p,r,.9);
  satin([left,mid(left,k,.18,-curl*.12,-curl*.62),mid(left,k,.58,rise*.2,-bend),k,mid(k,right,.55,-rise*.3,bend),mid(k,right,.84,curl*.25,-curl*.60),right],W*.105,p,r,2.2);
@@ -298,14 +299,14 @@ function paintSilk(dx=0,dy=0,p=0,r=0){
  layer.classList.add('mesh-ready');lastPull={x:dx,y:dy,p,r};
 }
 function paintPull(x,y,p,r=0){paintSilk(x,y,p,r)}
-function returnSilk(){cancelAnimationFrame(spring);const a={...lastPull},t=performance.now();function tick(now){let f=Math.min(1,(now-t)/460),q=Math.pow(1-f,2)*Math.cos(f*3.5);paintPull(a.x*q,a.y*q,Math.max(0,a.p*q));if(f<1)spring=requestAnimationFrame(tick);else paintPull(0,0,0)}spring=requestAnimationFrame(tick)}
+function returnSilk(){cancelAnimationFrame(spring);const a={...lastPull},t=performance.now();function tick(now){let f=Math.min(1,(now-t)/390),q=Math.exp(-5*f)*Math.cos(f*5);paintPull(a.x*q,a.y*q,Math.max(0,a.p*q));if(f<1)spring=requestAnimationFrame(tick);else paintPull(0,0,0)}spring=requestAnimationFrame(tick)}
 texture.addEventListener('load',()=>paintSilk());if(texture.complete)paintSilk();new ResizeObserver(()=>paintSilk(lastPull.x,lastPull.y,lastPull.p,lastPull.r)).observe(layer);
 function untie(){
  if(unwrapped)return;
  unwrapped=true;cancelAnimationFrame(spring);cancelAnimationFrame(pending);layer.classList.remove('pulling');layer.classList.add('untying');
- const a={...lastPull},t=performance.now();const duration=1750;
+ const a={...lastPull},t=performance.now();const duration=red?80:1500;
  signal('silk');try{navigator.vibrate?.(28)}catch{}
- function release(now){const f=Math.min(1,(now-t)/duration),loosen=Math.min(1,f/.20),slide=ease(Math.max(0,(f-.10)/.90));
+ function release(now){const f=Math.min(1,(now-t)/duration),loosen=ease(Math.min(1,f/.27)),slide=Math.pow(Math.max(0,(f-.14)/.86),1.55);
   paintPull(lerp(a.x,Math.max(a.x,42),loosen),lerp(a.y,Math.max(a.y,50),loosen),lerp(a.p,1,loosen),slide);
   if(f<1)drop=requestAnimationFrame(release);else{layer.hidden=true;scene2.classList.add('unwrapped');canvas2.style.pointerEvents='auto';signal('chime');signal('ribbon')}
  }drop=requestAnimationFrame(release)
