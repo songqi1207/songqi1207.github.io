@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbefd7"><title>拾回一笔 · 贺卡实验室</title><style>
+:root{color-scheme:light;--paper:#fbefd7;--ink:#25234b;--accent:#b33c59;--line:#592a4b36}*{box-sizing:border-box}body{min-height:100svh;margin:0;background:#f7e5bb;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}main{width:min(720px,100%);margin:auto;padding:14px clamp(16px,5vw,42px) 38px}a{color:inherit;text-underline-offset:4px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#644a56;font:12px ui-monospace,monospace}.meta a{display:grid;align-items:center;min-height:44px}.eyebrow{display:inline-block;color:var(--accent);font:700 13px ui-monospace,monospace;letter-spacing:.14em;border-top:2px solid;padding-top:8px;margin-top:16px}h1{font-family:Georgia,"Noto Serif SC","Songti SC",serif;font-weight:500;line-height:1.08;margin:12px 0 8px;font-size:clamp(39px,9vw,70px);letter-spacing:-.06em}.intro{margin:0 0 20px;color:#544655}.letter{position:relative;background:linear-gradient(118deg,#fff8e6,#faeccb);isolation:isolate;border:1px solid #49385736;box-shadow:0 13px 25px #754b472b,0 3px #e4bb9a,0 4px #49385749;padding:clamp(11px,3vw,22px);border-radius:2px}.letter:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='126'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.3' filter='url(%23n)'/%3E%3C/svg%3E")}.stamp{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#6d5358}.shard{display:grid;place-items:center;border:1px solid #ad3e53;color:#ad3e53;width:31px;height:31px;border-radius:50%;font:18px Georgia,serif;transform:rotate(-14deg)}.pad{position:relative;min-height:200px;height:clamp(200px,48vw,340px);margin:8px 0;border-block:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 30px,#6334521a 31px 32px);overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}.pad[data-mode=sample] canvas{touch-action:pan-y}.hint{position:absolute;inset:0;display:grid;place-items:center;color:#69485b;pointer-events:none;padding:16px;text-align:center}.hint[hidden]{display:none}.readout{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#654758}.readout span:last-child{font:12px ui-monospace,monospace;white-space:nowrap}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 5px}button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:#fff2d7;color:var(--ink);padding:7px 15px;font-weight:650}button.primary{background:#403989;color:#fff;border-color:#403989}button:disabled{opacity:.48;cursor:auto}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #944661;outline-offset:3px}button[hidden]{display:none}.scrub{display:flex;align-items:center;gap:9px;margin-top:6px;color:#634353;font-size:13px}.scrub input{width:100%;min-height:33px;accent-color:#403989}.notes{margin:15px 0 0;color:#654758;font-size:14px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html,body{background:transparent!important;min-height:100%;margin:0}main{max-width:none!important;width:100%!important;padding:0!important;min-height:0}button{font-family:inherit}button:focus-visible{outline:2px solid #a02840;outline-offset:2px}body{color:#5b412f}main{display:grid;justify-items:center}main>.meta,main>.eyebrow,main>h1,main>.intro,main>.notes,.controls #mode,.controls #clear,.stamp,.readout,.scrub{display:none!important}.letter{width:97%;background:#fff8e8;box-shadow:none;border:1px solid #d6bc91;padding:4px!important}.pad{height:135px!important;min-height:0!important;aspect-ratio:auto!important}.controls{margin-top:5px!important}.controls button{min-height:36px!important;border-radius:20px;background:#a42d40!important;color:white!important;padding:5px 11px!important;font-size:11px!important}html{height:100%;color-scheme:light!important;background:#f4e5ca!important}body{height:100%;min-height:100svh;background:#f4e5ca!important}main{align-self:center} </style></head><body><main><div class="meta"><a href="../">‹ 返回实验室</a><span>LAB / HANDWRITING</span></div><span class="eyebrow">LETTER IN MOTION</span><h1>拾回一笔</h1><p class="intro">手写不只留住字，也留住落笔前那一下犹豫。</p>
+<section class="letter" aria-label="可回放的手写信"><div class="stamp"><span>POSTCARD / PRIVATE COPY</span><span class="shard" aria-hidden="true">✳</span></div><div class="pad" data-mode="sample"><canvas id="paper" aria-label="手写区域，切换到写一笔后可用手指或鼠标写字。"></canvas><div class="hint" id="hint" hidden>在这里画个名字或一颗心</div></div><div class="readout"><span id="caption">示例 · With love</span><span id="clock">0.0 / 0.0 秒</span></div></section>
+<div class="controls"><button type="button" class="primary" id="play">重播笔迹</button><button type="button" id="mode">写一笔</button><button type="button" id="clear" hidden>清空重写</button></div>
+<label class="scrub">进度 <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="笔迹回放进度"></label><p class="notes">记录笔顺、笔压与停顿。自己的字只留在当前页面，不会上传。</p><div class="sr" aria-live="polite" id="announce"></div>
+<svg id="pen" width="0" height="0" style="position:absolute" aria-hidden="true" viewBox="0 0 480 190">
+<path data-ms="820" d="M50 93 C68 69 92 38 100 46 C107 53 88 93 86 109 C83 132 106 118 120 95 C133 74 140 55 145 58 C152 63 136 96 136 111 C139 129 161 107 173 83 C187 55 189 34 181 37"/>
+<path data-ms="330" d="M169 106 C177 103 186 91 190 91 C186 100 183 112 189 115 C197 120 208 104 210 101"/>
+<path data-ms="90" d="M193 80 l2 -4"/>
+<path data-ms="440" d="M209 100 C220 90 227 72 225 66 C220 61 208 106 211 114 C215 124 230 105 235 98"/>
+<path data-ms="160" d="M204 94 C217 96 226 92 234 90"/>
+<path data-ms="510" d="M231 107 C247 86 264 57 258 50 C254 47 239 81 235 96 C231 109 229 118 230 119 C239 101 253 87 257 93 C259 97 251 113 255 116 C263 120 276 104 281 98"/>
+<path data-ms="600" d="M277 104 C290 92 311 47 303 44 C298 42 283 72 278 92 C273 111 275 120 281 121 C290 122 300 107 305 102"/>
+<path data-ms="490" d="M306 102 C312 91 322 92 325 99 C325 107 317 118 309 118 C300 117 300 108 306 102 C314 90 321 99 327 103 C333 106 340 103 344 99"/>
+<path data-ms="450" d="M339 105 C346 101 350 94 350 95 C345 110 346 122 354 119 C361 115 367 102 367 97 C367 96 368 104 376 105 C382 107 390 101 393 98"/>
+<path data-ms="470" d="M380 111 C392 104 403 98 400 94 C396 89 387 95 382 103 C377 114 382 120 392 118 C402 116 409 109 415 104"/>
+<path data-ms="430" d="M170 145 C235 132 308 138 368 135 C392 135 408 131 426 123"/>
+</svg>
+</main><script src="../config.js"></script><script src="../child.js"></script><script>
+'use strict';
+(()=>{ const $=s=>document.querySelector(s),canvas=$('#paper'),ctx=canvas.getContext('2d'),pad=$('.pad'),scrub=$('#scrub'),status=$('#announce');
+const total=strokes=>strokes.at(-1)?.at(-1)?.t||0;
+let user=[],base=0,active=null,mode='sample',raf=0,started=0,time=0,playing=false,lastUserEnd=0,nextSample=0;
+const sample=[...document.querySelectorAll('#pen path')].map((path,i)=>{
+ const length=path.getTotalLength(),count=Math.max(9,Math.ceil(length/3)),duration=+path.dataset.ms;
+ const pts=Array.from({length:count+1},(_,j)=>{const f=j/count,q=path.getPointAtLength(f*length);return {x:q.x/480,y:q.y/190,t:nextSample+duration*(1-Math.pow(1-f,.85)),p:.36+.31*Math.sin(f*Math.PI)+.08*Math.cos(f*12+i)}});
+ nextSample+=duration+(i===5?350:100);return pts;
+});
+const tape=()=>mode==='sample'?(getParcel().handwriting?.length?getParcel().handwriting:sample):user;
+function scene(){const r=canvas.getBoundingClientRect();return {w:r.width,h:r.height};}
+function draw(){
+ const d=scene();ctx.clearRect(0,0,d.w,d.h);const penHeight=mode==='sample'?Math.min(d.h,d.w*.49):d.h,yShift=(d.h-penHeight)/2;const y=n=>n*penHeight+yShift;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#9b3040';ctx.fillStyle='#9b3040';
+ for(const stroke of tape()){
+  if(stroke[0].t>time) continue;
+  const first=stroke[0];ctx.beginPath();ctx.arc(first.x*d.w,y(first.y),Math.max(.8,1.55*first.p),0,Math.PI*2);ctx.fill();
+  for(let j=1;j<stroke.length;j++){
+   const a=stroke[j-1],b=stroke[j];if(a.t>time)break;
+   const progress=b.t===a.t?1:Math.min(1,(time-a.t)/(b.t-a.t));
+   ctx.lineWidth=(mode==='sample' ? Math.max(2,d.w/120) : 3.2)*(.48+.82*(a.p+b.p)*.5);
+   ctx.beginPath();ctx.moveTo(a.x*d.w,y(a.y));ctx.lineTo((a.x+(b.x-a.x)*progress)*d.w,y(a.y+(b.y-a.y)*progress));ctx.stroke();
+   if(progress<1)break;
+  }
+ }
+ const duration=total(tape());scrub.disabled=!duration;scrub.value=duration?Math.round(time/duration*1000):0;$('#clock').textContent=(time/1000).toFixed(1)+' / '+(duration/1000).toFixed(1)+' 秒';
+ $('#play').disabled=!tape().length;$('#play').textContent=playing?'暂停':time>0&&time<duration?'继续回放':'重播笔迹';$('#hint').hidden=mode!=='user'||!!user.length;
+}
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
+function stop(){playing=false;cancelAnimationFrame(raf);raf=0;}
+function tick(now){time=Math.min(total(tape()),now-started);if(time>=total(tape())){stop();status.textContent='笔迹回放完成'}draw();if(playing)raf=requestAnimationFrame(tick);}
+function play(){if(!tape().length||active)return;if(playing){stop();draw();return}if(time>=total(tape()))time=0;started=performance.now()-time;playing=true;raf=requestAnimationFrame(tick);draw()}
+function modeChange(){stop();active=null;mode=mode==='sample'?'user':'sample';pad.dataset.mode=mode;$('#mode').textContent=mode==='sample'?'写一笔':'看看示例';$('#clear').hidden=mode==='sample';$('#caption').textContent=mode==='sample'?'示例 · With love':'你的手迹 · 未上传';status.textContent=mode==='sample'?'已打开示例':'现在可以在信纸上写字';time=total(tape());draw()}
+const clamp=n=>Math.max(0,Math.min(1,n));
+function point(e,t){const r=canvas.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height),p:e.pressure||.48,t}}
+canvas.addEventListener('pointerdown',e=>{
+ if(mode!=='user'||active!==null||e.button>0)return;stop();
+ const now=performance.now();if(!user.length)base=now;
+ const at=now-base;active=e.pointerId;canvas.setPointerCapture(e.pointerId);
+ user.push([point(e,Math.max(lastUserEnd,at))]);time=total(user);draw();
+});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId!==active)return;
+ const stroke=user.at(-1),events=e.getCoalescedEvents?.()||[],now=performance.now();
+ for(const ev of events.length?events:[e]){
+  if(stroke.length>=6000) break;
+  const t=Math.max(stroke.at(-1).t+.02,now-base+Math.min(0,ev.timeStamp-e.timeStamp));
+  stroke.push(point(ev,t));
+ }
+ time=total(user);draw();
+});
+function release(e){if(e.pointerId!==active)return;active=null;lastUserEnd=total(user);if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);draw()}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release);
+$('#mode').onclick=modeChange;$('#play').onclick=play;
+$('#clear').onclick=()=>{if(active!==null)return;stop();user=[];lastUserEnd=0;time=0;draw();status.textContent='已清空，可以重写'};
+scrub.addEventListener('input',()=>{stop();time=total(tape())*(+scrub.value/1000);draw()});
+time=total(tape());new ResizeObserver(resize).observe(canvas);resize();
+})();
+</script></body></html>
+
+<script>
+setTimeout(()=>document.getElementById('play').click(),450);
+</script>
