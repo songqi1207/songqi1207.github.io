@@ -316,8 +316,8 @@ function requestBrush(){
  brushRaf=requestAnimationFrame(ms=>{brushRaf=0;if(phase==='street')frame(ms);});
 }
 
-function frame(ms,progress){const t=progress===undefined?0:cl(progress);if(phase==='street'||(phase==='flight'&&ms-start<flightFade)){
- const fade=phase==='street'?exposure:smooth((ms-start)/flightFade);cachedStreet(ms,fade);
+function frame(ms,progress){const t=progress===undefined?0:cl(progress);if(phase==='street'||phase==='lane'||(phase==='flight'&&ms-start<flightFade)){
+ const fade=phase==='street'?exposure:1;cachedStreet(ms,fade);if(phase==='flight')releaseGlow(ms);
  }else{const v=renderWorld(t,true,ms);flightLight(v,t,ms);nameLights(v,t,ms)}flakes(ms,t);}
 const cabinTarget=sources.find(p=>p[0]<-4&&p[0]>-5.5&&p[1]>1&&p[1]<1.9&&p[2]>44&&p[2]<48)||[-4.17,1.65,44.4];
 const actionRead=$('readletter'), sampleOptions=$('letteroptions');
@@ -351,20 +351,76 @@ function enterWindow(){
  });
 }
 actionRead.addEventListener('click',enterWindow);
-function resize(){const r=canvas.getBoundingClientRect();W=Math.max(150,r.width);H=Math.max(150,r.height);dpr=Math.min(1.7,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);allocate();if(['landing','letter','pullback'].includes(phase))drawLanding(windowXY,performance.now());else frame(performance.now(),phase==='final'?1:phase==='flight'?cl((performance.now()-start-flightFade)/7950):0);}
+// Quiet street interlude: choose a window. A separate gesture launches the light.
+const lane=$('lane'),slots=$('street-windows'),peekPanel=$('window-peek'),kite=$('paper-lantern'),nudge=$('lift-nudge'),liftLine=$('lift-line'),liftPoints=$('lift-points');
+const cameo=[
+ ['烤饼干的小屋','一只手把星形饼干推到窗边，连灯也替你点好了。','<path d="m28 8 4 12 13 1-10 8 4 13-11-8-11 8 3-13-10-8 13-1Z" fill="#d38b55" stroke="#ffe0a1" stroke-width="1.7"/><path d="m27 14 2 8 8 1-6 5 2 8-6-5-6 5 2-8-6-5 8-1Z" fill="none" stroke="#f8c496" stroke-dasharray="1 2"/>'],
+ ['守窗的小猫','猫在玻璃上印了个爪印，转身碰响窗里的小铃。','<path d="M15 29 14 13l9 8q5-3 10 0l9-8-1 16q3 13-13 15-16-2-13-15Z" fill="#a36a68" stroke="#ffceab" stroke-width="1.45"/><path d="m23 29 2 1m7-1-2 1m-3 4 1 1 1-1m-9-1-5-1m21 1 5-1" fill="none" stroke="#fff4d4" stroke-width="1.3" stroke-linecap="round"/>'],
+ ['寄信人的窗','窗台压着一枚红邮戳。有人说，跟着光就能找到信。','<path d="M10 18h36v22H10z" rx="3" fill="#dca786" stroke="#ffe0b2" stroke-width="1.4"/><path d="m11 19 17 13 17-13M11 39l10-12m24 12L35 27" fill="none" stroke="#ba775e" stroke-width="1.1"/><circle cx="28" cy="31" r="4.1" fill="#a63d57"/>']
+];
+const lattice='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 24V11a8 8 0 0 1 16 0v13m-19 2h22M15 4v20M7 15h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+let releaseFrom=null, grabbed=null, drag0=null, readyLift=false, trail=[], touchedWindows=new Set(), lanebuttons=[];
+function xyFrom(p){kite.style.setProperty('--lx',p[0]+'%');kite.style.setProperty('--ly',p[1]+'%');}
+function resetTrail(){trail=[];liftLine.removeAttribute('d');liftPoints.replaceChildren();delete kite.dataset.drag;}
+function updateLanePositions(){
+ const v=camera(0), anchors=[[.15,.48],[.84,.48],[.32,.51]], used=[];
+ for(let i=0;i<lanebuttons.length;i++){
+   const goal=anchors[i];
+   let best=sources.map(s=>peek(s,v)).filter(q=>q&&q[0]>.085*W&&q[0]<.92*W&&q[1]>.30*H&&q[1]<.68*H).filter(q=>!used.some(u=>Math.hypot(q[0]-u[0],q[1]-u[1])<Math.min(W,H)*.16)).sort((a,b)=>Math.hypot(a[0]/W-goal[0],a[1]/H-goal[1])-Math.hypot(b[0]/W-goal[0],b[1]/H-goal[1]))[0];
+   best=best||[goal[0]*W,goal[1]*H];used.push(best);
+   lanebuttons[i].style.setProperty('--x',best[0]/W*100+'%');lanebuttons[i].style.setProperty('--y',best[1]/H*100+'%');
+ }
+}
+function knock(i,focus=false){
+ if(phase!=='lane')return; initSound();tone([659.25,783.99,523.25][i],.037);
+ const [label,copy,art]=cameo[i];$('window-title').textContent=label;$('window-line').textContent=copy;$('window-art').innerHTML='<svg viewBox="0 0 56 54">'+art+'</svg>';
+ const first=touchedWindows.size===0;touchedWindows.add(i);lanebuttons[i].setAttribute('aria-pressed','true');peekPanel.hidden=false;peekPanel.style.animation='none';void peekPanel.offsetHeight;peekPanel.style.animation='';
+ if(first){kite.hidden=false;nudge.hidden=false;xyFrom([50,74]);}
+ go.textContent='放飞星灯';hint.textContent='再看看别的窗，或把星灯往上托。';if(focus)kite.focus({preventScroll:true});
+}
+function stopLane(){
+ lane.hidden=true;peekPanel.hidden=true;kite.hidden=true;nudge.hidden=true;grabbed=null;readyLift=false;drag0=null;resetTrail();touchedWindows.clear();slots.replaceChildren();lanebuttons=[];
+}
+function enterLane(keyboard=false){
+ if(phase!=='street')return;
+ initSound();phase='lane';stage.dataset.phase='lane';sampleOptions.open=false;range.disabled=true;range.value=100;lane.hidden=false;
+ if(lanebuttons.length===0)cameo.forEach(([label],i)=>{const b=document.createElement('button');b.type='button';b.className='lit-window';b.setAttribute('aria-label','轻敲'+label);b.setAttribute('aria-pressed','false');b.innerHTML=lattice;b.addEventListener('click',e=>knock(i,e.detail===0));slots.append(b);lanebuttons.push(b)});
+ updateLanePositions();go.hidden=false;go.textContent='敲一扇窗';hint.textContent='街亮了。选一扇窗，轻轻敲一下。';frame(performance.now());if(keyboard)lanebuttons[0]?.focus({preventScroll:true});
+}
+function loft(keyboard=false){
+ if(phase!=='lane'||!touchedWindows.size)return;
+ releaseFrom=trail.at(-1)||[50,74];stopLane();launchFlight(keyboard);
+}
+const kitePoint=e=>{const b=stage.getBoundingClientRect();return [cl((e.clientX-b.left)/b.width*100,8,92),cl((e.clientY-b.top)/b.height*100,8,87)]};
+kite.addEventListener('pointerdown',e=>{if(phase!=='lane'||grabbed!==null||e.button>0)return;grabbed=e.pointerId;kite.setPointerCapture(grabbed);drag0=kitePoint(e);trail=[[50,74]];kite.dataset.drag='on';nudge.hidden=true;});
+kite.addEventListener('pointermove',e=>{if(e.pointerId!==grabbed)return;const p=kitePoint(e);xyFrom(p);trail.push(p);if(trail.length>38)trail.shift();liftLine.setAttribute('d',trail.map((q,i)=>(i?'L':'M')+q.join(' ')).join(' '));
+ if(trail.length%3===0){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]+2.4);c.setAttribute('r','.52');c.setAttribute('fill','#ffe2a6');liftPoints.append(c);if(liftPoints.children.length>21)liftPoints.firstElementChild.remove();}
+ readyLift=p[1]<51&&drag0[1]-p[1]>13;kite.dataset.drag=readyLift?'ready':'on';hint.textContent=readyLift?'松手，让星灯领路。':'往上托一点。';});
+kite.addEventListener('pointerup',e=>{if(e.pointerId!==grabbed)return;const p=kitePoint(e);const canRelease=readyLift||(drag0&&p[1]<51&&drag0[1]-p[1]>13);grabbed=null;if(canRelease){trail.push(p);loft();return}resetTrail();xyFrom([50,74]);nudge.hidden=false;hint.textContent='往上托过屋檐再松手。'});
+kite.addEventListener('pointercancel',e=>{if(e.pointerId===grabbed){grabbed=null;readyLift=false;resetTrail();xyFrom([50,74]);nudge.hidden=false;}});
+kite.addEventListener('click',e=>{if(e.detail===0)loft(true);});
+function releaseGlow(ms){
+ if(!releaseFrom||!flightFade)return;
+ const u=cl((ms-start)/flightFade),p=lerp(releaseFrom,[51,36],smooth(u)),x=p[0]*W/100,y=p[1]*H/100;
+ glow(x,y,W*.13,'rgba(255,166,83,'+(1-u*.64)+')','#ff9f5100');
+ ball(x,y,3.2*(1-u*.46),'#ffe6a6');
+ for(let i=0;i<13;i++){const v=i/13,g=lerp(releaseFrom,p,v);ball(g[0]*W/100+Math.sin(i*2)*u*5,g[1]*H/100,1.03+v,'rgba(255,211,154,'+v*.66+')');}
+}
+
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(150,r.width);H=Math.max(150,r.height);dpr=Math.min(1.7,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);allocate();if(phase==='lane')updateLanePositions();if(['landing','letter','pullback'].includes(phase))drawLanding(windowXY,performance.now());else frame(performance.now(),phase==='final'?1:phase==='flight'?cl((performance.now()-start-flightFade)/7950):0);}
 function reveal(t){phase=t?'final':'street';stage.dataset.phase=phase;end.hidden=!t;actionRead.hidden=!t;range.disabled=t;go.hidden=false;go.textContent=t?'再飞一次':'点亮雪街';hint.textContent=t?'灯光把祝福送到了。':'手指划过雪街，把窗灯点亮。';}
 function finish(keyboard){reveal(true);frame(performance.now(),1);if(keyboard)go.focus({preventScroll:true})}
-function flight(keyboard=false){if(phase!=='street')return;initSound();notes.clear();amount=100;range.value=100;range.disabled=true;go.hidden=false;go.textContent='直接看祝福';phase='flight';sampleOptions.open=false;stage.dataset.phase=phase;hint.textContent='窗灯带路。';const n=someone.value.trim();lightName=n||'给此刻的你';$('signature').textContent='送给 '+lightName;dots=textSeed(lightName);if(rm.matches){finish(keyboard);return}flightFade=wake.length?620:0;start=performance.now();
+function launchFlight(keyboard=false){if(phase!=='lane')return;initSound();notes.clear();amount=100;range.value=100;range.disabled=true;go.hidden=false;go.textContent='直接看祝福';phase='flight';sampleOptions.open=false;stage.dataset.phase=phase;hint.textContent='窗灯带路。';const n=someone.value.trim();lightName=n||'给此刻的你';$('signature').textContent='送给 '+lightName;dots=textSeed(lightName);if(rm.matches){finish(keyboard);return}flightFade=releaseFrom?700:0;start=performance.now();
  const queue=[[.015,523.25],[.15,659.25],[.29,783.99],[.44,1046.5],[.59,783.99],[.76,1046.5],[.84,1318.51],[.92,1567.98]];
  function tick(ms){if(phase!=='flight')return;const t=cl((ms-start-flightFade)/7950);for(let i=0;i<queue.length;i++)if(t>=queue[i][0]&&!notes.has(i)){notes.add(i);tone(queue[i][1],i>4?.067:.049);}frame(ms,t);if(t<1)anim=requestAnimationFrame(tick);else finish(keyboard);}
  anim=requestAnimationFrame(tick);
 }
-function reset(){window.mochiWarmWindow?.reset();cancelAnimationFrame(landingRaf);cancelAnimationFrame(anim);cancelAnimationFrame(brushRaf);brushRaf=0;focusEpoch=performance.now();focusStart=0;pointer=null;hot=null;wake=[];travel=0;finishedStroke=false;litCells.clear();exposure=0;stage.removeAttribute('data-brush');const m=brushCache.mask.getContext('2d');m.clearRect(0,0,W,H);range.value=0;range.setAttribute('aria-valuetext','0% 已点亮');reveal(false);notes.clear();frame(performance.now(),0);openingTick();}
+function reset(){stopLane();releaseFrom=null;window.mochiWarmWindow?.reset();cancelAnimationFrame(landingRaf);cancelAnimationFrame(anim);cancelAnimationFrame(brushRaf);brushRaf=0;focusEpoch=performance.now();focusStart=0;pointer=null;hot=null;wake=[];travel=0;finishedStroke=false;litCells.clear();exposure=0;stage.removeAttribute('data-brush');const m=brushCache.mask.getContext('2d');m.clearRect(0,0,W,H);range.value=0;range.setAttribute('aria-valuetext','0% 已点亮');reveal(false);notes.clear();frame(performance.now(),0);openingTick();}
 stage.addEventListener('pointerdown',e=>{if(phase==='street'&&pointer===null&&e.button<=0&&e.target!==range){pointer=e.pointerId;stage.setPointerCapture(pointer);transferFocus();hot=null;brush(e);stage.dataset.brush=finishedStroke?'ready':'brushing';requestBrush();}});
 stage.addEventListener('pointermove',e=>{if(pointer===e.pointerId){brush(e);requestBrush();}});
-stage.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;brush(e);pointer=null;if(finishedStroke)flight(false);else{hot=null;requestBrush();stage.dataset.brush='paused';hint.textContent='窗灯还亮着。再往前划一点。';}});
+stage.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;brush(e);pointer=null;if(finishedStroke)enterLane(false);else{hot=null;requestBrush();stage.dataset.brush='paused';hint.textContent='窗灯还亮着。再往前划一点。';}});
 stage.addEventListener('pointercancel',e=>{if(pointer===e.pointerId){pointer=null;hot=null;requestBrush();}});
-range.addEventListener('input',()=>{if(phase!=='street')return;transferFocus();const n=+range.value;exposure=n/100;range.setAttribute('aria-valuetext',n+'% 已点亮');if(n===100)flight(true);else requestBrush();});
-go.addEventListener('click',e=>{if(phase==='street')flight(e.detail===0);else if(phase==='flight'){cancelAnimationFrame(anim);finish(e.detail===0);}else reset();});
+range.addEventListener('input',()=>{if(phase!=='street')return;transferFocus();const n=+range.value;exposure=n/100;range.setAttribute('aria-valuetext',n+'% 已点亮');if(n===100)enterLane(true);else requestBrush();});
+go.addEventListener('click',e=>{if(phase==='street')enterLane(e.detail===0);else if(phase==='lane'){if(touchedWindows.size)loft(e.detail===0);else knock(0,e.detail===0);}else if(phase==='flight'){cancelAnimationFrame(anim);finish(e.detail===0);}else reset();});
 music.addEventListener('click',()=>{muted=!muted;music.setAttribute('aria-pressed',String(!muted));music.textContent=muted?'声音关':'声音开';if(master&&ac)master.gain.setTargetAtTime(muted?0:1,ac.currentTime,.04);if(!muted)initSound();});
 new ResizeObserver(resize).observe(stage);resize();openingTick();
