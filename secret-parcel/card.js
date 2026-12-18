@@ -1,4 +1,4 @@
-(()=>{
+(async()=>{
 'use strict';
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),cfg=window.PARCEL_CONFIG;
 const safeURL=v=>{if(!v)return '';try{let u=new URL(v,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
@@ -6,6 +6,7 @@ const limited=(v,f,n)=>String(v??f??'').slice(0,n);
 window.parcelConfig={...cfg,to:limited(q.get('to'),cfg.to,24),from:limited(q.get('from'),cfg.from,40),letter:limited(q.get('letter'),cfg.letter,3500),photo:{flat:safeURL(q.get('photo')||cfg.photo?.flat),background:safeURL(q.get('background')||cfg.photo?.background),foreground:safeURL(q.get('foreground')||cfg.photo?.foreground)},voice:safeURL(q.get('voice')||cfg.voice),music:safeURL(q.get('music')||cfg.music)};
 const c=window.parcelConfig;
 try{if(q.has('strokes')){const data=JSON.parse(q.get('strokes'));if(Array.isArray(data)&&data.length<=50&&data.every(s=>Array.isArray(s)&&s.length>0&&s.length<=300&&s.every(p=>[p.x,p.y,p.t,p.p].every(Number.isFinite))))c.handwriting=data}}catch{}
+if(q.has('id')){try{const d=await window.GreetingCards.load('secret-parcel');Object.assign(c,{to:d.to,from:d.from,letter:d.letter,photo:{flat:safeURL(d.photo),background:safeURL(d.background),foreground:safeURL(d.foreground)},voice:safeURL(d.voice),music:safeURL(d.music),handwriting:d.handwriting})}catch(e){window.GreetingCards.error(e.message);return}}
 $('#recipient').textContent=c.to;
 
 const stage=$('#stage'),alt=$('#alternate'),card=$('#card');

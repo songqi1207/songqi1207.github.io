@@ -29,11 +29,14 @@ h1{font:400 clamp(30px,7.2vw,65px)/.97 Georgia,"Songti SC","Noto Serif SC",serif
  <header class="top"><span>STARDUST / NO. 01</span><button id="reset">重播</button></header>
  <footer><p class="kicker" id="phase">WINTER SOLSTICE &nbsp;/&nbsp; I</p><h1 id="heading">星光来信</h1><p id="note" aria-live="polite">漫长的冬夜，有一棵树亮着。</p><button id="go">点亮星树</button></footer>
 </main>
+<script src="../greeting-studio/settings.js?v=1"></script><script src="../greeting-studio/client.js?v=1"></script>
 <script>
-(() => {
+(async() => {
  'use strict';
  const c=document.querySelector('#sky'),g=c.getContext('2d',{alpha:false}), q=s=>document.querySelector(s);
  const go=q('#go'), reset=q('#reset'), note=q('#note'), heading=q('#heading'), chapter=q('#phase');
+ let custom=null;
+ if(new URLSearchParams(location.search).has('id')){try{custom=await window.GreetingCards.load('starry-christmas')}catch(e){window.GreetingCards.error(e.message);return}}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const TAU=2*Math.PI, GOLD=['#fdf5d1','#ffe3a5','#dba55c','#f2c67a'], ICE=['#e4f4ff','#88acf3','#6d8fd5','#aec6fc'];
  const mix=(a,b,t)=>a+(b-a)*t, sat=x=>Math.max(0,Math.min(x,1)), sstep=x=>(x=sat(x))*x*(3-2*x);
@@ -47,6 +50,7 @@ h1{font:400 clamp(30px,7.2vw,65px)/.97 Georgia,"Songti SC","Noto Serif SC",serif
   ['A LIGHT FOR YOU / III','越过长夜','让光绕过树梢，穿过沉睡的山谷。','点燃烟花'],
   ['AFTER THE LIGHT / IV','圣诞快乐','愿你走过的每个冬夜，都有一盏灯在等。','再放一束']
  ];
+ if(custom){data[0][2]='为 '+custom.to+'，点亮这一棵星树。';data[3][1]='圣诞快乐，'+custom.to;data[3][2]=(custom.wish||data[3][2])+(custom.from?' · '+custom.from:'');note.textContent=data[0][2]}
  let W,H,D,cx,cy,S,haze,letters=[],stage=0,origin=performance.now(),last=origin,elapsed=0,treeOn=.60,yaw=.3,turn=.3,grab=null,burst=[],trail=[],fired=0,lastTap=0;
  const sprite=new Map();
  function bloomSprite(color){
@@ -235,3 +239,4 @@ h1{font:400 clamp(30px,7.2vw,65px)/.97 Georgia,"Songti SC","Noto Serif SC",serif
 </script>
 </body>
 </html>
+
