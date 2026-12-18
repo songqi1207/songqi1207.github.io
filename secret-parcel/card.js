@@ -30,5 +30,5 @@ $('#replay').onclick=()=>location.reload();
 alt.onclick=()=>{if(frame)frame.contentWindow.postMessage({command:n===0?'ribbon':'assist'},location.origin);help()};
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame?.contentWindow||!e.data?.parcel)return;let {type,value}=e.data;if(type==='ribbon'&&n===0)step(1);else if(type==='complete'&&n===6)finish();else if(type==='complete'&&n>=1&&n<=4)step(n+1);else if(type==='interact')help();else if(type==='status')$('#helper').textContent=String(value);else if(['chime','rustle','tap'].includes(type))fx(type)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend().catch(()=>{});else if(playing)ctx?.resume().catch(()=>{})});
-mount('paper/index.html?v=3','圣诞包裹');help();
+mount('paper/index.html?v=4','圣诞包裹');help();
 })();
