@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f2e9"><meta name="description" content="在霜白的树间，找到一封写给你的信。">
+<title>霜枝来信</title>
+<link rel="preload" href="tree-without-fruit.webp" as="image">
+<style>
+:root{color-scheme:light;--paper:#f7f2e9;--ink:#3b352f;--vermilion:#9d362e}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+body{font:14px/1.65 'Noto Serif SC','Songti SC','STSong','SimSun',serif;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#scene{position:relative;width:100%;height:100svh;min-height:305px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 45% 45%,#fffdf8,#f7f2e9 76%);touch-action:manipulation}
+#plate{position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.24;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0H180V180H0Z' opacity='.28' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.titles{position:absolute;inset:5.8% 0 auto;text-align:center;z-index:7;pointer-events:none;transition:opacity .8s}
+.title-over{font:10px Georgia,serif;letter-spacing:.43em;color:#735b51;margin:0 0 10px;padding-left:.43em}.titles h1{margin:0;font-family:"Kaiti SC",KaiTi,STKaiti,"Songti SC",serif;font-weight:400;font-size:clamp(30px,9.5vw,60px);line-height:1.18;letter-spacing:.19em;padding-left:.19em}
+.title-mark{margin:12px auto 0;width:4px;height:4px;background:var(--vermilion);transform:rotate(37deg);opacity:.72}
+#scene[data-read="true"] .titles{opacity:.27}
+#viewport{position:absolute;width:390px;height:660px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1))}
+#world{position:absolute;inset:0;transform:translate3d(var(--camx,0px),var(--camy,0px),0) scale(var(--camera,1));transform-origin:53% 57%;transition:transform .7s cubic-bezier(.18,.65,.23,1);perspective:950px}
+#world.hand{transition:none}
+.tree{position:absolute;left:0;top:78px;width:390px;height:520px;pointer-events:none;user-select:none;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 73% 57% at 50% 51%,#000 57%,#000d 68%,#0005 82%,transparent 100%);opacity:.95}
+#branchImg,#debris{position:absolute;left:0;top:0;width:390px;height:660px;pointer-events:none}
+#branchImg{z-index:4}
+#debris{z-index:8}
+.object{position:absolute;display:block;background:none;border:0;margin:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;outline:0}
+.object:focus-visible{outline:1px dotted var(--vermilion);outline-offset:3px;border-radius:2px}
+.object[hidden]{display:none!important}
+#fruit{width:52px;height:53px;z-index:6;left:169px;top:163px;transform:translate(var(--fx,0px),var(--fy,0px))}
+.fruit-picture{position:absolute;width:40.5px;height:37px;left:13px;top:-3px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px #613b3030);animation:breath 4.2s ease-in-out infinite;transform-origin:58% 12%}
+@keyframes breath{50%{transform:rotate(5deg) translateY(2px)}}
+#fruit[data-plucked="true"]{pointer-events:none}#fruit[data-plucked="true"] .fruit-picture{animation:none}
+#branch{left:100px;top:371px;width:192px;height:110px;z-index:5;cursor:grab}
+#branch:active,#letter:active,#pledge:active{cursor:grabbing}
+#branch .frostTouch{position:absolute;height:12px;width:12px;left:72px;top:38px;transform:rotate(45deg);border:1px solid #fff8e5;box-shadow:0 0 9px #fff4d6;opacity:0;pointer-events:none}
+#scene[data-plucked="true"][data-branch="false"] #branch .frostTouch{opacity:.72;animation:blink 2.7s ease-in-out infinite}
+@keyframes blink{50%{opacity:.15}}
+#letterPane{position:absolute;left:123px;top:392px;width:138px;height:112px;z-index:3;perspective:550px;pointer-events:none;transform:translate3d(var(--lx,0px),var(--ly,0px),0) rotate(var(--lr,-11deg)) scale(var(--ls,1));transform-origin:50% 45%}
+#scene[data-front="true"] #letterPane{z-index:7}
+.letter-depth{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--letterx,31deg));pointer-events:none}
+.sheet,.flap,.back-strip{position:absolute;inset:0;border:1px solid #85735b63;border-radius:1px;background:radial-gradient(ellipse at 20% 6%,#fefbf2,#f0e6d4 89%);box-shadow:0 8px 18px #46351f2e}
+.sheet{overflow:hidden}.sheet::after{content:"";position:absolute;inset:6px;border:1px solid #9c806844;pointer-events:none}
+.sheet::before,.flap::after,.read-paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.48;background:repeating-linear-gradient(5deg,#ad987619 0 1px,transparent 1px 4px)}
+.flap{transform-origin:50% 0;transform:rotateX(var(--flap,0deg)) translateZ(2px);clip-path:polygon(0 0,100% 0,100% 24%,53% 70%,48% 70%,0 24%);background:linear-gradient(162deg,#f8efd9,#deccb4)}
+.seal{position:absolute;left:calc(50% - 10px);top:50%;width:20px;height:20px;transform:translateZ(5px);border-radius:43% 52% 47% 50%;display:grid;place-items:center;font-size:11px;color:#f4deca;background:radial-gradient(at 41% 26%,#c47358,#8e302b 80%);box-shadow:0 2px 3px #41322361;opacity:var(--seal,1)}
+.back-strip{inset:9% 4%;transform-origin:50% 0;transform:rotateX(var(--rise,0deg)) translateZ(-1px);background:#eee3d3;opacity:var(--letter-rise,0)}
+.crease{position:absolute;left:0;right:0;top:35%;height:1px;background:#8c715d43}
+#letter{inset:-9px -12px;z-index:10;pointer-events:auto;cursor:grab}
+#scene[data-front="false"] #letter:focus-visible{z-index:12}
+#foldSpot{position:absolute;inset:0}
+#note{position:absolute;left:53px;top:303px;z-index:8;width:284px;min-height:178px;max-height:268px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:19px 22px 15px;transform-origin:50% 8%;transform:translateY(var(--noteY,65px)) rotateX(var(--noteR,-70deg)) scale(var(--noteS,.82));transform-style:preserve-3d;opacity:var(--noteA,0);scrollbar-width:thin;pointer-events:none}
+#note.live{pointer-events:auto}
+.read-paper{position:absolute;inset:0;border:1px solid #9b866b77;background:radial-gradient(ellipse at top left,#fffdf5,#f4e8d7);box-shadow:0 11px 26px #44331e32;z-index:-1}
+.read-paper::before{content:"";position:absolute;inset:7px;border:1px solid #8b77603d}
+#note h2{font-size:21px;font-weight:400;margin:1px 0 7px;font-family:"Kaiti SC",KaiTi,STKaiti,"Songti SC",serif;letter-spacing:.04em;color:#533a31}
+#note p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.75}
+.endline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#796152;margin-top:10px}
+#pledge{position:relative;border:1px solid #ae6157;border-radius:50%;width:32px;height:32px;color:var(--vermilion);font-size:13px}
+#pledge[aria-pressed="true"]{background:#ab4c3a;color:#f9ecdf;transform:rotate(-8deg)}
+#reset{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));right:max(19px,env(safe-area-inset-right));z-index:10;background:transparent;border:0;color:#6f5e53;padding:9px 6px;font-size:12px;letter-spacing:.12em}
+#reset:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#frost{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:6;mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+@media(max-height:500px){.titles{top:3%}.titles h1{font-size:25px}.title-over,.title-mark{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<main id="scene" aria-label="霜枝来信，互动绘本" data-plucked="false" data-branch="false" data-front="false" data-read="false">
+<div id="plate" aria-hidden="true"></div>
+<header class="titles"><p class="title-over">A LETTER IN THE FROST</p><h1>霜枝来信</h1><div class="title-mark"></div></header>
+<div id="viewport"><div id="world">
+<img class="tree" id="tree" src="tree-without-fruit.webp" alt="白纸上的银灰水晶树" draggable="false">
+<canvas id="branchImg" width="780" height="1320" aria-hidden="true"></canvas>
+<canvas id="debris" width="780" height="1320" aria-hidden="true"></canvas>
+<canvas id="frost" width="780" height="1320" aria-hidden="true"></canvas>
+<button id="fruit" class="object" aria-label="摘下枝头的红果"><img alt="" class="fruit-picture" src="fruit.webp" draggable="false"></button>
+<button id="branch" class="object" aria-label="拨开霜枝" hidden><span class="frostTouch"></span></button>
+<div id="letterPane" hidden>
+<div class="letter-depth" aria-hidden="true"><div class="back-strip"><i class="crease"></i></div><div class="sheet"></div><div class="flap"></div><span class="seal">霜</span></div>
+<button id="letter" class="object" aria-label="抽出藏在霜枝间的信" hidden><span id="foldSpot"></span></button>
+</div>
+<article id="note" aria-labelledby="recipient" hidden><div class="read-paper" aria-hidden="true"></div><h2 id="recipient"></h2><p id="message"></p><div class="endline"><span id="sign"></span><button class="object" id="pledge" aria-label="按下朱砂印" aria-pressed="false">愿</button></div></article>
+</div></div>
+<button id="reset" hidden>重读</button><span class="sr" role="status" id="announce">枝头有一颗红果。</span>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), [S,W,V,T,B,L,F,N]=['scene','world','viewport','tree','branch','letter','fruit','note'].map($);
+const ink=$('branchImg').getContext('2d'), fleck=$('debris').getContext('2d'), fog=$('frost').getContext('2d');
+const brief=matchMedia('(prefers-reduced-motion: reduce)');
+let phase=0,bend=0,pull=0,fold=0,grab,scale=1,plucked=false,fx=0,fy=0,glints=[],anim=0,frostr=0;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const css=(e,o)=>{for(const [k,v] of Object.entries(o))e.style.setProperty('--'+k,v)};
+const tell=t=>$('announce').textContent=t;
+const crystal=new Image(), flake=new Image();
+crystal.src='crystal-bough.webp';flake.src='fruit.webp';
+const anchor={x:69,y:328,w:356,h:155};
+const cleanText=(x,l)=>typeof x==='string'?[...x.trim()].slice(0,l).join(''):'';
+let cfg={};try{const raw=new URLSearchParams(location.hash.slice(1)).get('card');if(raw&&raw.length<4000)cfg=JSON.parse(raw)||{}}catch{}
+$('recipient').textContent=cleanText(cfg.n,20)?'给 '+cleanText(cfg.n,20)+'：':'给亲爱的你：';
+$('message').textContent=cleanText(cfg.m,360)||'雪停以后，最先亮起来的是树枝。\n我把那一点光折进信里，想留给你。\n\n愿你每次走了很远的路，回头时，都还有一扇窗为你亮着。圣诞快乐。';
+$('sign').textContent=cleanText(cfg.f,20)||'写在冬夜';
+function size(){const w=S.clientWidth,h=S.clientHeight;scale=Math.min(w/390,h/660,1.45);css(V,{fit:scale});}
+addEventListener('resize',size);size();
+function motion(){if(!anim)anim=requestAnimationFrame(frame)}
+function burst(count,x,y){if(brief.matches)return;for(let i=0;i<count;i++){const k=Math.random();glints.push({x:x+(Math.random()-.5)*22,y:y+Math.random()*15,dx:(Math.random()-.5)*.8,dy:.1+Math.random(),a:.45+.55*k,r:.45+1.1*k})}motion()}
+function frame(){
+ anim=0;fleck.setTransform(2,0,0,2,0,0);fleck.clearRect(0,0,390,660);
+ for(let i=glints.length-1;i>=0;i--){const p=glints[i];p.x+=p.dx;p.y+=p.dy;p.dy+=.005;p.a-=.024;if(p.a<=0){glints.splice(i,1);continue}
+ fleck.fillStyle='rgba(235,223,204,'+p.a*.86+')';fleck.beginPath();fleck.ellipse(p.x,p.y,p.r*1.5,p.r,.5,0,Math.PI*2);fleck.fill();fleck.fillStyle='rgba(255,252,244,'+p.a+')';fleck.fillRect(p.x+.35,p.y-.5,p.r,p.r)}
+ if(glints.length)motion();
+}
+function drawBranch(){
+ ink.setTransform(2,0,0,2,0,0);ink.clearRect(0,0,390,660);if(!crystal.complete||!crystal.naturalWidth)return;
+ const {x,y,w,h}=anchor; const nw=crystal.naturalWidth,nh=crystal.naturalHeight,slices=72;
+ const amount=bend<0?bend*.35:bend;
+ for(let q=0;q<slices;q++){
+  const u=q/slices,d=(1-u)**1.46;
+  const yoff=(116*d+21*Math.sin(u*Math.PI))*amount;
+  const xoff=(-22*d+6*Math.sin(u*Math.PI))*amount;
+  ink.drawImage(crystal,u*nw,0,nw/slices+1.4,nh,x+u*w+xoff,y+yoff,w/slices+1.25,h);
+ }
+}
+crystal.onload=drawBranch;
+function drawFog(){
+ fog.setTransform(2,0,0,2,0,0);fog.clearRect(0,0,390,660);
+ if(plucked)return;
+ const g=fog.createRadialGradient(192,238,125+frostr*70,192,254,286+frostr*110);
+ g.addColorStop(0,'rgba(255,250,244,0)');g.addColorStop(1,'rgba(255,250,244,'+(.57-.42*frostr)+')');
+ fog.fillStyle=g;fog.fillRect(0,0,390,660);
+}
+function render(){
+ const pl=pull, fo=fold;
+ const c=1+clamp(bend*.15+pl*.30+fo*.55)*(brief.matches?0:.085);
+ css(W,{camera:c,camx:0+'px',camy:-fo*6+'px'});
+ const useAttach=plucked&&!grabFruit();
+ let dx=fx,dy=fy;
+ if(useAttach){dx=lerp(fx,-36,.94)+bend*-10;dy=lerp(fy,241,.94)+bend*105}
+ css(F,{fx:dx+'px',fy:dy+'px'});
+ F.style.opacity=phase===4?.87:1;
+ css($('letterPane'),{lx:(24*pl)+'px',ly:(-108*pl)+'px',ls:1+.63*pl,lr:(-11+11*pl)+'deg',
+ letterx:(31-23*pl+fo*24)+'deg',flap:(-fo*166)+'deg',rise:(-fo*70)+'deg',
+ seal:1-fo,'letter-rise':fo});
+ const n=clamp((fo-.14)/.82);
+ css(N,{noteY:(65-65*n)+'px',noteR:(-70+70*n)+'deg',noteS:.82+.18*n,noteA:n**1.45});
+ N.classList.toggle('live',phase===4);
+ $('letterPane').style.clipPath=phase===1?'inset(0 0 '+(80-70*clamp(bend/.82))+'% 0)':'none'; S.dataset.front=String(pl>.26);S.dataset.read=String(fo>.72);
+ drawBranch();
+}
+function grabFruit(){return grab&&grab.kind==='fruit'}
+function go(next){
+ phase=next;
+ S.dataset.plucked=String(plucked);S.dataset.branch=String(next>=2);
+ F.dataset.plucked=String(plucked);F.tabIndex=plucked?-1:0;if(plucked)F.setAttribute('aria-hidden','true');else F.removeAttribute('aria-hidden');
+ B.hidden=!plucked||next>=2;$('letterPane').hidden=!plucked;L.hidden=next<2||next>=4;
+ L.setAttribute('aria-label',next===3?'掀开蜡封信页':'抽出藏在霜枝间的信');
+ N.hidden=next<3;$('reset').hidden=next!==4;
+ if(next===4)tell('给你的信已经展开，可以读信或在纸角按一个朱砂印。');
+ if(next===3)tell('信已经取出，向上掀开印着朱砂的折页。');
+ if(next===2)tell('枝后露出一截信角。');if(next===1)tell('红果落在近处的霜枝上。');
+ render();drawFog();
+}
+function pluck(){if(plucked)return;plucked=true;T.src='tree-without-fruit.webp';burst(14,195,209);go(1)}
+function branchDone(){bend=.82;burst(20,151,425);go(2)}
+function pullDone(){pull=1;go(3)}
+function foldDone(){pull=1;fold=1;go(4);if(N.scrollTop)N.scrollTop=0}
+function wire(el,kind){
+ let ignoreUntil=0;
+ const allowed=()=>kind==='fruit'?phase===0:kind==='branch'?phase===1:phase===2||phase===3;
+ el.addEventListener('pointerdown',e=>{
+  if(!allowed()||grab||e.button!==0)return;
+  grab={id:e.pointerId,kind,x:e.clientX,y:e.clientY,bd:bend,p:pull,f:fold,moved:false,phase};
+  el.setPointerCapture(e.pointerId);W.classList.add('hand');
+ });
+ el.addEventListener('pointermove',e=>{
+  const g=grab;if(!g||g.id!==e.pointerId||g.kind!==kind)return;
+  const dx=(e.clientX-g.x)/scale,dy=(e.clientY-g.y)/scale;
+  if(!g.moved&&Math.hypot(dx,dy)<5)return;
+  g.moved=true;
+  if(kind==='fruit'){fx=clamp(dx,-140,140);fy=clamp(dy,-35,213);T.src='tree-without-fruit.webp';frostr=clamp(Math.hypot(dx,dy)/50);drawFog()}
+  else if(kind==='branch'){const q=dy>=0?dy+Math.abs(dx)*.53:Math.max(-28,dy)+Math.abs(dx)*.57;const last=bend;bend=clamp(g.bd+q/93,-.2,1);if(last<.44&&bend>=.44)burst(13,132,415)}
+  else if(g.phase===2){pull=clamp(g.p+(-dy+Math.max(0,dx)*.37)/107)}
+  else {fold=clamp(g.f+(-dy+Math.abs(dx)*.44)/100)}
+  render();
+ });
+ function release(e,finished){
+  const g=grab;if(!g||g.id!==e.pointerId||g.kind!==kind)return;
+  grab=null;W.classList.remove('hand');
+  if(!g.moved)return;
+  ignoreUntil=performance.now()+260;
+  if(kind==='fruit'){if(finished&&Math.hypot(fx,fy)>21)pluck();else{fx=fy=0;T.src='tree-without-fruit.webp';render()}}
+  if(kind==='branch'&&finished&&bend>.58)branchDone();
+  if(kind==='letter'&&finished){if(g.phase===2&&pull>.78)pullDone();else if(g.phase===3&&fold>.82)foldDone()}
+ }
+ el.addEventListener('pointerup',e=>release(e,true));el.addEventListener('pointercancel',e=>release(e,false));el.addEventListener('lostpointercapture',e=>release(e,false));
+ el.addEventListener('click',e=>{if(!allowed()||(e.detail&&performance.now()<ignoreUntil))return;
+  if(kind==='fruit')pluck();else if(kind==='branch')branchDone();else if(phase===2){pullDone();if(!e.detail)L.focus({preventScroll:true})}else{foldDone();if(!e.detail)$('pledge').focus({preventScroll:true})}
+  if(!e.detail&&kind==='fruit')B.focus({preventScroll:true});if(!e.detail&&kind==='branch')L.focus({preventScroll:true});
+ });
+}
+wire(F,'fruit');wire(B,'branch');wire(L,'letter');
+$('pledge').addEventListener('click',()=>{if($('pledge').getAttribute('aria-pressed')==='true')return;$('pledge').setAttribute('aria-pressed','true');burst(12,261,444);tell('在纸角盖了一枚朱砂印。')});
+$('reset').onclick=()=>{grab=null;plucked=false;bend=pull=fold=fx=fy=frostr=0;glints=[];T.src='tree-without-fruit.webp';$('pledge').setAttribute('aria-pressed','false');go(0);tell('枝头有一颗红果。')};
+let exploring=null;
+S.addEventListener('pointerdown',e=>{if(e.target.closest('button,article'))return;exploring={id:e.pointerId,x:e.clientX,y:e.clientY};});
+S.addEventListener('pointermove',e=>{if(plucked||!exploring||exploring.id!==e.pointerId||!e.buttons)return;
+ const d=Math.hypot(e.clientX-exploring.x,e.clientY-exploring.y);frostr=Math.max(frostr,clamp(d/120));drawFog();});
+S.addEventListener('pointerup',e=>{if(exploring?.id===e.pointerId){exploring=null;if(plucked&&!S.dataset.read.includes('true')&&e.target===S){const r=V.getBoundingClientRect();burst(4,(e.clientX-r.left)/scale,(e.clientY-r.top)/scale)}}});
+S.addEventListener('pointercancel',()=>{exploring=null});
+go(0);
+})();</script></body></html>
