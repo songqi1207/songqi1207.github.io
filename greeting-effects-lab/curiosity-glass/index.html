@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20191a">
+<title>做一扇彩玻璃窗 · 贺卡实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ivory:#f7e5c6;--dim:#d6bea3;--gold:#e5b477}
+body{margin:0;min-height:100vh;color:var(--ivory);background:radial-gradient(ellipse at 48% 25%,#513c36,transparent 65%),#20191a;font-family:system-ui,sans-serif}
+main{width:min(100% - 28px,490px);margin:auto;padding:17px 0 30px}
+a{color:var(--dim);font-size:13px;text-decoration:none}
+header{margin:16px 0 15px;text-align:center}
+header small{letter-spacing:.27em;color:var(--gold);font-size:10px}
+h1{margin:7px 0 8px;font:600 clamp(26px,8vw,43px)/1.2 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.055em}
+header p{margin:0;color:var(--dim);font-size:13px}
+.scene{position:relative;isolation:isolate;aspect-ratio:420/410;border:1px solid #a27550;border-radius:120px 120px 10px 10px/65px 65px 10px 10px;overflow:hidden;background:#4f3430;box-shadow:0 18px 55px #100b0caa,0 0 0 4px #2b201d}
+.stage{position:absolute;inset:0;width:100%;height:100%}
+.stage .pane-fill{opacity:0;transition:opacity .36s}
+.stage .pane-fill.present{opacity:.96}
+.stage .projection{opacity:0;transition:opacity .6s}
+.stage .projection.live{opacity:1}
+.stage .stars{animation:breath 3s ease-in-out infinite alternate}
+@keyframes breath{to{opacity:.44}}
+.slot{padding:0;position:absolute;border:1px solid #f4c68042;background:transparent;color:#f7dd9dbb;font-size:19px;left:calc(var(--x)*100%/420);top:calc(var(--y)*100%/410);width:calc(76*100%/420);height:calc(68*100%/410);touch-action:none;cursor:pointer}
+.slot:focus-visible,.slot.target{outline:2px solid #ffe4ad;outline-offset:-3px}
+.slot.filled{color:transparent}
+.scene.light-stage .slot{pointer-events:none}
+.lamp{position:absolute;left:calc(var(--lamp,156)*100%/420);top:calc(57*100%/410);width:46px;height:46px;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:100%;cursor:grab;touch-action:none}
+.lamp:active{cursor:grabbing}.lamp:focus-visible{outline:2px solid #ffe4ad;outline-offset:1px}
+.panel{margin-top:16px;background:#2e2322;border:1px solid #a372514f;border-radius:12px;padding:13px 12px 11px;box-shadow:0 10px 28px #20141366}
+.step{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+.step strong{font-size:14px;letter-spacing:.06em}.step span{color:var(--gold);font:11px/1.2 system-ui;letter-spacing:.08em;white-space:nowrap}
+.hint{color:var(--dim);font-size:12px;margin:9px 0 0;line-height:1.4}
+.palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+button{font:inherit;touch-action:manipulation}
+.swatch{color:#fff4de;border:1px solid #a685655e;border-radius:8px;padding:6px 2px;background:#45352f;cursor:grab;touch-action:none;white-space:nowrap;font-size:12px}
+.swatch.selected{border-color:#f7d197;box-shadow:0 0 0 1px #f7d197 inset}.swatch:disabled{color:#c5b49a;opacity:.45;cursor:default}
+.chip{display:block;width:34px;height:23px;margin:0 auto 4px;border:1px solid #ffffff4f;border-radius:3px;background:var(--pattern),linear-gradient(140deg,var(--light),var(--ink));box-shadow:0 2px 4px #120a0a80}
+.c0{--light:#ffbd80;--ink:#a34454;--pattern:repeating-linear-gradient(35deg,#fff4 0 1px,transparent 1px 5px)}
+.c1{--light:#afe2c9;--ink:#318076;--pattern:radial-gradient(ellipse,#fffd2e 10%,transparent 20%) 0 0/7px 6px}
+.c2{--light:#f5dd92;--ink:#be7236;--pattern:repeating-radial-gradient(ellipse at 20% 70%,#fff4 0 1px,transparent 2px 5px)}
+.c3{--light:#b1c3f5;--ink:#5556a1;--pattern:repeating-linear-gradient(125deg,#fff3 0 2px,transparent 2px 6px)}
+.controls{display:flex;align-items:center;gap:10px}
+.controls label{font-size:12px;white-space:nowrap;color:var(--dim)}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:#ecc892;cursor:ew-resize}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;color:var(--dim);font-size:11px}
+#reset{padding:6px 12px;border:1px solid #a5795c96;border-radius:99px;background:transparent;color:var(--ivory);font-size:12px;min-height:34px}
+#ghost{position:fixed;z-index:9;width:44px;height:34px;border-radius:5px;border:2px solid #f3d39d;box-shadow:0 5px 15px #0005;transform:translate(-50%,-50%);pointer-events:none;background:var(--pattern),linear-gradient(120deg,var(--light),var(--ink))}
+#next{border:1px solid #b38c60;color:#ffe9bc;background:#614036;border-radius:20px;padding:6px 11px;font-size:12px;min-height:36px}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffe4ad;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← 贺卡实验室</a>
+<header><small>VITRAIL · 午后手作</small><h1>做一扇彩玻璃窗</h1><p>玻璃可以随心排列。给信留一道属于你的光。</p></header>
+<div class="scene" id="scene">
+<svg class="stage" id="stage" viewBox="0 0 420 410" aria-hidden="true">
+<defs>
+<linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#644437"/><stop offset=".59" stop-color="#9a6b4e"/><stop offset="1" stop-color="#503829"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#24344e"/><stop offset=".55" stop-color="#697a83"/><stop offset="1" stop-color="#d5a178"/></linearGradient>
+<linearGradient id="table" x2="0" y2="1"><stop stop-color="#734a35"/><stop offset=".7" stop-color="#986649"/><stop offset="1" stop-color="#4b2e27"/></linearGradient>
+<linearGradient id="wood" x2="1" y2="1"><stop stop-color="#e7b57f"/><stop offset=".46" stop-color="#674032"/><stop offset=".8" stop-color="#9b6544"/><stop offset="1" stop-color="#40251f"/></linearGradient>
+<linearGradient id="paper" x2=".35" y2="1"><stop stop-color="#dfbc87"/><stop offset="1" stop-color="#9c7354"/></linearGradient>
+<radialGradient id="moonGlow"><stop stop-color="#fff6cd"/><stop offset=".33" stop-color="#ffe1a4" stop-opacity=".93"/><stop offset="1" stop-color="#ffe1a4" stop-opacity="0"/></radialGradient>
+<radialGradient id="ambient"><stop stop-color="#f8c887" stop-opacity=".45"/><stop offset="1" stop-color="#f8c887" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade"><stop offset=".4" stop-color="#382523" stop-opacity="0"/><stop offset="1" stop-color="#2a1718" stop-opacity=".6"/></radialGradient>
+<pattern id="wallpaper" width="23" height="34" patternUnits="userSpaceOnUse"><path d="M11 0L1 17l10 17 11-17z" fill="none" stroke="#f3c491" stroke-opacity=".15"/><path d="M11 13l2 4-2 4-2-4z" fill="#e3aa75" opacity=".2"/></pattern>
+<pattern id="grain" width="120" height="31" patternUnits="userSpaceOnUse"><path d="M-2 11C33 14 60 7 122 12M-4 16C45 22 59 12 122 18M-3 25C22 21 59 29 124 25M-5 2C22 6 73 0 123 4" stroke="#ffdb9d" opacity=".23" fill="none" stroke-width=".55"/></pattern>
+<clipPath id="outside"><rect x="124" y="37" width="172" height="186" rx="65"/></clipPath>
+<filter id="soft" x="-55%" y="-60%" width="210%" height="220%"><feGaussianBlur stdDeviation="3.8"/></filter>
+<filter id="texture" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="2" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .95 0 0 0 0 .8 0 0 0 0 .57 1 0 0 0 -.42"/></filter>
+<clipPath id="noteClip"><path d="M141 314L283 309l22 69-181 2z"/></clipPath>
+</defs>
+<rect width="420" height="410" fill="url(#wall)"/><rect width="420" height="281" fill="url(#wallpaper)"/><ellipse cx="210" cy="172" rx="220" ry="165" fill="url(#ambient)"/>
+<path d="M0 242H420V274H0Z" fill="#47332c"/><path d="M0 244H420V250H0Z" fill="#ad7952"/><path d="M0 253H420V257H0Z" fill="#d1a676" opacity=".22"/>
+<rect x="115" y="29" width="190" height="204" rx="74" fill="#382522" stroke="#2a1c1e" stroke-width="12" opacity=".84"/>
+<rect x="120" y="33" width="180" height="199" rx="72" fill="url(#wood)" stroke="#e5af7c" stroke-opacity=".48" stroke-width="1"/>
+<g clip-path="url(#outside)">
+<rect x="124" y="32" width="172" height="202" fill="url(#sky)"/>
+<g class="stars" fill="#fff1cd"><path d="M190 59h4m-2-2v4m61 4h6m-3-3v6m22-18h6m-3-3v6M165 93h6m-3-3v6m65-19h8m-4-4v8" stroke="#fff1cd" stroke-width=".6"/><circle cx="208" cy="50" r="1.3"/><circle cx="268" cy="91" r=".8"/><circle cx="199" cy="92" r=".8"/></g>
+<path d="M115 154Q142 116 165 151q32-37 55-16 27-32 51-7 22-17 36 7v88H115Z" fill="#55656c"/>
+<path d="M115 169q42-17 67 0 31-32 67-12 28-17 57 1v65H115Z" fill="#3e5155"/>
+<g fill="#34434a"><path d="M128 183l7-29 6 29 6-10 4 16 9-36 8 36 9-13 4 12 7-29 8 32 9-12 6 11 10-40 8 39 8-19 7 20 13-31 7 31 10-18 7 16 9-32 8 34 9-17v37H126z"/></g>
+<path d="M124 201q71-28 102-4 23 15 72 1v23H124z" fill="#e5cbbb" opacity=".68"/>
+<g fill="#5b4b4d"><path d="M129 192l20-19 19 17v22h-39zM244 194l13-16 15 14v18h-28zM275 197l12-13 16 14v15h-28z"/></g>
+<g fill="#ffd891"><path d="M144 193h7v7h-7zm110 0h5v6h-5zm35 6h5v5h-5z"/></g>
+<g id="orb"><circle cy="57" r="25" fill="url(#moonGlow)" opacity=".66"/><circle cy="57" r="8.3" fill="url(#moonGlow)"/><circle cy="57" r="4" fill="#fff6d2"/></g>
+<g id="paneArt"></g>
+</g>
+<path d="M126 80H294M126 151H294M209 80V224" fill="none" stroke="#301f20" stroke-width="7"/><path d="M126 78H294M126 149H294M208 80V224" fill="none" stroke="#bf8a5b" stroke-width="1.25"/>
+<rect x="125" y="39" width="170" height="189" rx="66" fill="none" stroke="#49312b" stroke-width="2.8"/><path d="M111 223h198l-10 12H119z" fill="url(#wood)" stroke="#dfad79" stroke-opacity=".52"/>
+<path d="M47 121q6-33-5-69M47 116q-14-8-20-27m18 10q9-7 16-22m309 57q-10-44-4-72m5 66q11-9 18-28m-20 13q-11-5-17-19" fill="none" stroke="#b99467" stroke-opacity=".58" stroke-width="1.2"/>
+<g fill="#b29b67" opacity=".67"><path d="M30 92q-12-5-9-16 10 1 9 16zm15-12q-13-6-10-18 11 4 10 18zm10 13q-3-15 10-22 4 13-10 22zm308 14q-15-4-15-15 10 0 15 15zm14 9q0-12 12-16 2 11-12 16zm-11-33q-11-7-5-18 8 7 5 18z"/></g>
+<rect y="275" width="420" height="135" fill="url(#table)"/><path d="M0 275H420" stroke="#ca9567" stroke-width="2"/>
+<rect y="272" width="420" height="138" fill="url(#grain)"/>
+<path d="M140 318l144-7 27 71-192 4z" fill="#291a18" opacity=".62" filter="url(#soft)"/>
+<path d="M141 314L283 309l22 69-181 2z" fill="url(#paper)" stroke="#ffe9b0" stroke-opacity=".5"/>
+<g transform="skewX(-4)" opacity=".29" fill="none" stroke="#674133" stroke-width=".65"><path d="M172 323h93l19 45H155z"/><path d="M175 327h87l15 36H162z"/><path d="M201 335h37m-37 24h38"/></g>
+<g id="projection" class="projection" style="mix-blend-mode:screen"><g id="air" opacity=".4"></g><g id="spill"></g></g>
+<g clip-path="url(#noteClip)"><text id="secret" x="215" y="353" text-anchor="middle" font-size="14" font-family="STSong,Songti SC,serif" font-weight="700" letter-spacing="2" fill="#46241c" opacity="0">愿温柔的光，照到你</text><text id="signature" x="215" y="365" text-anchor="middle" font-size="6.5" letter-spacing="2.6" fill="#66382d" opacity="0">VITRAIL · A LITTLE LIGHT</text></g>
+<g transform="translate(349 320)">
+<ellipse cx="0" cy="34" rx="28" ry="10" fill="#301c1b" opacity=".41" filter="url(#soft)"/><ellipse cx="0" cy="26" rx="25" ry="8" fill="#a8785c" stroke="#caa17b" stroke-width=".6"/>
+<path d="M13 0q23-4 15 11-4 7-14 4" fill="none" stroke="#ae8267" stroke-width="3.4"/><path d="M-18-4q-2 28 16 29Q17 25 19-4" fill="#b4876a" stroke="#eac198" stroke-width=".56"/><ellipse cy="-4" rx="18.5" ry="6" fill="#e3b996"/><ellipse cy="-3" rx="15.7" ry="4.6" fill="#553425"/><path d="M-6-5q10-2 10 2" stroke="#ab7858" fill="none"/>
+</g>
+<g transform="translate(64 340) rotate(-22)"><path d="M-7 26Q5 3 2-25M-2 15q-12-4-16-16M-3 12q13-9 17-17M-1 6q-11-8-11-17m12 9q5-10 13-13" stroke="#a99a67" stroke-width="1.6" fill="none"/><g fill="#dbac73"><circle cx="-18" cy="-1" r="2.6"/><circle cx="14" cy="-5" r="2.4"/><circle cx="-12" cy="-11" r="1.6"/><circle cx="13" cy="-15" r="2"/><circle cx="2" cy="-25" r="2.2"/></g></g>
+<rect width="420" height="410" fill="url(#shade)" pointer-events="none"/>
+<rect width="420" height="410" filter="url(#texture)" opacity=".18" style="mix-blend-mode:soft-light" pointer-events="none"/>
+</svg>
+<button class="slot" aria-label="左上空窗格" data-i="0" style="--x:129;--y:82">＋</button>
+<button class="slot" aria-label="右上空窗格" data-i="1" style="--x:213;--y:82">＋</button>
+<button class="slot" aria-label="左下空窗格" data-i="2" style="--x:129;--y:154">＋</button>
+<button class="slot" aria-label="右下空窗格" data-i="3" style="--x:213;--y:154">＋</button>
+<button id="lamp" class="lamp" title="拖动窗外的光" aria-label="移动窗外的光" hidden></button>
+</div>
+<div class="panel">
+<div class="step"><strong id="step">拼上四块彩色玻璃</strong><span id="count">01 拼窗 · 0/4</span></div>
+<div class="palette" id="palette">
+<button class="swatch c0" data-i="0" aria-pressed="false"><span class="chip"></span>蔷薇</button>
+<button class="swatch c1" data-i="1" aria-pressed="false"><span class="chip"></span>苔绿</button>
+<button class="swatch c2" data-i="2" aria-pressed="false"><span class="chip"></span>琥珀</button>
+<button class="swatch c3" data-i="3" aria-pressed="false"><span class="chip"></span>鸢尾</button>
+</div>
+<button id="next" hidden>让光照进来</button>
+<div id="controls" class="controls" hidden><label for="lightRange">移光</label><input type="range" id="lightRange" min="143" max="277" value="151" aria-label="移动室外星光"></div>
+<p id="hint" class="hint" role="status">拖玻璃进窗框，或点一块玻璃再点空窗格。</p>
+</div>
+<footer><span>不需要相册、摄像头或麦克风</span><button id="reset">重新来过</button></footer>
+</main>
+<div id="ghost" hidden></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], scene=$('#scene'), stage=$('#stage'), orb=$('#orb'), projection=$('#projection'), paneArt=$('#paneArt'), air=$('#air'), spill=$('#spill');
+const slots=all('.slot'), pieces=all('.swatch'), count=$('#count'), step=$('#step'), hint=$('#hint'), controls=$('#controls'), next=$('#next'), lamp=$('#lamp'), lightRange=$('#lightRange'), ghost=$('#ghost'), secret=$('#secret'), signature=$('#signature');
+const paint=[
+ {name:'蔷薇', base:'#b45364', high:'#ffbf9b', cast:'#ff757d', type:'lines'},
+ {name:'苔绿', base:'#358a77', high:'#bef2cc', cast:'#7fffd0', type:'dots'},
+ {name:'琥珀', base:'#ca8340', high:'#fbe6a1', cast:'#ffc45d', type:'waves'},
+ {name:'鸢尾', base:'#5c5d9e', high:'#b5cdf8', cast:'#a6a8ff', type:'reeds'}
+];
+const positions=[[129,82],[213,82],[129,154],[213,154]], placeNames=['左上','右上','左下','右下'], ns='http://www.w3.org/2000/svg';
+const defs=stage.querySelector('defs');
+function svg(tag,attrs={},parent){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(parent)parent.append(e);return e}
+for(const [i,p] of paint.entries()){
+ const g=svg('linearGradient',{id:'g'+i,x1:'0%',y1:'0%',x2:'87%',y2:'92%'},defs);
+ svg('stop',{'stop-color':p.high},g);svg('stop',{offset:'.53','stop-color':p.base},g);svg('stop',{offset:'1','stop-color':p.high,'stop-opacity':'.58'},g);
+ const t=svg('pattern',{id:'t'+i,width:17,height:18,patternUnits:'userSpaceOnUse'},defs);
+ if(i===1){for(const [x,y,r] of [[0,2,2],[8,8,3],[14,15,2]])svg('circle',{cx:x,cy:y,r,fill:'none',stroke:p.high,'stroke-width':'.65',opacity:'.66'},t)}
+ else {svg('path',{d:i===0?'M-8 9l17-18m-9 27L17 0m-8 27L26 9':i===2?'M-1 3Q4-1 8 3t11 0M-1 12q5-4 9 0t11 0':'M3-3L8 21m4-24 5 24',stroke:p.high,fill:'none','stroke-width':i===3?'.85':'.65',opacity:'.62'},t)}
+}
+const layer=positions.map(([x,y],i)=>{
+ const p=svg('g',{class:'pane-fill'},paneArt), pane=svg('rect',{x,y,width:76,height:68},p), texture=svg('rect',{x,y,width:76,height:68},p), gleam=svg('path',{d:`M${x+7} ${y+51}l42-45h7l-45 46z`,fill:'#ffeed3',opacity:'.25'},p);
+ const seam=svg('path',{d:`M${x+6} ${y+6}h64v56h-64z`,fill:'none',stroke:'#ffeab7','stroke-width':'.8',opacity:'.43'},p);
+ const fog=svg('polygon',{opacity:'.42',filter:'url(#soft)'},air);
+ const beam=svg('polygon',{opacity:'.44',filter:'url(#soft)'},spill), tile=svg('polygon',{opacity:'.44'},spill), etch=svg('polygon',{opacity:'.32'},spill);
+ return {p,pane,texture,gleam,seam,fog,beam,tile,etch};
+});
+let assignment=[-1,-1,-1,-1], selected=-1, phase='assemble', revealed=false, light=151, drag=null;
+const set=(el,key,v)=>el.setAttribute(key,v);
+const filled=()=>assignment.filter(v=>v>=0).length;
+function draw(){
+ orb.setAttribute('transform',`translate(${light} 0)`);scene.style.setProperty('--lamp',light);
+ lightRange.value=light;
+ const center=208-(light-210)*2.02;
+ assignment.forEach((c,i)=>{
+ const s=layer[i];s.p.classList.toggle('present',c>=0);
+ if(c<0)return;
+ const p=paint[c];
+ set(s.pane,'fill',`url(#g${c})`);set(s.texture,'fill',`url(#t${c})`);
+ const off=(i%2-.5)*49, base=i>=2?348:312;
+ const x=center+off, y=base+(Math.abs(light-210)/10);
+ const points=`${x-31},${y-15} ${x+26},${y-24} ${x+52},${y+18} ${x-21},${y+29}`;
+ const [px,py]=positions[i];
+ set(s.fog,'points',`${px+6},${py+9} ${px+66},${py+18} ${x+29},${y+3} ${x-23},${y+18}`);
+ [s.beam,s.tile,s.etch].forEach(o=>set(o,'points',points));
+ [s.fog,s.beam,s.tile].forEach(o=>set(o,'fill',p.cast));set(s.etch,'fill',`url(#t${c})`);
+ });
+ if(phase==='light'){
+ const hit=Math.abs(center-215)<31;
+ if(hit&&!revealed){revealed=true;step.textContent='窗里的信亮了';count.textContent='03 读信';hint.textContent='愿温柔的光，照到你。再移一点，看看颜色是怎样散开的。';}
+ const opacity=hit?1:revealed?.55:0;
+ set(secret,'opacity',opacity);set(signature,'opacity',opacity*.89);
+ }
+}
+function refresh(){
+ const n=filled();
+ slots.forEach((s,i)=>{const c=assignment[i];s.classList.toggle('filled',c>=0);s.setAttribute('aria-label',placeNames[i]+(c>=0?'：'+paint[c].name+'（可取下）':'空窗格'));s.disabled=phase!=='assemble'});
+ pieces.forEach((b,i)=>{b.disabled=assignment.includes(i);b.classList.toggle('selected',selected===i);b.setAttribute('aria-pressed',selected===i)});
+ if(phase==='assemble'){
+   count.textContent=`01 拼窗 · ${n}/4`;
+   next.hidden=n!==4;
+   if(n===4){step.textContent='彩窗拼好了';hint.textContent='满意就照进光，也可以点一块玻璃取下来重排。'}
+   else{step.textContent='拼上四块彩色玻璃';hint.textContent=selected>=0?`选了${paint[selected].name}，点一个空窗格。`:'拖玻璃进窗框，或点一块玻璃再点空窗格。'}
+ }
+ draw();
+}
+function install(i,c){if(assignment[i]>=0||c<0||assignment.includes(c)||phase!=='assemble')return false;assignment[i]=c;selected=-1;refresh();return true;}
+function pointerTarget(x,y){return document.elementFromPoint(x,y)?.closest('.slot')??null;}
+function tapButton(btn,fn){
+ let start=null,last=-1e6;
+ btn.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')start={id:e.pointerId,x:e.clientX,y:e.clientY}});
+ btn.addEventListener('pointercancel',()=>start=null);
+ btn.addEventListener('pointerup',e=>{
+  if(start?.id===e.pointerId&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<13){last=performance.now();fn();}
+  start=null;
+ });
+ btn.addEventListener('click',e=>{if(!e.detail||performance.now()-last>500)fn();});
+}
+let blockClick=-1;
+pieces.forEach((b,i)=>{
+ tapButton(b,()=>{if(blockClick===i||drag?.active)return;selected=selected===i?-1:i;refresh()});
+ b.addEventListener('pointerdown',e=>{if(e.button!==0||b.disabled||drag)return;blockClick=-1;drag={id:e.pointerId,c:i,x:e.clientX,y:e.clientY,active:false};b.setPointerCapture(e.pointerId);});
+ b.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return;
+   if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){drag.active=true;ghost.hidden=false;ghost.className='c'+i}
+   if(!drag.active)return;
+   ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+   const s=pointerTarget(e.clientX,e.clientY);slots.forEach(el=>el.classList.toggle('target',s===el&& !el.classList.contains('filled')));
+ });
+ function finish(e,ok){
+   if(drag?.id!==e.pointerId)return;
+   if(drag.active){
+    blockClick=i;setTimeout(()=>{if(blockClick===i)blockClick=-1},70);
+    if(ok){const s=pointerTarget(e.clientX,e.clientY);if(s)install(+s.dataset.i,i)}
+   }
+   ghost.hidden=true;slots.forEach(s=>s.classList.remove('target'));drag=null;
+ }
+ b.addEventListener('pointerup',e=>finish(e,true));b.addEventListener('pointercancel',e=>finish(e,false));
+});
+slots.forEach((s,i)=>tapButton(s,()=>{
+ if(phase!=='assemble')return;
+ if(assignment[i]>=0){selected=assignment[i];assignment[i]=-1;refresh();return}
+ if(selected>=0)install(i,selected);else hint.textContent='先选一块彩玻璃，再点这个空窗格。';
+}));
+function setLight(v){light=Math.min(277,Math.max(143,v));draw()}
+tapButton(next,()=>{
+ if(filled()!==4)return;
+ phase='light';light=151;scene.classList.add('light-stage');projection.classList.add('live');lamp.hidden=false;controls.hidden=false;$('#palette').hidden=true;next.hidden=true;
+ step.textContent='把窗外的星光拖到信纸上';count.textContent='02 移光';hint.textContent='拖动窗顶的光点，或拖下面的滑杆。';refresh();lamp.focus({preventScroll:true});
+});
+let lampPointer=null;
+function moveLamp(e){const r=scene.getBoundingClientRect();setLight((e.clientX-r.left)*420/r.width);}
+lamp.addEventListener('pointerdown',e=>{if(e.button!==0)return;lampPointer=e.pointerId;lamp.setPointerCapture(e.pointerId);moveLamp(e)});
+lamp.addEventListener('pointermove',e=>{if(e.pointerId===lampPointer)moveLamp(e)});
+for(const ev of ['pointerup','pointercancel'])lamp.addEventListener(ev,()=>lampPointer=null);
+lamp.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();setLight(e.key==='Home'?143:e.key==='End'?277:light+(e.key==='ArrowLeft'?-7:7));});
+lightRange.addEventListener('input',()=>setLight(+lightRange.value));
+tapButton($('#reset'),()=>{
+ phase='assemble';assignment=[-1,-1,-1,-1];selected=-1;revealed=false;light=151;
+ scene.classList.remove('light-stage');projection.classList.remove('live');lamp.hidden=true;controls.hidden=true;$('#palette').hidden=false;set(secret,'opacity',0);set(signature,'opacity',0);refresh();
+});
+refresh();
+})();
+</script>
+</body>
+</html>
