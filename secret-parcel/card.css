@@ -11,3 +11,5 @@ footer{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;rig
 @keyframes fall{from{transform:translate(-15px,-20px)}to{transform:translate(20px,105svh)}}@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes glimmer{0%,100%{opacity:0}40%{opacity:1}}@keyframes unfold{from{opacity:0;transform:translateY(25px) scale(.75,.12);transform-origin:center bottom}to{opacity:1;transform:none}}@keyframes glow{50%{filter:drop-shadow(0 0 12px #e5ad54)}}@media(max-height:650px){.title{top:9%}.title h1{font-size:33px}.stage{inset:26% 0 8%}.letter-sheet{padding:18px 16px}.letter-body{font-size:15px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* Prevent focus or scrollIntoView in a child scene from scrolling the cinematic stage. */
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0}#card{overflow:clip}#stage{overflow:clip}
+
+.ending #replay{margin-top:auto}.ending .end-star{margin-top:5vh}.ending h2.sr{margin:0}
