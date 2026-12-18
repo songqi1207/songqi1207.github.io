@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#271713"><title>圣诞夜的魔法灯影馆</title><link rel="stylesheet" href="card.css"></head>
+<body><main id="card" data-stage="0">
+<div id="room" aria-hidden="true"></div><div id="warmth" aria-hidden="true"></div><div id="vignette"></div><canvas id="dust" aria-hidden="true"></canvas>
+<header><button id="replay" aria-label="重新播放">↻</button><div id="progress" aria-label="故事进度"></div><button id="sound" aria-label="开启声音">♫</button></header>
+<div id="copy"><p id="eyebrow">THE CHRISTMAS SHADOW ATELIER</p><h1 id="title">圣诞夜的<br>魔法灯影馆</h1><p id="dedication"></p></div>
+<button id="lantern" aria-label="点亮灯影馆"><span aria-hidden="true">✦</span></button>
+<section id="shadow" hidden><canvas id="projection" tabindex="0" role="img" aria-label="旋转立体铜片，找出真正的影子"></canvas><div id="turnCue" aria-hidden="true"><span>↶</span><span>↷</span></div><div id="shadowReward" hidden></div></section>
+<section id="memories" hidden><div id="photoMount"><img id="photo" alt="圣诞回忆"><div class="photo-glint"></div></div><div id="dots"></div></section>
+<section id="inkScene" hidden><div class="paper"><canvas id="ink" aria-label="用手指拖开颜料"></canvas><div id="inkMessage"></div></div></section>
+<article id="letter" hidden><div class="stamp">✧　CHRISTMAS SHADOW ATELIER</div><h2 id="to"></h2><p id="letterText"></p><canvas id="signature" hidden></canvas><button id="voice" hidden>▷ 听听我的声音</button><p id="from"></p></article>
+<section id="final" hidden><div class="final-shadow"><span>圣诞快乐</span><strong id="finalName"></strong></div><p id="wish"></p></section>
+<div id="bottom"><p id="hint" role="status"></p><button id="action" hidden></button></div><div id="flash" aria-hidden="true"></div>
+</main><script src="../greeting-studio/settings.js?v=2"></script><script src="../greeting-studio/client.js?v=1"></script><script src="shadow.js"></script><script src="ink.js"></script><script src="card.js"></script></body></html>

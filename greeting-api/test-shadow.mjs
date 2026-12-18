@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+import {mockEnv} from './test.mjs';
+import {readFile} from 'node:fs/promises';
+const env=mockEnv(),url='https://greeting.test',site='https://songqi1207.github.io';
+const rq=(p,method='GET',body,token)=>worker.fetch(new Request(url+p,{method,body,headers:{Origin:site,...(token?{Authorization:'Bearer '+token}:{})}}),env);
+assert.equal((await(await rq('/health')).json()).features.shadowMedia,true);
+const config={to:'测试收件人',from:'发送者',letter:'这是一封长信。'.repeat(300),wish:'圣诞快乐',handwriting:[[{x:.1,y:.3,t:10,p:.5},{x:.6,y:.4,t:200,p:.5}]]};
+const f=new FormData();f.set('data',JSON.stringify({template:'magic-shadow',config}));f.append('photo',new File([await readFile(new URL('../magic-shadow/atelier.webp',import.meta.url))],'photo.webp',{type:'image/webp'}));f.append('photo',new File([await readFile(new URL('../magic-shadow/atelier.webp',import.meta.url))],'photo2.webp',{type:'image/webp'}));f.append('voice',new File([Uint8Array.from([73,68,51,1,2,3,4,5])],'hello.mp3',{type:'audio/mpeg'}));
+const r=await rq('/cards','POST',f,env.CREATOR_KEY);assert.equal(r.status,201);const a=await r.json();assert.equal(a.config.letter,config.letter);assert.equal(a.config.photos.length,2);assert.equal(a.config.handwriting[0][1].t,200);assert.equal((await rq(new URL(a.config.photos[0]).pathname)).headers.get('content-type'),'image/webp');const b=await(await rq('/cards/'+a.id)).json();assert.deepEqual(b.config,a.config);assert.equal(b.editToken,undefined);const f2=new FormData();f2.set('data',JSON.stringify({template:'magic-shadow',config:{...a.config,to:'修改姓名'}}));const edit=await rq('/cards/'+a.id,'PUT',f2,a.editToken);assert.equal(edit.status,200);assert.equal((await edit.json()).id,a.id);assert.equal((await rq('/cards/'+a.id,'DELETE',undefined,a.editToken)).status,200);assert.equal((await rq('/cards/'+a.id)).status,404);console.log('Shadow template: health feature, long letter, 2 real webp photos, audio header, signature, public read, same ID edit and revoke pass');
