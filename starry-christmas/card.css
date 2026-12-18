@@ -10,3 +10,44 @@
 #envelope{position:absolute;z-index:1;top:52%;left:50%;width:min(78vw,370px);aspect-ratio:1.5;transform:translate(-50%,-50%) rotate(-5deg);background:linear-gradient(145deg,#4e557d,#7779a2 55%,#30365e);border:1px solid #d8cfed99;box-shadow:0 16px 55px #0008,0 0 55px #9082b85b;border-radius:4px;overflow:hidden;pointer-events:none}#envelope:before,#envelope:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,53% 50%,0 100%);background:linear-gradient(130deg,#8f8caf,#545a85);border:1px solid #fff3}#envelope:after{clip-path:polygon(100% 0,48% 50%,100% 100%);background:linear-gradient(230deg,#8f8caf,#545a85)}.envelope-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 58%);background:linear-gradient(180deg,#b6b3d2,#77799c);z-index:2;filter:drop-shadow(0 4px 2px #0005)}#envelope span{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:9px Georgia;letter-spacing:.18em;color:#dfd6ed;z-index:3}
 #scene[data-chapter="7"] #universe{z-index:2}.target.bell{width:69px;height:71px;margin:-35px 0 0 -35px;background:center/contain no-repeat url("bell.webp");box-shadow:none;filter:drop-shadow(0 0 17px #ffdca188)}.target.bell:before{left:50%;bottom:65px}.target.bell:after{border-color:#ffdaad8a}.target.bell.done{filter:brightness(1.55) drop-shadow(0 0 18px #ffd6a8)}
 #finalWords{position:absolute;z-index:4;inset:0;pointer-events:none;color:#f5dcbb;opacity:0;transition:opacity 1.6s}#finalWords.show{opacity:.36}#finalWords strong,#finalWords span{position:absolute;left:0;right:0;text-align:center;font:600 min(19vw,86px)/1 sans-serif;top:43%;transform:translateY(-50%);text-shadow:0 0 18px #bc91f0}#finalWords span{top:56%;font-weight:500;font-size:min(13.5vw,65px)}
+
+
+/* Quiet controls, local animated cues, and continuous light between stages. */
+header button{width:44px;height:44px;background:#080f1f38;border-color:#e8e5f62e;backdrop-filter:blur(8px);font-size:20px}
+#progress{max-width:148px;gap:4px;opacity:.53}#progress i{height:1px}#progress i.done{box-shadow:0 0 5px #f6d6a1}
+#copy #english{font-size:9px;letter-spacing:.25em;opacity:.84}#scene:not([data-chapter="0"]) h1{font-size:clamp(24px,6.4vw,37px)}
+#bottom{bottom:max(16px,calc(env(safe-area-inset-bottom) + 9px))}
+#hint{font:11px/1.55 system-ui,sans-serif;letter-spacing:.1em;opacity:0;margin:0 0 6px;min-height:18px;transition:opacity .65s}
+#scene.idle-hint #hint,#scene[data-chapter="9"] #hint{opacity:.88}
+#action{min-height:44px;min-width:132px;padding:8px 16px;background:linear-gradient(145deg,#32274170,#111c32a0);border-color:#e7d0a34f;box-shadow:0 3px 14px #0003;font-size:12px;transition:transform .2s,filter .2s}
+#action:active{transform:scale(.96);filter:brightness(1.25)}
+#gestureCue{display:none;position:absolute;z-index:5;pointer-events:none}
+#scene[data-chapter="1"]:not(.engaged) #gestureCue{display:block;left:23%;top:49%;width:54%;height:25px;transform:rotate(-20deg)}
+#gestureCue i{position:absolute;left:0;top:50%;width:6px;height:6px;border-radius:50%;background:#d7ffec;box-shadow:0 0 10px 4px #b6ffecca;animation:guideGlide 2.7s ease-in-out infinite}
+#gestureCue i:nth-child(2){animation-delay:.14s;opacity:.55}#gestureCue i:nth-child(3){animation-delay:.28s;opacity:.28}
+@keyframes guideGlide{0%{left:0;opacity:0}18%{opacity:1}82%{opacity:.9}100%{left:100%;opacity:0}}
+#scene[data-chapter="7"]:not(.engaged) #gestureCue{display:block;left:38%;top:52%;width:24%;height:1px}
+#scene[data-chapter="7"] #gestureCue i{width:5px;height:5px;background:#fff0c8;box-shadow:0 0 12px 3px #e9dcff;animation:sealGuide 2.4s infinite}
+#scene[data-chapter="7"] #gestureCue i:nth-child(2){animation-name:sealGuideRight}#scene[data-chapter="7"] #gestureCue i:nth-child(3){display:none}
+@keyframes sealGuide{0%,100%{left:48%;opacity:0}45%{left:0;opacity:1}}
+@keyframes sealGuideRight{0%,100%{left:52%;opacity:0}45%{left:100%;opacity:1}}
+.target.active:after{border-color:#ffe6bd9e;box-shadow:0 0 22px #fde1b344}
+.target.active:active{filter:brightness(1.4);transform:scale(.92)}
+.target.done.bell:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #ffdfa7;animation:bellEcho .85s ease-out both}
+@keyframes bellEcho{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(1.85)}}
+#planet{box-shadow:0 0 28px #90a1ff66,inset 0 0 26px #dae6ff44,0 0 100px #8372dc44}
+#planet:before{content:"";position:absolute;inset:-6%;border:1px solid #eedbff30;border-radius:50%;box-shadow:0 0 21px #bba1fc22;pointer-events:none;animation:planetPulse 3s ease-in-out infinite}
+@keyframes planetPulse{50%{transform:scale(1.07);opacity:.45}}
+#flash.go{animation:flashPremium 1s cubic-bezier(.23,.6,.3,1)}
+@keyframes flashPremium{0%,100%{opacity:0}38%{opacity:.7}}
+#letterScene{inset:12% 7% 16%;box-shadow:0 15px 60px #0008}
+#finalWords.show{opacity:.46}
+@media(prefers-reduced-motion:reduce){#gestureCue{display:none!important}#hint{opacity:1!important}}
+
+
+/* Reuse the existing licensed Chinese handwriting face; loaded only when the letter is shown. */
+@font-face{font-family:StarHand;src:url('../winter-snowglobe/handwriting.woff') format('woff');font-display:swap}
+.letter{background:repeating-linear-gradient(0deg,transparent 0 35px,#654e4518 35px 36px),radial-gradient(ellipse at 34% 8%,#fff8e9,#e5d6ba)}
+.letter #letterText,.letter h2,.letter #sender{font-family:StarHand,"Kaiti SC",KaiTi,serif}
+.letter #letterText{font-size:19px;line-height:36px;letter-spacing:.03em}
+.letter #sender{font-size:19px}

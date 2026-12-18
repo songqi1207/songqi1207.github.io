@@ -27,3 +27,18 @@ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{p
 #card[data-chapter="2"] .stage iframe.active{transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1)}
 #card[data-chapter="6"] .transition.flash{animation-duration:1.45s}
 @media(max-height:650px){.letter-body{font-size:18px}}
+
+
+/* Cinematic hierarchy: the artwork stays dominant; help is a quiet fallback. */
+#card header .brand{font-size:13px;opacity:.82;letter-spacing:.095em}
+#card header .sound{width:44px;height:44px;background:#38251a35;border-color:#fff4d447;box-shadow:none}
+#card .eyebrow{font-size:8px;letter-spacing:.21em}
+#card footer .alt{min-height:44px;max-width:86%;font-size:11px;letter-spacing:.1em;padding:7px 15px;background:#37251d58;border-color:#f5dfba40;box-shadow:0 3px 14px #29180d26}
+#card .stage iframe.active{transition:opacity .75s ease,transform 1.1s cubic-bezier(.16,.75,.25,1)}
+#card .stage iframe.out{transform:scale(1.045) translateY(-9px);filter:blur(3px)}
+#card .transition.flash{background:radial-gradient(ellipse at 49% 60%,#fff4d28c, #ffeaa31a 35%,transparent 68%);animation-duration:1.2s}
+#card .letter-sheet .wish{transition:transform .2s,filter .25s}
+#card .letter-sheet .wish:active{transform:scale(.9);filter:brightness(1.16)}
+#card .ending #replay{width:44px;height:44px;background:#1a26344d;border-color:#f9d79b6b;margin-bottom:env(safe-area-inset-bottom)}
+@media(max-height:640px){#card .stage{inset:27% 0 8%}#card .title h1{font-size:32px}}
+

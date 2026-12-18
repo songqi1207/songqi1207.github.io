@@ -64,6 +64,13 @@ html,body{background:transparent!important;min-height:100%;margin:0}main{max-wid
 @keyframes offer{to{transform:rotate(-12deg)}}
 @keyframes handoff{0%{opacity:0;transform:translate(-75%,5%) rotate(-8deg) scale(.3)}100%{opacity:1;transform:rotate(10deg)}}
 
+
+/* Subtle invitation underneath the living character. */
+#lab:not([data-delivery]) #stage::after{content:"";position:absolute;left:22%;right:22%;bottom:9%;height:10%;border-radius:50%;background:radial-gradient(ellipse,#ffe8a64d,transparent 71%);pointer-events:none;animation:characterHalo 2.8s ease-in-out infinite}
+#lab[data-mood=surprise] #stage::after,#lab[data-mood=cozy] #stage::after{opacity:0;animation:none}
+@keyframes characterHalo{0%,100%{opacity:.3;transform:scale(.89)}50%{opacity:.8;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#stage::after{animation:none!important}}
+
 </style>
 </head>
 <body>

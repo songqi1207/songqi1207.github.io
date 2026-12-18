@@ -7,8 +7,8 @@ let pointer=null,origin=null,neutral=null,hasTilt=false,moved=false,manualUntil=
 let seed=721;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
 const flakes=Array.from({length:31},()=>[rand(),rand(),rand()]);
 function point(e){const r=box.getBoundingClientRect();state.tx=clamp((e.clientX-r.left-r.width/2)/(r.width*.4));state.ty=clamp((e.clientY-r.top-r.height/2)/(r.height*.4));}
-box.addEventListener('pointerdown',e=>{if(state.flat)return;manualUntil=performance.now()+2400;pointer=e.pointerId;origin=[e.clientX,e.clientY,state.tx,state.ty];box.setPointerCapture(pointer);if(e.pointerType==='mouse')point(e);});
-box.addEventListener('pointermove',e=>{if(state.flat)return;if(pointer!==null)manualUntil=performance.now()+2400;if(e.pointerType==='mouse'){point(e);return;}if(e.pointerId!==pointer||!origin)return;const r=box.getBoundingClientRect();state.tx=clamp(origin[2]+(e.clientX-origin[0])/(r.width*.36));state.ty=clamp(origin[3]+(e.clientY-origin[1])/(r.height*.43));});
+box.addEventListener('pointerdown',e=>{if(state.flat&&!box.hasAttribute('data-custom-flat'))return;manualUntil=performance.now()+2400;pointer=e.pointerId;origin=[e.clientX,e.clientY,state.tx,state.ty];box.setPointerCapture(pointer);if(e.pointerType==='mouse')point(e);});
+box.addEventListener('pointermove',e=>{if(state.flat&&!box.hasAttribute('data-custom-flat'))return;if(pointer!==null)manualUntil=performance.now()+2400;if(e.pointerType==='mouse'){point(e);return;}if(e.pointerId!==pointer||!origin)return;const r=box.getBoundingClientRect();state.tx=clamp(origin[2]+(e.clientX-origin[0])/(r.width*.36));state.ty=clamp(origin[3]+(e.clientY-origin[1])/(r.height*.43));});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])box.addEventListener(event,()=>{pointer=null;origin=null;});
 box.addEventListener('keydown',e=>{
  const dir={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.2],ArrowDown:[0,.2]}[e.key];if(!dir)return;e.preventDefault();state.tx=clamp(state.tx+dir[0]);state.ty=clamp(state.ty+dir[1]);
@@ -30,9 +30,10 @@ window.addEventListener('deviceorientation',e=>{if(!state.tilt||e.gamma==null||e
 function resize(){const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);snow.width=Math.floor(r.width*d);snow.height=Math.floor(r.height*d);}
 new ResizeObserver(resize).observe(box);resize();
 function draw(t){
- if(!hasTilt&&!calm&&!state.flat&&pointer===null&&performance.now()>manualUntil){const elapsed=(t-entered)/1000;state.tx=Math.sin(elapsed*1.15)*.35;state.ty=Math.sin(elapsed*.85)*.18;}
+ if(!hasTilt&&!calm&&(!state.flat||box.hasAttribute('data-custom-flat'))&&pointer===null&&performance.now()>manualUntil){const elapsed=(t-entered)/1000;state.tx=Math.sin(elapsed*1.15)*.35;state.ty=Math.sin(elapsed*.85)*.18;}
  const q=calm?1:.12;state.x+=(state.tx-state.x)*q;state.y+=(state.ty-state.y)*q;
  box.style.setProperty('--bx',(-state.x*1.25)+'%');box.style.setProperty('--by',(-state.y*.75)+'%');box.style.setProperty('--fx',(state.x*3.7)+'%');box.style.setProperty('--fy',(state.y*2.35)+'%');
+ box.style.setProperty('--roll',(state.x*3.5)+'deg');box.style.setProperty('--pitch',(state.y*7)+'deg');box.style.setProperty('--yaw',(state.x*9)+'deg');
  box.style.setProperty('--glint',(state.x*24)+'%');
  const w=snow.width,h=snow.height;ctx.clearRect(0,0,w,h);
  if(!calm&&!state.flat){for(const [x,y,b] of flakes){

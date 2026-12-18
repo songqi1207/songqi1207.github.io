@@ -52,6 +52,16 @@ html,body{background:transparent!important;min-height:100%;margin:0}main{max-wid
 .scene[data-open="lift"] .surprise{animation:lidReveal .9s ease-out both}
 @keyframes lidReveal{from{filter:brightness(1.3);transform:scale(.97)}to{filter:none;transform:scale(1.02)}}
 
+
+/* A warm local pool of light and a traveling glint, never an opaque overlay. */
+#ribbon i,.tear-focus i{border:1px solid #fff7d7!important;box-shadow:0 0 10px #fff2c5,0 0 28px #ffd98c77!important}
+#ribbon:before,.tear-focus:before{content:"";position:absolute;inset:5%;border-radius:50%;background:radial-gradient(ellipse,#fff4cd35,transparent 65%);pointer-events:none;animation:localBreathe 2.5s ease-in-out infinite}
+.tear-focus:before{inset:-24px}
+#ribbon:after,.tear-focus:after{font-size:20px!important;color:#fff5d8!important;text-shadow:0 0 10px #4a221d!important}
+.ribbon-layer.pulling #ribbon:before,.ribbon-layer.untying #ribbon:before,.scene:has(canvas:active) .tear-focus:before{opacity:0;animation:none}
+@keyframes localBreathe{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){#ribbon:before,.tear-focus:before{animation:none}}
+
 </style></head><body>
 <main><header><small>WINTER ATELIER / MATERIAL STUDY</small><h1>撕开这份礼物</h1></header>
 <p>从金色缺口拉开，纸张会先绷紧，再裂开。</p>
