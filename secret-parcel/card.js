@@ -11,7 +11,7 @@ $('#recipient').textContent=c.to;
 
 const stage=$('#stage'),alt=$('#alternate'),card=$('#card');
 let n=0,frame=null,helpTimer=0,busy=false,finished=false;
-const helpers=['轻触解开丝带','帮我撕开一段','和栗子打招呼','继续看照片','轻触打开信封','', ''];
+const helpers=['沿箭头拖动丝带','帮我撕开一段','和栗子打招呼','继续看照片','轻触打开信封','', ''];
 for(let i=0;i<26;i++){let el=document.createElement('i');let s=1+(i*7)%4;el.style.cssText='left:'+((i*37)%100)+'%;top:-8px;width:'+s+'px;height:'+s+'px;opacity:'+(.12+(i%5)*.1)+';animation-duration:'+(8+i%7)+'s;animation-delay:-'+(i*.73%14)+'s';$('.snow').append(el)}
 let ctx,melodyTimer,playing=false,audio=null,voice=null,unlocked=false,muted=false,voiceHeard=false;
 function getAudio(){if(!ctx){let C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}if(ctx?.state==='suspended')ctx.resume().catch(()=>{});return ctx}
@@ -36,7 +36,7 @@ function fx(type){if(!unlocked||muted)return;getAudio();if(!ctx||ctx.state!=='ru
 function music(){playing=!playing;muted=!playing;if(playing){muted=false;unlock()}$('#music').setAttribute('aria-pressed',playing);$('#music').setAttribute('aria-label',playing?'关闭音乐':'开启音乐');if(!playing){clearInterval(melodyTimer);audio?.pause();return}if(c.music){audio??=new Audio(c.music);audio.loop=true;audio.volume=.36;audio.play().catch(()=>{playing=false;$('#music').setAttribute('aria-pressed','false');$('#helper').textContent='音乐暂时无法播放，可继续拆礼物。'});return}getAudio();if(!ctx)return;const notes=[523,659,784,659,587,698,880,698,440,523,659,523,392,494,587,494];let i=0;const tick=()=>{if(playing&&ctx?.state==='running')tone(notes[i++%notes.length],ctx.currentTime,.86,.045,'sine')};tick();melodyTimer=setInterval(tick,580)}
 $('#music').onclick=music;
 
-function help(){clearTimeout(helpTimer);alt.hidden=true;$('#helper').textContent=helpers[n]||'';if(helpers[n])helpTimer=setTimeout(()=>{if(!finished){alt.textContent=helpers[n];alt.hidden=false}},7000)}
+function help(){clearTimeout(helpTimer);alt.hidden=true;$('#helper').textContent=helpers[n]||'';if(helpers[n])helpTimer=setTimeout(()=>{if(!finished){alt.textContent=n===0?'辅助解开丝带':helpers[n];alt.hidden=false}},7000)}
 function flash(){let el=$('#transition');el.dataset.shot=n;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 function makeFrame(src,title){const f=document.createElement('iframe');f.title=title;f.src=src;f.setAttribute('allow','autoplay; accelerometer; gyroscope');return f}
 function mount(src,title,callback){let old=frame;let f=makeFrame(src,title);stage.append(f);frame=f;f.addEventListener('load',()=>{requestAnimationFrame(()=>{f.classList.add('active');try{f.contentDocument?.addEventListener('pointerdown',unlock,{passive:true})}catch{}if(old){old.classList.add('out');setTimeout(()=>old.remove(),1000)}callback?.()})},{once:true})}

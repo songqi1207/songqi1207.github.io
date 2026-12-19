@@ -3,9 +3,10 @@
 const q=new URLSearchParams(location.search);
 const templates={
  'secret-parcel':{title:'圣诞夜的秘密包裹',path:'../secret-parcel/',desc:'解丝带 · 撕纸 · 栗子邮差',image:'../secret-parcel/atelier.webp',media:true,signature:true},
- 'winter-snowglobe':{title:'冬日水晶球',path:'../winter-snowglobe/',desc:'摇晃雪景 · 寻宝 · 记忆来信',image:'../winter-snowglobe/globe.webp',media:true},
- 'starry-christmas':{title:'圣诞星际邮局',path:'../starry-christmas/',desc:'极光 · 星座 · 星铃 · 星空信件',image:'../starry-christmas/observatory.webp',media:true,signature:true},
- 'magic-shadow':{title:'圣诞夜的魔法灯影馆',path:'../magic-shadow/',desc:'真实灯影 · 铜片 · 流金 · 手写来信',image:'../magic-shadow/atelier.webp',media:true,signature:true}
+ 'winter-snowglobe':{title:'冬日水晶球',path:'../winter-snowglobe/',desc:'摇晃雪景 · 寻宝 · 记忆来信',image:'thumb-winter.webp',media:true},
+ 'starry-christmas':{title:'圣诞星际邮局',path:'../starry-christmas/',desc:'极光 · 星座 · 星铃 · 星空信件',image:'thumb-star.webp',media:true,signature:true},
+ 'magic-shadow':{title:'圣诞夜的魔法灯影馆',path:'../magic-shadow/',desc:'真实灯影 · 铜片 · 流金 · 手写来信',image:'../magic-shadow/atelier.webp',media:true,signature:true},
+ 'frost-branch-letter':{title:'霜枝来信',path:'../frost-branch-letter/',desc:'擦霜 · 循暖光 / 循星枝 · 纸景来信',image:'../frost-branch-letter/window.webp',media:true,signature:true}
 };
 const base=String(window.GREETING_API_BASE||'').replace(/\/$/,'');
 async function request(path,options={}){if(!base)throw Error('短链接服务尚未上线，请稍后再试');let r;try{r=await fetch(base+path,{...options,cache:'no-store'})}catch{throw Error('无法连接制卡服务，请检查网络后重试')}let body;try{body=await r.json()}catch{throw Error('制卡服务返回异常')}if(!r.ok)throw Error(body.error||'操作失败');return body}

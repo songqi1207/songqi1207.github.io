@@ -56,3 +56,5 @@ body[data-story-stage="globe"] .globe-focus{filter:drop-shadow(0 0 12px #e9d1a0)
 
 /* Keep a consistent face throughout the letter even if the network fails. */
 html[data-letter-font="fallback"]{--letter-face:"KaiTi"}
+
+#customize.seller{right:max(28px,calc(env(safe-area-inset-right) + 20px));bottom:max(28px,calc(env(safe-area-inset-bottom) + 20px));min-height:44px;padding:10px 12px}

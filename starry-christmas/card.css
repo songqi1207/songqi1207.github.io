@@ -74,3 +74,5 @@ header button{width:44px;height:44px;background:#080f1f38;border-color:#e8e5f62e
 html[data-letter-font="fallback"]{--letter-face:"KaiTi"}
 
 .letter h2{font-weight:400}
+
+#scene[data-chapter="0"] #bottom{z-index:20;bottom:max(30px,calc(env(safe-area-inset-bottom) + 20px))}#scene[data-chapter="0"] #action{display:inline-block;opacity:1;visibility:visible;color:#fff4d8;border-color:#e7d0a3b0;background:#18233bd9;pointer-events:auto}
