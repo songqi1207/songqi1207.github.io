@@ -343,3 +343,31 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #9d2b20;outline-
 /* Titles use the preloaded handwriting family already shared by the letter. */
 #headline{font-family:var(--hand);letter-spacing:.1em}
 #card[data-long-name="true"] .final-note h2{font-size:clamp(20px,5.2vw,28px);line-height:1.35;letter-spacing:0}
+
+/* V4: a sender's thread, personal stationery and an optional handwritten reply. */
+#senderThread{margin:9px auto 0;max-width:min(100%,280px);font-size:12px;line-height:1.6;color:#6e5c46;overflow-wrap:anywhere;text-shadow:0 1px 8px #fff,0 0 4px #fff}
+#card[data-act="0"] #senderThread{margin-top:4px}
+#card[data-act="0"] #dedication{font-size:12px}
+#card[data-act="1"] #headline,#card[data-act="2"] #headline{margin-top:8px}
+#paths .path small{font-size:10px;letter-spacing:0;white-space:normal;line-height:1.35;padding:0 5px}
+#card[data-phase="choose"] #paths{bottom:18%}
+.paper-address{position:absolute;top:40%;left:14%;right:14%;text-align:center;font-family:var(--hand);font-size:clamp(15px,4vw,20px);color:#8b6a44;overflow-wrap:anywhere;line-height:1.5;pointer-events:none}
+#readLetter{left:11%;right:11%;letter-spacing:.06em;border-radius:99px}
+#letterKeepsakes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px;padding-top:14px;border-top:1px solid #c7af835c}
+#letterKeepsakes button{border:1px solid #c8b48e99;color:#74563c;padding:9px 12px;border-radius:99px;background:#fffaf0;font:12px/1.5 system-ui,sans-serif;touch-action:manipulation}
+#letterKeepsakes span{color:#9b6d42}
+.end-actions{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:7px}
+.end-actions button{font-size:12px;min-height:37px;padding:4px 2px;color:#806342;border-bottom:1px solid #b99d71}
+#restart{margin:0}
+#card[data-long-name="true"] .final-note h2{font-size:clamp(18px,4.8vw,25px)}
+#replyModal{position:absolute;inset:0;display:grid;place-items:center;z-index:60;background:#4e443745;backdrop-filter:blur(9px);padding:20px;touch-action:pan-y}
+.reply-paper{position:relative;width:min(100%,355px);padding:30px 25px 22px;background:repeating-linear-gradient(90deg,#b8a07a0a 0 1px,transparent 1px 5px),linear-gradient(135deg,#fffdf5,#f3ead7);border:1px solid #c4aa7f;box-shadow:0 18px 55px #50412d45,inset 0 0 0 6px #fff9eb;animation:rise .45s both;max-height:90%;overflow:auto}
+#replyClose{position:absolute;right:12px;top:8px;width:36px;height:36px;font-size:25px;color:#876a42}
+.reply-kicker{font:10px Georgia,serif;letter-spacing:.22em;color:#8b744e;text-align:center;margin:0}
+.reply-paper h2{font:30px var(--hand);color:#796044;text-align:center;margin:9px 0 20px}
+#replyTo{font:16px var(--hand);color:#796044;overflow-wrap:anywhere}
+#replyText{width:100%;box-sizing:border-box;margin:10px 0;padding:12px 8px;background:#fffbf055;border:none;border-top:1px solid #c5ab7d80;border-bottom:1px solid #c5ab7d80;line-height:1.7;color:#4f4334;font:18px/1.7 var(--hand);resize:vertical;touch-action:pan-y;min-height:110px}
+#replyCopy{display:block;margin:6px auto 0;color:#765738;border:1px solid #bfa16d;background:#fff8e9;padding:10px 22px;border-radius:99px;font-size:13px}
+#replyStatus{font:11px/1.6 system-ui,sans-serif;text-align:center;color:#827257;margin:12px 0 0}
+@media(max-height:690px){#senderThread{font-size:11px;line-height:1.4;margin-top:5px}#card[data-phase="choose"] #paths{bottom:19%}.final-note h2{margin:8px 0 4px}.final-note p{font-size:13px;margin:6px auto}.end-actions{margin-top:1px}.end-actions button{min-height:30px}}
+@media(prefers-reduced-motion:reduce){.reply-paper{animation:none}}
