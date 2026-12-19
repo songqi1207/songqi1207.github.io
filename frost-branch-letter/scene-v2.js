@@ -41,5 +41,6 @@ function tick(t){requestAnimationFrame(tick);if(document.hidden)return;let dt=Ma
 mc.clearRect(0,0,w,h);drawNodes(t);if(trail.length){mc.save();mc.lineCap='round';for(let i=1;i<trail.length;i++){let p=trail[i],l=trail[i-1];mc.globalAlpha=p.life*.64;mc.lineWidth=2.3;mc.strokeStyle='#c59a54';mc.beginPath();mc.moveTo(l.x,l.y);mc.lineTo(p.x,p.y);mc.stroke();p.life-=.025*dt}mc.restore();trail=trail.filter(p=>p.life>0)}
 for(let p of particles){p.life-=.019*dt;if(p.seek){p.vx+=(w*.5-p.x)*.006*dt;p.vy+=(h*.79-p.y)*.006*dt;p.vx*=.92;p.vy*=.92;}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.022*dt;if(p.life<=0)continue;mc.globalAlpha=Math.min(1,p.life);facet(mc,p.x,p.y,p.size*2,t*.001+p.x);mc.globalAlpha=1}particles=particles.filter(p=>p.life>0);finalDraw(t)}
 requestAnimationFrame(tick);
-return {size,showTree,removeBerry,treeNodes,wisps,stars,branchPos,pickPos,setMode,hit,autoHit,burst,reset,startFinal,sway(v){target=v;drawTree()},snapshot(){return tree.toDataURL('image/png')},get mode(){return mode}};
+function remember(i){let p=treeNodes()[i];if(!p)return;if(!blooms.includes(i))blooms.push(i);burst(p.x,p.y,28)}
+return {remember,size,showTree,removeBerry,treeNodes,wisps,stars,branchPos,pickPos,setMode,hit,autoHit,burst,reset,startFinal,sway(v){target=v;drawTree()},snapshot(){return tree.toDataURL('image/png')},get mode(){return mode}};
 })();
