@@ -16,7 +16,18 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const secs=ms=>reduced?Math.min(ms,140):ms;
 const later=(fn,ms)=>{const e=epoch;return setTimeout(()=>{if(e===epoch)fn()},secs(ms))};
 function chime(note=72){if(!soundOn)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();for(let k of [0,7,12]){const os=ac.createOscillator(),g=ac.createGain();os.type='sine';os.frequency.value=440*Math.pow(2,(note+k-69)/12);let t=ac.currentTime+k*.005;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045/(1+k*.14),t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.85);os.connect(g);g.connect(ac.destination);os.start(t);os.stop(t+.9)}}catch{}}
-$('sound').onclick=()=>{soundOn=!soundOn;$('sound').setAttribute('aria-pressed',String(soundOn));$('sound').setAttribute('aria-label',soundOn?'关闭音乐':'开启音乐');if(cfg.music){music??=new Audio(cfg.music);music.loop=true;music.volume=.5;if(soundOn)music.play().catch(()=>{});else music.pause()}chime(72)};
+/* Audible autoplay is usually blocked: the first real gesture unlocks our music.
+   An explicit pause remains respected through the entire card and replay. */
+let musicChoice=false,musicAttempt=0,musicDucked=false;
+function syncSound(v){soundOn=v;$('sound').setAttribute('aria-pressed',String(v));$('sound').setAttribute('aria-label',v?'关闭背景音乐':'开启背景音乐');$('sound').title=v?'关闭背景音乐':'开启背景音乐'}
+function setMusicVolume(){if(music)music.volume=musicDucked?.12:.38}
+function startMusic(){if(!cfg.music){syncSound(true);return}if(!music){music=new Audio(cfg.music);music.loop=true;music.preload='auto';music.addEventListener('error',()=>{syncSound(false)})}setMusicVolume();const seq=++musicAttempt;music.play().then(()=>{if(seq===musicAttempt)syncSound(true)}).catch(()=>{if(seq===musicAttempt)syncSound(false)})}
+function stopMusic(){musicAttempt++;music?.pause();syncSound(false)}
+function firstMusic(e){if(musicChoice||e.target.closest?.('#sound,#voiceButton'))return;musicChoice=true;startMusic()}
+card.addEventListener('pointerup',firstMusic,{capture:true});
+card.addEventListener('click',firstMusic,{capture:true});
+card.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key))firstMusic(e)},{capture:true});
+$('sound').onclick=()=>{musicChoice=true;if(soundOn||music&&!music.paused)stopMusic();else startMusic()};
 let guideAnchor=null;
 const guidePoints={frost:[.62,.39],latch:'latch',push:'pushWindow',bough:'branchHot',berry:'berryHot',inspect:'fruit', 'warm-sweep':[.48,.67],'warm-latch':'warmLatch','warm-cord':'cord','warm-prism':'prism','warm-found':'warmLetter','star-bridge':'bridge','star-socket':'starSocket','star-found':'starLetter',pull:'pullLetter',fold:'foldControl','paper-light':'paperLight','paper-snow':'paperSnow'};
 function guideAt(pos){const g=$('guide');if(!pos){g.hidden=true;return}const r=card.getBoundingClientRect();let x,y;if(typeof pos==='string'){const a=$(pos).getBoundingClientRect();x=a.left-r.left+a.width*.5;y=a.top-r.top+a.height*.5}else{x=pos[0]*r.width;y=pos[1]*r.height}g.style.left=clamp(x,25,r.width-25)+'px';g.style.top=clamp(y,95,r.height-105)+'px';g.hidden=false;g.dataset.kind=phase}
@@ -124,7 +135,7 @@ $('finalMagic').onclick=()=>{if(phase!=='end')return;show('finalMagic',false);if
 $('restart').onclick=()=>{voice?.pause();reset()};
 $('photoButton').onclick=()=>{photoIndex=0;$('fullPhoto').src=photos[0];show('photoModal');show('nextPhoto',photos.length>1)};
 $('closePhoto').onclick=()=>show('photoModal',false);$('nextPhoto').onclick=()=>{$('fullPhoto').src=photos[++photoIndex%photos.length]};
-$('voiceButton').onclick=()=>{if(!cfg.voice)return;voice??=new Audio(cfg.voice);if(voice.paused){voice.play().then(()=>{$('voiceButton').textContent='Ⅱ'}).catch(()=>{$('voiceButton').textContent='↻'})}else{voice.pause();$('voiceButton').textContent='♫'}voice.onended=()=>{$('voiceButton').textContent='♫'}};
+$('voiceButton').onclick=()=>{if(!cfg.voice)return;if(!voice){voice=new Audio(cfg.voice);const restore=()=>{musicDucked=false;setMusicVolume();$('voiceButton').textContent='♫'};voice.addEventListener('pause',restore);voice.addEventListener('ended',restore);voice.addEventListener('error',restore)}if(voice.paused){musicDucked=true;setMusicVolume();voice.play().then(()=>{$('voiceButton').textContent='Ⅱ'}).catch(()=>{musicDucked=false;setMusicVolume();$('voiceButton').textContent='↻'})}else voice.pause()};
 $('trailBase').setAttribute('pathLength','1');$('trailGlow').setAttribute('pathLength','1');
 const flakeCanvas=$('flakes');let flakeCtx,fw=1,fh=1;let flakes=[];
 function resizeFlakes(){let {g,w,h}=measure(flakeCanvas,flakeCanvas);flakeCtx=g;fw=w;fh=h;flakes=Array.from({length:42},()=>({x:r()*w,y:r()*h,z:.3+r(),v:.2+r()*.72}))}

@@ -6,3 +6,5 @@ V2：五幕叙事、同源水晶树原画与 Canvas 弹性位移、局部手势�
 独立定制：修改 `config.js` 默认内容，或使用同名 URL 参数 `to`、`from`、`letter`、`wish`、`photo`（可重复）、`voice`、`music` 覆盖。使用可访问的 HTTP(S) 媒体地址。不要在 URL 中放置敏感内容。未接入已有短链制卡后端。
 
 手写字体复用站点已有的 winter-snowglobe 文件；透光红果与纸景由 `render_assets.py` 渲染，光学水晶挂饰由 `render_prism.py` 渲染。支持触屏/鼠标和点击替代、减少动态效果设置。
+
+背景音乐：默认播放本项目原创的冬日钢琴与钢片琴循环配乐 `winter-theme.mp3`（34 秒，`compose_winter.py` 可再生成）。首个有效手势解锁播放，右上角可暂停；客户的 `music` 参数覆盖默认曲目，语音播放期间降低背景音乐音量。
