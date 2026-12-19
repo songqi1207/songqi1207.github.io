@@ -29,8 +29,9 @@ async function uploads(form,config,id,env,base,template,created){let total=0,ite
  for(const [name,file,b] of ready){const key='media/'+id+'/'+random(24)+'.'+TYPES[file.type];await env.MEDIA.put(key,b,{httpMetadata:{contentType:file.type}});created.push(key);const src=base+'/'+key;if(name==='photo'&&(template==='winter-snowglobe'||template==='starry-christmas'||template==='magic-shadow'||template==='frost-branch-letter'))config.photos.push(src);else config[name]=src}
 }
 async function route(req,env){const u=new URL(req.url),path=u.pathname.replace(/\/$/,'')||'/',method=req.method;
- if(path==='/health'&&method==='GET')return json({ok:!!(env.MEDIA&&env.CARDS&&env.CREATOR_KEY),service:'greeting-api',version:4,features:{starMedia:true,shadowMedia:true,frostMedia:true}});
- if(!env.MEDIA||!env.CARDS||!env.CREATOR_KEY)throw fail(503,'制卡服务尚未配置');
+ const codeRequired=env.CREATOR_CODE_REQUIRED==='true';
+ if(path==='/health'&&method==='GET')return json({ok:!!(env.MEDIA&&env.CARDS&&(!codeRequired||env.CREATOR_KEY)),service:'greeting-api',version:5,features:{starMedia:true,shadowMedia:true,frostMedia:true,creationCodeRequired:codeRequired}});
+ if(!env.MEDIA||!env.CARDS||(codeRequired&&!env.CREATOR_KEY))throw fail(503,'制卡服务尚未配置');
  const media=path.match(/^\/media\/([A-Za-z0-9_-]{16})\/([A-Za-z0-9_-]{24}\.[a-z0-9]{2,4})$/);
  if(media&&(method==='GET'||method==='HEAD')){const o=await env.MEDIA.get(path.slice(1));if(!o)throw fail(404,'素材不存在');const headers=new Headers({'Content-Type':o.httpMetadata?.contentType||'application/octet-stream','Cache-Control':'private, max-age=300','X-Content-Type-Options':'nosniff','Content-Disposition':'inline','Accept-Ranges':'none'});return new Response(method==='HEAD'?null:o.body,{headers})}
  const m=path.match(/^\/cards\/([A-Za-z0-9_-]{16})$/);
@@ -39,7 +40,7 @@ async function route(req,env){const u=new URL(req.url),path=u.pathname.replace(/
  if(!create&&!update&&!remove)throw fail(404,'接口不存在');
  const auth=req.headers.get('authorization')?.replace(/^Bearer /,'')||'';
  let existing=null,id,editToken;
- if(create){if(!equal(await hash(auth),await hash(env.CREATOR_KEY)))throw fail(401,'制卡码不正确');do{id=random(16)}while(await env.MEDIA.head('cards/'+id+'.json'));editToken=random(32)}
+ if(create){if(codeRequired&&!equal(await hash(auth),await hash(env.CREATOR_KEY)))throw fail(401,'制卡码不正确');do{id=random(16)}while(await env.MEDIA.head('cards/'+id+'.json'));editToken=random(32)}
  else{id=m[1];existing=await read(env,id);if(!TOKEN.test(auth)||!equal(await hash(auth),existing.editHash))throw fail(403,'编辑凭证无效')}
  if(remove){await env.MEDIA.delete('cards/'+id+'.json');try{await env.CARDS.delete('card:'+id)}catch{}let cursor;do{let p=await env.MEDIA.list({prefix:'media/'+id+'/',cursor});if(p.objects.length)await env.MEDIA.delete(p.objects.map(x=>x.key));cursor=p.truncated?p.cursor:undefined}while(cursor);return json({ok:true})}
  const {data,form}=await parse(req);let template=data?.template;if(!TEMPLATES.has(template)||existing&&existing.template!==template)throw fail(400,'请选择支持的贺卡模板');

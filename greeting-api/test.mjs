@@ -9,7 +9,7 @@ export class MemoryR2{
  async list({prefix}){return {objects:[...this.data.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key})),truncated:false}}
 }
 export function mockEnv(){const kv=new Map();return {MEDIA:new MemoryR2(),CARDS:{put:async(k,v)=>kv.set(k,v),delete:async k=>kv.delete(k),get:async k=>kv.get(k)},CREATOR_KEY:'test-only-long-key',ALLOWED_ORIGINS:'https://songqi1207.github.io,http://127.0.0.1:8788'}}
-export async function run(){const env=mockEnv(),origin='https://greeting.test',site='https://songqi1207.github.io';
+export async function run(){const env={...mockEnv(),CREATOR_CODE_REQUIRED:'true'},origin='https://greeting.test',site='https://songqi1207.github.io';
  const req=(path,method='GET',key,body,orig=site)=>worker.fetch(new Request(origin+path,{method,headers:{Origin:orig,...(key?{Authorization:'Bearer '+key}:{})},body}),env);
  const data=(template='secret-parcel',config={to:'小满',from:'朋友',letter:'祝福'.repeat(900),handwriting:[[{x:.2,y:.3,t:0,p:.5},{x:.7,y:.6,t:117,p:.7}]]},files=[])=>{const f=new FormData();f.append('data',JSON.stringify({template,config}));for(const [slot,file] of files)f.append(slot,file);return f};
  assert.equal((await req('/health')).status,200);assert.equal((await req('/cards','POST','wrong',data())).status,401);assert.equal((await req('/health','GET',null,null,'https://evil.example')).status,403);

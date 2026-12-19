@@ -25,3 +25,6 @@ Shared API for the GitHub Pages greeting-card templates. No production credentia
 
 ## Future commercial scale
 Use one-time order codes / dedicated seller authentication, rate limits, storage quota and lifecycle policy based on the store's customer support and retention terms. Do not publish real customer data while the service remains a staging deployment.
+
+## V5 免码测试模式
+测试阶段默认不要求创建凭证（CREATOR_CODE_REQUIRED=false）。仅新建贺卡开放，已有贺卡的编辑和删除仍需要原有私密编辑令牌。公网开放创建可能产生存储及请求费用；正式销售前由所有者明确决定是否重新开启验证。

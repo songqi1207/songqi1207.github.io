@@ -3,6 +3,7 @@ main = "worker.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
 [vars]
+CREATOR_CODE_REQUIRED = "false"
 ALLOWED_ORIGINS = "https://songqi1207.github.io"
 [[kv_namespaces]]
 binding = "CARDS"
